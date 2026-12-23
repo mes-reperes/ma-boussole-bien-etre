@@ -75,9 +75,7 @@ export default defineNuxtConfig({
 
   modules: [
     "@nuxt/eslint",
-    "@nuxtjs/device",
     "@nuxt/icon",
-    "@nuxt/image",
     "@nuxtjs/tailwindcss",
     "@nuxtjs/color-mode",
     "@nuxtjs/seo",
@@ -102,7 +100,6 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      charset: "utf-8",
       viewport: "width=device-width, initial-scale=1, viewport-fit=cover",
       script: [
         {
@@ -126,33 +123,6 @@ export default defineNuxtConfig({
         { name: 'apple-mobile-web-app-status-bar-style', content: 'default' },
       ],
     },
-  },
-
-  image: {
-    provider: process.env.NODE_ENV === 'production' ? 'ipxStatic' : 'ipx',
-    quality: 80,
-    format: ["webp"],
-    domains: [],
-    dir: 'public',
-    screens: {
-      xs: 320,
-      sm: 640,
-      md: 768,
-      lg: 1024,
-      xl: 1280,
-      xxl: 1536
-    },
-    densities: [1, 2],
-    presets: {
-      blog: {
-        modifiers: {
-          format: 'webp',
-          quality: 80,
-          width: 800,
-          height: 450
-        }
-      }
-    }
   },
 
   // Police Inter embarquée localement (aucun appel à Google Fonts)
@@ -182,10 +152,10 @@ export default defineNuxtConfig({
 
   seo: {
     meta: {
-      ogImage: '/og.png',
+      // Adresse complète, nécessaire aux aperçus de lien
+      ogImage: `${process.env.NUXT_SITE_URL || 'http://localhost:3000'}/og.png`,
       twitterCard: 'summary_large_image',
       themeColor: '#ffffff',
-      robots: 'index, follow',
     }
   },
 
@@ -197,6 +167,11 @@ export default defineNuxtConfig({
   schemaOrg: {
     identity: 'Organization',
   },
+
+  // Modules ajoutés par @nuxtjs/seo 6, inutiles ici :
+  // copies des pages pour les IA (llms.txt), et second service worker
+  aiReady: { enabled: false },
+  skewProtection: { enabled: false },
 
   i18n: {
     baseUrl: process.env.NUXT_SITE_URL || 'http://localhost:3000',
@@ -272,13 +247,15 @@ export default defineNuxtConfig({
 
   pwa: {
     registerType: 'autoUpdate',
-    workbox: {
+    generateSW: {
       navigateFallback: null,
       // _i18n/<version>/<langue>/messages.json : textes des deux langues, indispensables hors ligne
       // (ceux en anglais servent aussi à Mon PCC, qui garde lui-même les pages anglaises)
       globPatterns: ['**/*.{js,css,html,png,svg,ico,woff2}', '_i18n/**/messages.json'],
       // Hors ligne : uniquement les pages françaises et les ressources communes
       globIgnores: ['en/**', '**/_payload.json', '200.html', '404.html'],
+      // Le module ajoute lui-même le motif « _payload.json », exclu juste au-dessus
+      globStrict: false,
       maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
       manifestTransforms: [precachePages],
       // ?integre=1 (mode intégré) ne doit pas empêcher l'usage hors ligne
