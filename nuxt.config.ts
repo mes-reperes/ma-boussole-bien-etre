@@ -21,6 +21,18 @@ function writeOfflineAudioList() {
   writeFileSync(join(root, "audios", "offline-en.json"), JSON.stringify({ files: en }, null, 2) + "\n");
 }
 
+/**
+ * Adresses des pages gardées hors ligne : « grounding/ », celle de l'ouverture directe et de Mon PCC.
+ * (Par défaut, la page serait gardée sous « grounding » et ne s'ouvrirait hors ligne que grâce
+ * au cache temporaire du navigateur.)
+ */
+function precachePages(entries) {
+  const manifest = entries.map((entry) =>
+    entry.url.endsWith("index.html") ? { ...entry, url: entry.url.replace(/index\.html$/, "") || "./" } : entry
+  );
+  return { manifest, warnings: [] };
+}
+
 export default defineNuxtConfig({
   ssr: true,
   devtools: { enabled: false },
@@ -262,15 +274,30 @@ export default defineNuxtConfig({
     registerType: 'autoUpdate',
     workbox: {
       navigateFallback: null,
-      // _i18n/fr/messages.json : textes français, indispensables hors ligne
-      globPatterns: ['**/*.{js,css,html,png,svg,ico,woff2}', '_i18n/fr/*.json'],
+      // _i18n/<version>/<langue>/messages.json : textes des deux langues, indispensables hors ligne
+      // (ceux en anglais servent aussi à Mon PCC, qui garde lui-même les pages anglaises)
+      globPatterns: ['**/*.{js,css,html,png,svg,ico,woff2}', '_i18n/**/messages.json'],
       // Hors ligne : uniquement les pages françaises et les ressources communes
       globIgnores: ['en/**', '**/_payload.json', '200.html', '404.html'],
       maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+      manifestTransforms: [precachePages],
       // ?integre=1 (mode intégré) ne doit pas empêcher l'usage hors ligne
       ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^integre$/],
       // Sons et narrations : gardés en mémoire au premier usage (hors ligne ensuite)
       runtimeCaching: [
+        // Adresse sans barre finale (liens internes) : hors ligne, on ouvre la page « grounding/ »
+        {
+          urlPattern: ({ request, url }) => request.mode === "navigate" && !url.pathname.endsWith("/"),
+          handler: async ({ request, url }) => {
+            try {
+              return await fetch(request);
+            } catch (error) {
+              const page = await caches.match(`${url.origin}${url.pathname}/`, { ignoreSearch: true });
+              if (page) return page;
+              throw error;
+            }
+          },
+        },
         // Pages et textes anglais : gardés au premier usage, ou préparés par Mon PCC
         // (cache « mbb-pages-en ») pour un usage hors ligne en anglais
         {
