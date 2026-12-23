@@ -21,6 +21,21 @@ function writeOfflineAudioList() {
   writeFileSync(join(root, "audios", "offline-en.json"), JSON.stringify({ files: en }, null, 2) + "\n");
 }
 
+/**
+ * Adresses des pages gardées hors ligne : « grounding/ » (ouverture directe et Mon PCC) et
+ * « grounding » (liens internes). Sans la première, la page ne s'ouvrait hors ligne que grâce
+ * au cache temporaire du navigateur.
+ */
+function precachePages(entries) {
+  const manifest = entries.flatMap((entry) => {
+    if (!entry.url.endsWith("index.html")) return [entry];
+    const url = entry.url.replace(/index\.html$/, "");
+    if (!url) return [{ ...entry, url: "./" }];
+    return [{ ...entry, url }, { ...entry, url: url.replace(/\/$/, "") }];
+  });
+  return { manifest, warnings: [] };
+}
+
 export default defineNuxtConfig({
   ssr: true,
   devtools: { enabled: false },
@@ -262,11 +277,13 @@ export default defineNuxtConfig({
     registerType: 'autoUpdate',
     workbox: {
       navigateFallback: null,
-      // _i18n/fr/messages.json : textes français, indispensables hors ligne
-      globPatterns: ['**/*.{js,css,html,png,svg,ico,woff2}', '_i18n/fr/*.json'],
+      // _i18n/<version>/<langue>/messages.json : textes des deux langues, indispensables hors ligne
+      // (ceux en anglais servent aussi à Mon PCC, qui garde lui-même les pages anglaises)
+      globPatterns: ['**/*.{js,css,html,png,svg,ico,woff2}', '_i18n/**/messages.json'],
       // Hors ligne : uniquement les pages françaises et les ressources communes
       globIgnores: ['en/**', '**/_payload.json', '200.html', '404.html'],
       maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+      manifestTransforms: [precachePages],
       // ?integre=1 (mode intégré) ne doit pas empêcher l'usage hors ligne
       ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^integre$/],
       // Sons et narrations : gardés en mémoire au premier usage (hors ligne ensuite)

@@ -9,6 +9,7 @@ Usage : npx nuxt generate (avec NUXT_APP_BASE_URL=/ma-boussole-bien-etre/), puis
 import functools
 import http.server
 import pathlib
+import re
 import tempfile
 import threading
 
@@ -22,6 +23,11 @@ PREFIX = "/ma-boussole-bien-etre"
 class Handler(http.server.SimpleHTTPRequestHandler):
     def translate_path(self, path):
         return super().translate_path(path[len(PREFIX):] if path.startswith(PREFIX) else "/introuvable")
+
+    def end_headers(self):
+        # Sans cache du navigateur : seul le service worker doit permettre l'usage hors connexion
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
 
     def log_message(self, *args):
         pass
@@ -124,17 +130,38 @@ with sync_playwright() as p:
     ctx.close()
 
     # 6. Hors connexion
+    raw_keys = re.compile(r"\b(?!www\.)[a-z][A-Za-z]+\.[a-zA-Z]+\.[a-zA-Z0-9.]+\b")  # texte manquant : « grounding.exercise.title »
+    exercises = ["breathing", "guided-breathing", "grounding", "thought-record", "self-compassion"]
     ctx = browser.new_context(**phone)
     page = ctx.new_page()
-    seen = watch(page)
     page.goto(BASE, wait_until="networkidle")
     page.evaluate("navigator.serviceWorker.ready.then(() => true)")
-    page.wait_for_timeout(1500)
-    page.reload(wait_until="networkidle")
+    # Comme Mon PCC en anglais : seules les pages anglaises sont mises en mémoire
+    page.evaluate(
+        """async (urls) => { const c = await caches.open('mbb-pages-en');
+        for (const u of urls) await c.put(u, await fetch(u)); }""",
+        [f"{BASE}en/{e}/" for e in exercises],
+    )
+    page.close()
     ctx.set_offline(True)
-    page.goto(f"{BASE}breathing/")
-    page.wait_for_timeout(1000)
-    check(page.locator("h1").count() > 0 and not seen, f"hors connexion {seen}")
+    urls = ["", "self-tests/phq-9/", "grounding", "grounding/?integre=1"]
+    urls += [f"{e}/" for e in exercises] + [f"en/{e}/" for e in exercises]
+    for url in urls:
+        page = ctx.new_page()
+        try:
+            page.goto(BASE + url, timeout=10000)
+            page.wait_for_timeout(1200)
+            # On commence l'exercice : ses textes sont chargés à ce moment-là
+            button = page.locator("main button:visible:enabled")
+            if button.count():
+                button.first.click()
+                page.wait_for_timeout(400)
+            missing = raw_keys.findall(page.inner_text("main"))
+            check(not missing, f"hors connexion : /{url} {missing[:2] or ''}")
+        except Exception as e:
+            check(False, f"hors connexion : /{url} ne s'ouvre pas ({str(e)[:80]})")
+        page.close()
+    ctx.close()
     browser.close()
 
 print(f"\n{len(problems)} échec(s)" if problems else "\nTout est bon.")
