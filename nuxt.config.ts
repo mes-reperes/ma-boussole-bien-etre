@@ -22,17 +22,14 @@ function writeOfflineAudioList() {
 }
 
 /**
- * Adresses des pages gardées hors ligne : « grounding/ » (ouverture directe et Mon PCC) et
- * « grounding » (liens internes). Sans la première, la page ne s'ouvrait hors ligne que grâce
- * au cache temporaire du navigateur.
+ * Adresses des pages gardées hors ligne : « grounding/ », celle de l'ouverture directe et de Mon PCC.
+ * (Par défaut, la page serait gardée sous « grounding » et ne s'ouvrirait hors ligne que grâce
+ * au cache temporaire du navigateur.)
  */
 function precachePages(entries) {
-  const manifest = entries.flatMap((entry) => {
-    if (!entry.url.endsWith("index.html")) return [entry];
-    const url = entry.url.replace(/index\.html$/, "");
-    if (!url) return [{ ...entry, url: "./" }];
-    return [{ ...entry, url }, { ...entry, url: url.replace(/\/$/, "") }];
-  });
+  const manifest = entries.map((entry) =>
+    entry.url.endsWith("index.html") ? { ...entry, url: entry.url.replace(/index\.html$/, "") || "./" } : entry
+  );
   return { manifest, warnings: [] };
 }
 
@@ -288,6 +285,19 @@ export default defineNuxtConfig({
       ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^integre$/],
       // Sons et narrations : gardés en mémoire au premier usage (hors ligne ensuite)
       runtimeCaching: [
+        // Adresse sans barre finale (liens internes) : hors ligne, on ouvre la page « grounding/ »
+        {
+          urlPattern: ({ request, url }) => request.mode === "navigate" && !url.pathname.endsWith("/"),
+          handler: async ({ request, url }) => {
+            try {
+              return await fetch(request);
+            } catch (error) {
+              const page = await caches.match(`${url.origin}${url.pathname}/`, { ignoreSearch: true });
+              if (page) return page;
+              throw error;
+            }
+          },
+        },
         // Pages et textes anglais : gardés au premier usage, ou préparés par Mon PCC
         // (cache « mbb-pages-en ») pour un usage hors ligne en anglais
         {

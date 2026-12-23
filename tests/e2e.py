@@ -144,7 +144,7 @@ with sync_playwright() as p:
     )
     page.close()
     ctx.set_offline(True)
-    urls = ["", "self-tests/phq-9/", "grounding", "grounding/?integre=1"]
+    urls = ["", "self-tests/phq-9/", "grounding", "en/grounding", "grounding/?integre=1"]
     urls += [f"{e}/" for e in exercises] + [f"en/{e}/" for e in exercises]
     for url in urls:
         page = ctx.new_page()
