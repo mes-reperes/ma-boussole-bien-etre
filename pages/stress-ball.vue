@@ -1,6 +1,6 @@
 <template>
   <!-- Original Pen Author: Emil Andersson - https://codepen.io/emilandersson/pen/bNNOYyK -->
-  <div class="page-container bg-white dark:bg-slate-900">
+  <main id="main-content" tabindex="-1" class="page-container bg-white dark:bg-slate-900">
     <div class="stress-ball-container w-full h-full overflow-hidden font-medium">
       <div class="ball"></div>
     </div>
@@ -8,7 +8,7 @@
     <div class="border-t border-gray-300 dark:border-slate-600">
     <RelatedTechniques current-technique-id="progressive-muscle-relaxation" />
     </div>
-  </div>
+  </main>
 
 </template>
 
