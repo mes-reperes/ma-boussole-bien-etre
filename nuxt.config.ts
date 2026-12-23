@@ -1,6 +1,7 @@
 import { defineNuxtConfig } from "nuxt/config";
 import { readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
+import { addCsp } from "./scripts/csp.mjs";
 
 /** Liste des fichiers audio français, pour une mise hors ligne complète (utilisée par Mon PCC) */
 function writeOfflineAudioList() {
@@ -42,6 +43,12 @@ export default defineNuxtConfig({
       crawlLinks: true,
       failOnError: false,
       routes: ['/']
+    },
+    hooks: {
+      // Politique de sécurité du contenu, propre à chaque page
+      "prerender:generate": (route) => {
+        if (route.fileName?.endsWith(".html") && route.contents) route.contents = addCsp(route.contents);
+      },
     }
   },
   vite: {
