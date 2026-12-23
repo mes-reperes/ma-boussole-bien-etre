@@ -34,6 +34,7 @@ Le site est un ensemble de pages HTML statiques, hébergeables sur n’importe q
 npm ci
 npx nuxt generate        # site complet dans .output/public
 npm test                 # tests des calculs des questionnaires
+python tests/e2e.py      # tests dans un navigateur (pip install playwright pypdf)
 ```
 
 - **GitHub Pages** : publication automatique à chaque modification de `main`

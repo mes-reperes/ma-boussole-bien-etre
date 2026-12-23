@@ -1,0 +1,39 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Droits minimaux : les tests n'ont besoin que de lire le code.
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - name: Calculs des questionnaires
+        run: npm test
+      - name: Construire le site
+        run: npx nuxt generate
+        env:
+          NUXT_APP_BASE_URL: /ma-boussole-bien-etre/
+          NUXT_SITE_URL: https://rodtrip2.github.io/ma-boussole-bien-etre
+      - name: Installer Playwright et pypdf
+        run: |
+          pip install playwright pypdf
+          python -m playwright install --with-deps chromium
+      - name: Tester le site dans un navigateur
+        run: python tests/e2e.py
