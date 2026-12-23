@@ -1,0 +1,29 @@
+# Surveille les actions GitHub et les modules npm qui servent à construire le site.
+# Une fois par mois : une seule demande de fusion regroupe les mises à jour mineures et correctives.
+# Les versions majeures (risque de casse) sont à faire à la main ; les correctifs de sécurité
+# ne sont pas concernés par cette exclusion.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    groups:
+      npm-mineures:
+        applies-to: version-updates
+        patterns: ['*']
+        update-types: [minor, patch]
+      npm-securite:
+        applies-to: security-updates
+        patterns: ['*']
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
