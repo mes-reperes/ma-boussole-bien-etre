@@ -13,6 +13,8 @@ wait_boot() {
 }
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 
+# Machine de test lente : pas de « L'application ne répond pas » par-dessus l'écran
+adb shell settings put global hide_error_dialogs 1
 adb install -r -t app/build/outputs/apk/debug/app-debug.apk
 adb install -r -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 adb shell dumpsys package com.google.android.webview | grep -m1 versionName || true
