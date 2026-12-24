@@ -2,6 +2,7 @@
 const { locale, locales } = useI18n()
 const switchLocalePath = useSwitchLocalePath()
 const localePath = useLocalePath()
+const { tablette, tabletteText } = useTablette()
 </script>
 
 <template>
@@ -10,10 +11,10 @@ const localePath = useLocalePath()
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
         <div class="text-center md:text-left">
           <h3 class="text-lg font-semibold text-gray-800 dark:text-slate-100 mb-2">{{ $t('footer.title') }}</h3>
-          <p class="text-sm text-gray-600 dark:text-slate-300">{{ $t('footer.description') }}</p>
+          <p class="text-sm text-gray-600 dark:text-slate-300">{{ tablette ? tabletteText.privacy : $t('footer.description') }}</p>
         </div>
         
-        <div class="text-center">
+        <div v-if="!tablette" class="text-center">
           <h4 class="text-sm font-medium text-gray-700 dark:text-slate-200 mb-2">{{ $t('footer.contribute.title') }}</h4>
           <div class="flex justify-center space-x-4">
             <a 
@@ -60,7 +61,7 @@ const localePath = useLocalePath()
           <p class="text-xs text-gray-500 dark:text-slate-400 text-center md:text-left max-w-2xl">
             {{ $t('footer.disclaimer') }}
           </p>
-          <div class="flex items-center gap-3 text-xs text-gray-500 dark:text-slate-400">
+          <div v-if="!tablette" class="flex items-center gap-3 text-xs text-gray-500 dark:text-slate-400">
             <NuxtLink :to="localePath('/privacy')" class="hover:text-gray-700 dark:hover:text-slate-200 transition-colors duration-200">
               {{ $t('legalCommon.footerPrivacy') }}
             </NuxtLink>

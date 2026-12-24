@@ -33,6 +33,9 @@ function precachePages(entries) {
   return { manifest, warnings: [] };
 }
 
+// Site construit pour l'application Android verrouillée (dossier tablette/)
+const TABLETTE = process.env.NUXT_PUBLIC_TABLETTE === 'true';
+
 export default defineNuxtConfig({
   ssr: true,
   devtools: { enabled: false },
@@ -43,7 +46,9 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      baseUrl: process.env.NUXT_SITE_URL || 'http://localhost:3000'
+      baseUrl: process.env.NUXT_SITE_URL || 'http://localhost:3000',
+      // Variante incluse dans l'application pour tablette : voir composables/useTablette.js
+      tablette: TABLETTE,
     }
   },
 
@@ -100,6 +105,7 @@ export default defineNuxtConfig({
 
   app: {
     head: {
+      htmlAttrs: TABLETTE ? { 'data-tablette': '' } : {},
       viewport: "width=device-width, initial-scale=1, viewport-fit=cover",
       script: [
         {
@@ -246,6 +252,8 @@ export default defineNuxtConfig({
   },
 
   pwa: {
+    // Dans l'application pour tablette, tous les fichiers sont déjà sur l'appareil
+    disable: TABLETTE,
     registerType: 'autoUpdate',
     generateSW: {
       navigateFallback: null,

@@ -5,6 +5,7 @@
         <div class="sektion mx-auto max-w-4xl">
           <h1 class="ptitle">{{ L.title }}</h1>
           <p class="mx-auto mb-8 max-w-3xl text-center text-lg text-gray-600 dark:text-slate-300">{{ L.intro }}</p>
+          <p v-if="tablette" class="mx-auto mb-8 max-w-3xl border-l-4 border-blue-600 bg-blue-50 p-4 text-lg font-medium text-gray-800 dark:bg-blue-900/20 dark:text-slate-100">{{ tabletteText.phones }}</p>
 
           <div class="space-y-8">
             <section v-for="s in helpSections" :key="s.id" :aria-labelledby="`h-${s.id}`">
@@ -55,6 +56,7 @@
 import { helpSections, VERIFIED } from '~/data/helpResources'
 
 const { locale } = useI18n()
+const { tablette, tabletteText } = useTablette()
 const lang = computed(() => (locale.value === 'fr' ? 'fr' : 'en'))
 
 const TEXT = {

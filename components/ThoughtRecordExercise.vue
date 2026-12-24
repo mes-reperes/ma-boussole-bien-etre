@@ -5,7 +5,7 @@
       <h1 class="ptitle">{{ $t('techniques.thoughtRecord.name') }}</h1>
       <p class="mx-auto mb-2 max-w-2xl leading-relaxed text-gray-600 dark:text-slate-300">{{ $t('thoughtRecord.tool.intro') }}</p>
       <p class="mx-auto max-w-2xl text-sm text-gray-500 dark:text-slate-400">
-        <Icon name="ph:lock-simple" class="mr-1 align-[-2px]" />{{ $t('thoughtRecord.tool.privacy') }}
+        <Icon name="ph:lock-simple" class="mr-1 align-[-2px]" />{{ tablette ? tabletteText.privacy : $t('thoughtRecord.tool.privacy') }}
       </p>
     </div>
 
@@ -136,10 +136,10 @@
         </details>
 
         <div class="no-print flex flex-wrap gap-3">
-          <button type="button" class="inline-flex items-center gap-2 bg-sky-700 px-4 py-2 font-medium text-white hover:bg-sky-800 disabled:opacity-60" :disabled="exporting" @click="exportPdf">
+          <button type="button" class="inline-flex items-center gap-2 bg-sky-700 px-4 py-2 font-medium text-white hover:bg-sky-800 disabled:opacity-60" :disabled="exporting" @click="exportPdf" v-if="!tablette">
             <Icon name="ph:file-pdf" /> {{ $t('thoughtRecord.tool.s7.download') }}
           </button>
-          <button type="button" class="inline-flex items-center gap-2 border border-gray-300 px-4 py-2 text-gray-800 hover:bg-gray-50 dark:border-slate-600 dark:text-slate-100" @click="printPage">
+          <button type="button" class="inline-flex items-center gap-2 border border-gray-300 px-4 py-2 text-gray-800 hover:bg-gray-50 dark:border-slate-600 dark:text-slate-100" @click="printPage" v-if="!tablette">
             <Icon name="ph:printer" /> {{ $t('thoughtRecord.tool.s7.print') }}
           </button>
           <button type="button" class="inline-flex items-center gap-2 border border-gray-300 px-4 py-2 text-gray-800 hover:bg-gray-50 dark:border-slate-600 dark:text-slate-100" @click="restart">
@@ -172,6 +172,7 @@ import { buildThoughtRecord, downloadThoughtRecordPdf } from '~/utils/thoughtRec
 
 // Toutes les réponses restent en mémoire dans la page : rien n'est enregistré ni envoyé.
 const { tm, rt } = useI18n()
+const { tablette, tabletteText } = useTablette()
 const TOTAL = 7
 const step = ref(1)
 const otherEmotion = ref('')

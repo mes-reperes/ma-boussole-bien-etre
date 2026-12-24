@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="barre">#1E3A5F</color>
+    <style name="Theme.Boussole" parent="android:Theme.DeviceDefault.Light.NoActionBar">
+        <item name="android:windowBackground">@color/barre</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorAccent">#1D4ED8</item>
+    </style>
+</resources>

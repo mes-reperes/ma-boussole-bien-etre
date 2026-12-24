@@ -10,6 +10,7 @@
     <p v-if="strong" class="mb-3 leading-relaxed">
       {{ t.strongText }}
     </p>
+    <p v-if="tablette" class="mb-3 text-lg font-semibold">{{ tabletteText.crisis }}</p>
     <ul class="space-y-1 leading-relaxed">
       <li>
         <a href="tel:3114" class="font-semibold text-red-700 underline dark:text-red-300">3114</a>
@@ -52,5 +53,6 @@ const texts = {
   },
 }
 const { locale } = useI18n()
+const { tablette, tabletteText } = useTablette()
 const t = computed(() => texts[locale.value] || texts.en)
 </script>

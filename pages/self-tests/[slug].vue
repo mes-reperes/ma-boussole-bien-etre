@@ -169,7 +169,11 @@
             </details>
 
             <!-- Export -->
-            <div class="no-print border border-gray-200 bg-white p-6 dark:border-slate-600 dark:bg-slate-800">
+            <div v-if="tablette" class="border border-gray-200 bg-white p-6 dark:border-slate-600 dark:bg-slate-800">
+              <h2 class="mb-1 text-lg font-semibold text-gray-800 dark:text-slate-100">{{ tabletteText.keepTitle }}</h2>
+              <p class="text-gray-700 dark:text-slate-300">{{ tabletteText.keep }}</p>
+            </div>
+            <div v-else class="no-print border border-gray-200 bg-white p-6 dark:border-slate-600 dark:bg-slate-800">
               <h2 class="mb-1 text-lg font-semibold text-gray-800 dark:text-slate-100">Garder ou partager mes résultats</h2>
               <p class="mb-4 text-sm text-gray-600 dark:text-slate-300">
                 Le document contient la date, le score, l’interprétation et toutes vos réponses. Il est créé sur votre
@@ -231,6 +235,7 @@ import { optionsFor, nextIndex, askedPath, computeScore, needsSupport } from '~/
 import { buildReport, downloadReportPdf } from '~/utils/assessmentExport'
 
 const route = useRoute()
+const { tablette, tabletteText } = useTablette()
 const { locale } = useI18n()
 const localePath = useLocalePath()
 

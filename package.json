@@ -4,6 +4,7 @@
   "version": "2.1.0",
   "type": "module",
   "scripts": {
+    "tablette": "NUXT_PUBLIC_TABLETTE=true NUXT_APP_BASE_URL=/ NUXT_SITE_URL=https://appassets.androidplatform.net nuxt generate && node scripts/tablette.mjs",
     "build": "nuxt build",
     "dev": "nuxt dev",
     "dev-https": "nuxt dev --https --ssl-cert certs/localhost.pem --ssl-key certs/localhost-key.pem",

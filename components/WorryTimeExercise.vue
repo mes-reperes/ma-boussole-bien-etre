@@ -5,7 +5,7 @@
       <h1 class="ptitle">{{ $t('techniques.worryTime.name') }}</h1>
       <p class="mx-auto mb-2 max-w-2xl leading-relaxed text-gray-600 dark:text-slate-300">{{ $t('worryTime.tool.intro') }}</p>
       <p class="mx-auto max-w-2xl text-sm text-gray-500 dark:text-slate-400">
-        <Icon name="ph:lock-simple" class="mr-1 align-[-2px]" />{{ $t('worryTime.tool.privacy') }}
+        <Icon name="ph:lock-simple" class="mr-1 align-[-2px]" />{{ tablette ? tabletteText.privacy : $t('worryTime.tool.privacy') }}
       </p>
     </div>
 
@@ -130,7 +130,7 @@
         </div>
       </div>
 
-      <div v-if="worries.length" class="no-print text-center">
+      <div v-if="worries.length && !tablette" class="no-print text-center">
         <button type="button" class="inline-flex items-center gap-2 border border-gray-300 bg-white px-4 py-2 text-gray-800 hover:bg-gray-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100" @click="print">
           <Icon name="ph:printer" /> {{ $t('worryTime.tool.print') }}
         </button>
@@ -142,6 +142,7 @@
 <script setup>
 // Tout reste en mémoire dans la page : aucune inquiétude n'est enregistrée ni envoyée.
 const localePath = useLocalePath()
+const { tablette, tabletteText } = useTablette()
 
 const draft = ref('')
 const worries = ref([])
