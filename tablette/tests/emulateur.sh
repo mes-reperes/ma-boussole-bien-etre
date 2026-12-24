@@ -28,7 +28,17 @@ adb shell am force-stop $PKG
 echo "== 1 bis. Verrouillage simple : sans ordinateur, sans rien effacer"
 CODE_ANDROID=7391
 CODE_SOIGNANT=482915
-ui() { adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1; adb shell cat /sdcard/ui.xml > /tmp/ui.xml; }
+ui() {
+  # Échoue parfois quand l'écran est en train de changer : on réessaie
+  for _ in 1 2 3 4 5; do
+    adb shell uiautomator dump /data/local/tmp/ui.xml > /dev/null 2>&1 || true
+    if adb shell cat /data/local/tmp/ui.xml > /tmp/ui.xml 2> /dev/null && [ -s /tmp/ui.xml ]; then
+      adb shell rm -f /data/local/tmp/ui.xml
+      return 0
+    fi
+    sleep 2
+  done
+}
 # Touche l'élément dont le texte est (ou contient) $1 (attend jusqu'à 30 s) ; $2 = nombre de touches
 tap() {
   for _ in $(seq 1 15); do
