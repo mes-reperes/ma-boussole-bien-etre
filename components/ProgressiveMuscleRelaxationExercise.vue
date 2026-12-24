@@ -13,7 +13,7 @@
 
         <button
           @click="startExercise"
-          class="mx-auto flex items-center gap-2 bg-blue-600 px-8 py-4 text-lg font-medium text-white transition-colors duration-200 hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-600"
+          class="mx-auto flex items-center gap-2 bg-blue-600 px-8 py-4 text-lg font-medium text-white transition-colors duration-200 hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-700"
         >
           <Icon name="ph:play-fill" class="text-xl" />
           <span>{{ $t('progressiveMuscleRelaxation.interface.beginExercise') }}</span>
@@ -166,7 +166,7 @@
             <button
               v-if="currentState === 'prepare'"
               @click="startCurrentGroup"
-              class="flex items-center gap-1.5 bg-green-600 px-4 py-2 text-sm font-medium text-white transition-colors duration-100 hover:bg-green-700"
+              class="flex items-center gap-1.5 bg-green-700 px-4 py-2 text-sm font-medium text-white transition-colors duration-100 hover:bg-green-800"
             >
               <Icon name="ph:play-fill" class="text-base" />
               <span>{{ $t('progressiveMuscleRelaxation.interface.start') }}</span>
@@ -176,7 +176,7 @@
               v-if="currentState !== 'prepare'"
               @click="isPaused ? resumeExercise() : pauseExercise()"
               class="flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white transition-colors duration-100"
-              :class="isPaused ? 'bg-green-600 hover:bg-green-700' : 'bg-orange-600 hover:bg-orange-700'"
+              :class="isPaused ? 'bg-green-700 hover:bg-green-800' : 'bg-orange-700 hover:bg-orange-800'"
             >
               <Icon :name="isPaused ? 'ph:play-fill' : 'ph:pause-fill'" class="text-base" />
               <span>{{ isPaused ? $t('progressiveMuscleRelaxation.interface.resume') : $t('progressiveMuscleRelaxation.interface.pause') }}</span>

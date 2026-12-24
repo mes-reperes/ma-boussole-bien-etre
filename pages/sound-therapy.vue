@@ -22,7 +22,7 @@
             <!-- Frequency Selection -->
             <div class="mb-8">
               <h4 class="mb-6 text-xl font-medium text-gray-900 dark:text-slate-100">{{ $t("soundTherapy.interface.frequency") }}</h4>
-              <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+              <div class="grid grid-cols-2 gap-3 lg:grid-cols-4" role="radiogroup" :aria-label="$t('soundTherapy.interface.frequency')">
                 <button
                   v-for="freq in frequencies"
                   :key="freq.value"
@@ -33,13 +33,12 @@
                       ? 'border-purple-500 dark:border-purple-400 bg-purple-50 dark:bg-purple-900/30'
                       : 'border-gray-200 dark:border-slate-600 bg-white dark:bg-slate-700',
                   ]"
-                  :aria-pressed="selectedFrequency?.value === freq.value"
                   :aria-label="`${$t(`soundTherapy.frequencies.${freq.index}.name`)} - ${$t(`soundTherapy.frequencies.${freq.index}.description`)}`"
                   role="radio"
                   :aria-checked="selectedFrequency?.value === freq.value"
                 >
                   <div class="text-sm font-semibold text-gray-900 dark:text-slate-100">{{ $t(`soundTherapy.frequencies.${freq.index}.name`) }}</div>
-                  <div class="mt-1 text-xs leading-tight text-gray-500 dark:text-slate-400">{{ $t(`soundTherapy.frequencies.${freq.index}.description`) }}</div>
+                  <div class="mt-1 text-xs leading-tight text-gray-600 dark:text-slate-300">{{ $t(`soundTherapy.frequencies.${freq.index}.description`) }}</div>
                 </button>
               </div>
             </div>
@@ -62,7 +61,7 @@
                     ]"
                   >
                     <div class="font-medium text-gray-900 dark:text-slate-100">{{ $t(`soundTherapy.binauralBeats.${beat.index}.name`) }}</div>
-                    <div class="mt-1 text-xs text-gray-500 dark:text-slate-400">{{ $t(`soundTherapy.binauralBeats.${beat.index}.description`) }}</div>
+                    <div class="mt-1 text-xs text-gray-600 dark:text-slate-300">{{ $t(`soundTherapy.binauralBeats.${beat.index}.description`) }}</div>
                   </button>
                 </div>
               </div>
@@ -83,7 +82,7 @@
                     ]">
                   >
                     <div class="font-medium text-gray-900 dark:text-slate-100">{{ $t(`soundTherapy.modulation.${preset.index}.name`) }}</div>
-                    <div class="mt-1 text-xs text-gray-500 dark:text-slate-400">{{ $t(`soundTherapy.modulation.${preset.index}.description`) }}</div>
+                    <div class="mt-1 text-xs text-gray-600 dark:text-slate-300">{{ $t(`soundTherapy.modulation.${preset.index}.description`) }}</div>
                   </button>
                 </div>
               </div>
@@ -93,7 +92,7 @@
                 <h5 class="mb-4 text-lg font-medium text-gray-900 dark:text-slate-100">{{ $t("soundTherapy.interface.volume") }}</h5>
                 <div class="border border-gray-200 dark:border-slate-600 bg-gray-50 dark:bg-slate-700 p-4 transition-colors duration-200">
                   <div class="flex items-center gap-4">
-                    <Icon name="ph:speaker-high" class="flex-shrink-0 text-gray-500 dark:text-slate-400" />
+                    <Icon name="ph:speaker-high" class="flex-shrink-0 text-gray-600 dark:text-slate-300" />
                     <div class="flex-1">
                       <input
                         type="range"
@@ -107,7 +106,7 @@
                         aria-valuemin="0"
                         aria-valuemax="100"
                       />
-                      <div class="mt-2 flex justify-between text-xs text-gray-500 dark:text-slate-400">
+                      <div class="mt-2 flex justify-between text-xs text-gray-600 dark:text-slate-300">
                         <span>0%</span>
                         <span class="font-medium">{{ volume }}%</span>
                         <span>100%</span>

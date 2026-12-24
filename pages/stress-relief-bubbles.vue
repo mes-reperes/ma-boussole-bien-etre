@@ -33,7 +33,7 @@
 
             <button
               @click="resetBubbles"
-              class="mx-auto flex items-center gap-2 bg-teal-600 hover:bg-teal-700 dark:bg-teal-500 dark:hover:bg-teal-600 px-8 py-4 text-lg font-medium text-white shadow-md transition-colors duration-200 active:shadow-sm"
+              class="mx-auto flex items-center gap-2 bg-teal-700 hover:bg-teal-800 dark:bg-teal-700 dark:hover:bg-teal-800 px-8 py-4 text-lg font-medium text-white shadow-md transition-colors duration-200 active:shadow-sm"
             >
               <Icon name="ph:arrow-clockwise" class="text-xl" />
               <span>{{ $t("stressReliefBubbles.resetButton") }}</span>

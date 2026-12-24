@@ -32,7 +32,7 @@
 
         <button
           @click="startExercise"
-          class="mx-auto flex items-center gap-2 bg-indigo-600 dark:bg-indigo-500 px-8 py-4 text-lg font-medium text-white transition-colors duration-100 hover:bg-indigo-700 dark:hover:bg-indigo-600"
+          class="mx-auto flex items-center gap-2 bg-indigo-600 dark:bg-indigo-600 px-8 py-4 text-lg font-medium text-white transition-colors duration-100 hover:bg-indigo-700 dark:hover:bg-indigo-700"
         >
           <Icon name="ph:play-fill" class="text-xl" />
           <span>{{ $t("thoughtLabeling.interface.beginExercise") }}</span>
@@ -117,7 +117,7 @@
             <button
               @click="setCurrentThought"
               :disabled="!thoughtInput.trim()"
-              class="flex w-full items-center justify-center gap-2 bg-indigo-600 dark:bg-indigo-500 px-6 py-3 font-medium text-white transition-colors duration-100 hover:bg-indigo-700 dark:hover:bg-indigo-600 disabled:cursor-not-allowed disabled:bg-gray-300 dark:disabled:bg-slate-600"
+              class="flex w-full items-center justify-center gap-2 bg-indigo-600 dark:bg-indigo-600 px-6 py-3 font-medium text-white transition-colors duration-100 hover:bg-indigo-700 dark:hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-gray-300 dark:disabled:bg-slate-600"
             >
               <span>{{ $t("thoughtLabeling.interface.labelThisThoughtButton") }}</span>
               <Icon name="ph:arrow-right" class="text-lg" />
@@ -211,7 +211,7 @@
               <button
                 @click="saveThought"
                 :disabled="selectedLabels.length === 0"
-                class="flex items-center gap-2 bg-green-600 px-6 py-3 font-medium text-white transition-colors duration-100 hover:bg-green-700 disabled:cursor-not-allowed disabled:bg-gray-300"
+                class="flex items-center gap-2 bg-green-700 px-6 py-3 font-medium text-white transition-colors duration-100 hover:bg-green-800 disabled:cursor-not-allowed disabled:bg-gray-300"
               >
                 <Icon name="ph:check" class="text-lg" />
                 <span>{{ $t("thoughtLabeling.interface.continue") }}</span>
@@ -273,7 +273,7 @@
 
         <button
           @click="resetExercise"
-          class="mx-auto flex items-center gap-2 bg-indigo-600 dark:bg-indigo-500 px-8 py-4 text-lg font-medium text-white transition-colors duration-100 hover:bg-indigo-700 dark:hover:bg-indigo-600"
+          class="mx-auto flex items-center gap-2 bg-indigo-600 dark:bg-indigo-600 px-8 py-4 text-lg font-medium text-white transition-colors duration-100 hover:bg-indigo-700 dark:hover:bg-indigo-700"
         >
           <Icon name="ph:arrow-clockwise" class="text-xl" />
           <span>{{ $t("thoughtLabeling.interface.practiceAgain") }}</span>

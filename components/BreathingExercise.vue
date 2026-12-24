@@ -43,7 +43,7 @@
 
         <button
           @click="startExercise"
-          class="mx-auto flex items-center gap-2 bg-cyan-600 hover:bg-cyan-700 dark:bg-cyan-500 dark:hover:bg-cyan-600 px-8 py-4 text-lg font-medium text-white transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2"
+          class="mx-auto flex items-center gap-2 bg-cyan-700 hover:bg-cyan-800 dark:bg-cyan-700 dark:hover:bg-cyan-800 px-8 py-4 text-lg font-medium text-white transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2"
           :aria-label="$t('breathing.buttons.beginAriaLabel')"
         >
           <Icon name="ph:play-fill" class="text-xl" />
@@ -192,7 +192,7 @@
 
         <button
           @click="resetExercise"
-          class="mx-auto flex items-center gap-2 bg-cyan-600 hover:bg-cyan-700 dark:bg-cyan-500 dark:hover:bg-cyan-600 px-8 py-4 text-lg font-medium text-white transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2"
+          class="mx-auto flex items-center gap-2 bg-cyan-700 hover:bg-cyan-800 dark:bg-cyan-700 dark:hover:bg-cyan-800 px-8 py-4 text-lg font-medium text-white transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2"
           :aria-label="$t('breathing.buttons.practiceAgainAriaLabel')"
         >
           <Icon name="ph:arrow-clockwise" class="text-xl" />

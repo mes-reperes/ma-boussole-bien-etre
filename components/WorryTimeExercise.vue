@@ -26,7 +26,7 @@
             :placeholder="$t('worryTime.tool.placeholder')"
             class="flex-1 border border-gray-300 bg-white px-3 py-2 text-gray-800 focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-300 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
           />
-          <button type="submit" class="bg-amber-600 px-5 py-2 font-medium text-white hover:bg-amber-700 disabled:opacity-50" :disabled="!draft.trim()">
+          <button type="submit" class="bg-amber-700 px-5 py-2 font-medium text-white hover:bg-amber-800 disabled:opacity-50" :disabled="!draft.trim()">
             {{ $t('worryTime.tool.add') }}
           </button>
         </form>
@@ -86,7 +86,7 @@
           >
             {{ m }} {{ $t('worryTime.tool.minutes') }}
           </button>
-          <button type="button" class="ml-auto inline-flex items-center gap-2 bg-amber-600 px-5 py-2 font-medium text-white hover:bg-amber-700" @click="start">
+          <button type="button" class="ml-auto inline-flex items-center gap-2 bg-amber-700 px-5 py-2 font-medium text-white hover:bg-amber-800" @click="start">
             <Icon name="ph:play-fill" /> {{ $t('worryTime.tool.start') }}
           </button>
         </div>

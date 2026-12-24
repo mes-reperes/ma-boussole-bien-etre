@@ -34,7 +34,7 @@
 
         <button
           @click="startExercise"
-          class="mx-auto flex items-center gap-2 bg-green-600 dark:bg-green-500 px-8 py-4 text-lg font-medium text-white transition-colors duration-100 hover:bg-green-700 dark:hover:bg-green-600 touch-manipulation"
+          class="mx-auto flex items-center gap-2 bg-green-700 dark:bg-green-700 px-8 py-4 text-lg font-medium text-white transition-colors duration-100 hover:bg-green-800 dark:hover:bg-green-800 touch-manipulation"
         >
           <Icon name="ph:play-fill" class="text-xl" />
           <span>{{ $t("grounding.exercise.beginExercise") }}</span>
@@ -199,7 +199,7 @@
                 :class="[
                   'flex min-w-[90px] items-center justify-center gap-2 px-4 py-3 text-sm font-medium transition-colors duration-100 touch-manipulation',
                   (currentStep === 5 ? senses.taste.checked === 1 : canProceedToNext)
-                    ? 'bg-green-600 hover:bg-green-700 text-white'
+                    ? 'bg-green-700 hover:bg-green-800 text-white'
                     : 'cursor-not-allowed bg-gray-100 dark:bg-slate-700 text-gray-400 dark:text-slate-500',
                 ]"
               >
@@ -242,7 +242,7 @@
 
         <button
           @click="startExercise"
-          class="mx-auto flex items-center gap-2 bg-green-600 dark:bg-green-500 px-8 py-4 text-lg font-medium text-white transition-colors duration-100 hover:bg-green-700 dark:hover:bg-green-600 touch-manipulation"
+          class="mx-auto flex items-center gap-2 bg-green-700 dark:bg-green-700 px-8 py-4 text-lg font-medium text-white transition-colors duration-100 hover:bg-green-800 dark:hover:bg-green-800 touch-manipulation"
         >
           <Icon name="ph:arrow-counter-clockwise" class="text-xl" />
           <span>{{ $t("grounding.exercise.practiceAgain") }}</span>
