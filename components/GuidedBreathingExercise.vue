@@ -33,10 +33,10 @@
             </div>
             <p class="mb-2 font-semibold text-gray-800 dark:text-slate-100">{{ technique.name }}</p>
             <p class="mb-3 text-sm text-gray-600 dark:text-slate-300">{{ technique.description }}</p>
-            <div class="text-xs font-medium" :style="{ color: technique.color }">
+            <div class="text-xs font-medium text-gray-700 dark:text-slate-200">
               {{ technique.timing }}
             </div>
-            <div class="mt-2 text-xs text-gray-500 dark:text-slate-400">
+            <div class="mt-2 text-xs text-gray-600 dark:text-slate-300">
               {{ technique.bestFor }}
             </div>
           </div>
@@ -49,7 +49,7 @@
 
         <button
           @click="startExercise"
-          class="mx-auto flex items-center gap-2 bg-blue-600 dark:bg-blue-500 px-8 py-4 text-lg font-medium text-white transition-colors duration-100 hover:bg-blue-700 dark:hover:bg-blue-600"
+          class="mx-auto flex items-center gap-2 bg-blue-600 dark:bg-blue-600 px-8 py-4 text-lg font-medium text-white transition-colors duration-100 hover:bg-blue-700 dark:hover:bg-blue-700"
         >
           <Icon name="ph:play-fill" class="text-xl" />
           <span>{{ $t('guidedBreathing.interface.begin') }} {{ currentTechnique.name }}</span>
@@ -100,7 +100,7 @@
             <div class="mb-4">
               <div class="mb-2 flex items-center justify-between">
                 <span class="text-sm font-medium text-gray-700 dark:text-slate-200">{{ $t('guidedBreathing.interface.sessionProgress') }}</span>
-                <span class="text-sm text-gray-500 dark:text-slate-400">{{ currentCycle }}/{{ totalCycles }}</span>
+                <span class="text-sm text-gray-600 dark:text-slate-300">{{ currentCycle }}/{{ totalCycles }}</span>
               </div>
               <!-- Stepped progress indicator -->
               <div class="flex gap-1">
@@ -120,7 +120,7 @@
             <div class="mb-6">
               <div class="mb-2 flex items-center justify-between">
                 <span class="text-sm font-medium text-gray-700 dark:text-slate-200">{{ $t('guidedBreathing.interface.currentPhase') }}</span>
-                <span class="font-mono text-sm text-gray-500 dark:text-slate-400">{{
+                <span class="font-mono text-sm text-gray-600 dark:text-slate-300">{{
                   formatCountdown(remainingTime)
                 }}</span>
               </div>
@@ -145,7 +145,7 @@
             <button
               v-if="!exerciseStarted || isPaused"
               @click="isPaused ? resumeExercise() : startExercise()"
-              class="flex items-center gap-2 bg-green-600 dark:bg-green-500 px-6 py-3 font-medium text-white transition-colors duration-100 hover:bg-green-700 dark:hover:bg-green-600"
+              class="flex items-center gap-2 bg-green-700 dark:bg-green-700 px-6 py-3 font-medium text-white transition-colors duration-100 hover:bg-green-800 dark:hover:bg-green-800"
             >
               <Icon name="ph:play-fill" class="text-lg" />
               <span>{{
@@ -180,7 +180,7 @@
       <p class="mb-4 text-gray-600 dark:text-slate-300">
         {{ $t('guidedBreathing.interface.excellentWork', { completedCycles, techniqueName: currentTechnique.name, totalTime: formatTime(totalSessionTime) }) }}
       </p>
-      <div class="flex items-center justify-center gap-4 text-sm text-gray-500 dark:text-slate-400">
+      <div class="flex items-center justify-center gap-4 text-sm text-gray-600 dark:text-slate-300">
         <div class="flex items-center gap-1">
           <Icon name="ph:wind-fill" class="text-blue-400" />
           <span>{{ $t('guidedBreathing.interface.breathingOptimized') }}</span>

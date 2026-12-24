@@ -120,7 +120,7 @@
 
       <button
         @click="startExercise"
-        class="mx-auto flex items-center gap-2 bg-blue-600 px-8 py-4 text-lg font-medium text-white transition-colors duration-200 hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-600"
+        class="mx-auto flex items-center gap-2 bg-blue-600 px-8 py-4 text-lg font-medium text-white transition-colors duration-200 hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-700"
       >
         <Icon name="ph:play-fill" class="text-xl" />
         <span>{{ $t('peacefulVisualization.interface.visitAnotherPlace') }}</span>

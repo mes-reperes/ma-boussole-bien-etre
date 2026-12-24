@@ -136,7 +136,7 @@
         </details>
 
         <div class="no-print flex flex-wrap gap-3">
-          <button type="button" class="inline-flex items-center gap-2 bg-sky-600 px-4 py-2 font-medium text-white hover:bg-sky-700 disabled:opacity-60" :disabled="exporting" @click="exportPdf">
+          <button type="button" class="inline-flex items-center gap-2 bg-sky-700 px-4 py-2 font-medium text-white hover:bg-sky-800 disabled:opacity-60" :disabled="exporting" @click="exportPdf">
             <Icon name="ph:file-pdf" /> {{ $t('thoughtRecord.tool.s7.download') }}
           </button>
           <button type="button" class="inline-flex items-center gap-2 border border-gray-300 px-4 py-2 text-gray-800 hover:bg-gray-50 dark:border-slate-600 dark:text-slate-100" @click="printPage">
@@ -154,7 +154,7 @@
         <button type="button" class="inline-flex items-center gap-2 px-3 py-2 text-gray-600 hover:text-gray-900 disabled:opacity-40 dark:text-slate-300" :disabled="step === 1" @click="step--">
           <Icon name="ph:arrow-left" /> {{ $t('thoughtRecord.tool.prev') }}
         </button>
-        <button type="button" class="inline-flex items-center gap-2 bg-sky-600 px-5 py-2 font-medium text-white hover:bg-sky-700" @click="next">
+        <button type="button" class="inline-flex items-center gap-2 bg-sky-700 px-5 py-2 font-medium text-white hover:bg-sky-800" @click="next">
           {{ step === TOTAL - 1 ? $t('thoughtRecord.tool.finish') : $t('thoughtRecord.tool.next') }} <Icon name="ph:arrow-right" />
         </button>
       </div>

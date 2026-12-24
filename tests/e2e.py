@@ -109,6 +109,10 @@ with sync_playwright() as p:
     text = pdf_text(page, page.get_by_role("button", name="Télécharger en PDF"))
     check("PHQ-9" in text and "Essai" in text and "9" in text, "PHQ-9 : export PDF lisible")
 
+    page.goto(f"{BASE}en/self-tests/", wait_until="networkidle")
+    notice = page.get_by_role("alert").first.inner_text()
+    check("Need help right now?" in notice and "3114" in notice, "message d'aide en anglais sur les pages anglaises")
+
     # 4. Export PDF de la fiche pensée, avec du HTML saisi : il doit rester du texte
     page.goto(f"{BASE}thought-record/", wait_until="networkidle")
     fields = {1: "#tr-situation", 3: "#tr-thought", 5: "#tr-for", 6: "#tr-alt"}

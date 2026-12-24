@@ -19,7 +19,7 @@
               <p class="mb-3 text-sm leading-relaxed text-gray-700 dark:text-slate-300">
                 {{ $t("guidedBreathing.techniquesOverview.coherence.description") }}
               </p>
-              <div class="text-xs font-medium text-pink-600 dark:text-pink-400">
+              <div class="text-xs font-medium text-pink-700 dark:text-pink-400">
                 {{ $t("guidedBreathing.techniquesOverview.coherence.bestFor") }}
               </div>
             </div>
@@ -35,7 +35,7 @@
               <p class="mb-3 text-sm leading-relaxed text-gray-700 dark:text-slate-300">
                 {{ $t("guidedBreathing.techniquesOverview.boxBreathing.description") }}
               </p>
-              <div class="text-xs font-medium text-blue-600 dark:text-blue-400">
+              <div class="text-xs font-medium text-blue-700 dark:text-blue-400">
                 {{ $t("guidedBreathing.techniquesOverview.boxBreathing.bestFor") }}
               </div>
             </div>
@@ -52,7 +52,7 @@
               <p class="mb-3 text-sm leading-relaxed text-gray-700 dark:text-slate-300">
                 {{ $t("guidedBreathing.techniquesOverview.calming.description") }}
               </p>
-              <div class="text-xs font-medium text-purple-600 dark:text-purple-400">
+              <div class="text-xs font-medium text-purple-700 dark:text-purple-400">
                 {{ $t("guidedBreathing.techniquesOverview.calming.bestFor") }}
               </div>
             </div>
@@ -69,7 +69,7 @@
               <p class="mb-3 text-sm leading-relaxed text-gray-700 dark:text-slate-300">
                 {{ $t("guidedBreathing.techniquesOverview.energizing.description") }}
               </p>
-              <div class="text-xs font-medium text-green-600 dark:text-green-400">
+              <div class="text-xs font-medium text-green-700 dark:text-green-400">
                 {{ $t("guidedBreathing.techniquesOverview.energizing.bestFor") }}
               </div>
             </div>
@@ -86,7 +86,7 @@
               <p class="mb-3 text-sm leading-relaxed text-gray-700 dark:text-slate-300">
                 {{ $t("guidedBreathing.techniquesOverview.quickReset.description") }}
               </p>
-              <div class="text-xs font-medium text-orange-600 dark:text-orange-400">
+              <div class="text-xs font-medium text-orange-700 dark:text-orange-400">
                 {{ $t("guidedBreathing.techniquesOverview.quickReset.bestFor") }}
               </div>
             </div>
