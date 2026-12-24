@@ -289,7 +289,7 @@ public class KioskActivity extends Activity {
 
     private void staffTap() {
         long now = SystemClock.elapsedRealtime();
-        if (now - firstTap > 3000) {
+        if (now - firstTap > 5000) {
             firstTap = now;
             taps = 0;
         }

@@ -107,7 +107,12 @@ grep "topResumedActivity" /tmp/act.txt | grep -q $PKG
 accept_pin
 is_pinned
 echo "-- sortie avec le code soignant"
-tap "Ma boussole" 5
+for _ in 1 2 3; do
+  tap "Ma boussole" 5
+  ui
+  if grep -q "Valider" /tmp/ui.xml; then break; fi
+  sleep 6
+done
 adb shell input text $CODE_SOIGNANT
 tap "Valider"
 tap "Quitter Ma boussole"
