@@ -12,12 +12,6 @@
       ]"
       :aria-describedby="`technique-${technique.id}-description`"
     >
-      <span
-        v-if="technique.isNew"
-        class="absolute top-2 right-2 text-[10px] font-bold px-1.5 py-0.5 rounded bg-gradient-to-r from-green-500 to-emerald-500 text-white uppercase tracking-wide shadow-sm"
-      >
-        New
-      </span>
       <div class="flex flex-col items-center text-center">
         <div class="mb-4 transition-transform duration-200 group-hover:scale-110">
           <Icon :name="technique.icon" class="text-5xl" :class="technique.iconColor" />

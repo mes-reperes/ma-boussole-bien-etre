@@ -28,8 +28,7 @@ export const useTechniques = () => {
       id: 'peacefulVisualization',
       icon: 'material-symbols:landscape',
       iconColor: 'text-green-600',
-      tags: ['moderate-anxiety', 'medium-time'],
-      isNew: true
+      tags: ['moderate-anxiety', 'medium-time']
     },
     'thought-labeling': {
       id: 'thoughtLabeling',
@@ -59,36 +58,31 @@ export const useTechniques = () => {
       id: 'worryTime',
       icon: 'ph:hourglass-medium-fill',
       iconColor: 'text-amber-600',
-      tags: ['moderate-anxiety', 'medium-time'],
-      isNew: true
+      tags: ['moderate-anxiety', 'medium-time']
     },
     'leaves-on-stream': {
       id: 'leavesOnStream',
       icon: 'ph:leaf-fill',
       iconColor: 'text-emerald-600',
-      tags: ['moderate-anxiety', 'short-time'],
-      isNew: true
+      tags: ['moderate-anxiety', 'short-time']
     },
     'self-compassion': {
       id: 'selfCompassion',
       icon: 'ph:hand-heart-fill',
       iconColor: 'text-rose-600',
-      tags: ['moderate-anxiety', 'short-time'],
-      isNew: true
+      tags: ['moderate-anxiety', 'short-time']
     },
     'thought-record': {
       id: 'thoughtRecord',
       icon: 'ph:magnifying-glass-fill',
       iconColor: 'text-sky-600',
-      tags: ['moderate-anxiety', 'medium-time'],
-      isNew: true
+      tags: ['moderate-anxiety', 'medium-time']
     },
     'fidget-spinner': {
       id: 'fidgetSpinner',
       icon: 'ph:spinner-gap',
       iconColor: 'text-lime-600',
-      tags: ['high-anxiety', 'short-time'],
-      isNew: true
+      tags: ['high-anxiety', 'short-time']
     }
   }
 
