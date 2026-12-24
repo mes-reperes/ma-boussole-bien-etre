@@ -18,11 +18,10 @@ Il faut une tablette sous Android 9 ou plus récent, un câble USB et un ordinat
 
 > **La première étape efface toute la tablette.**
 
-1. Réinitialiser la tablette. Au redémarrage, **n'ajouter aucun compte** (Google, Samsung…) ni code de déverrouillage :
-   Android refuserait le verrouillage.
-2. Mettre à jour « Android System WebView » (version 111 ou plus récente). Sans compte, installer l'APK fourni par Google
-   n'est pas toujours possible : dans ce cas, installer d'abord les mises à jour du système. L'application prévient si la
-   version est trop ancienne.
+1. Réinitialiser la tablette, sans ajouter de compte (Google, Samsung…) ni de code de déverrouillage.
+2. Installer les mises à jour du système, puis vérifier dans Paramètres › Applications que « Android System WebView »
+   (ou Chrome) est en version 111 ou plus récente. Sinon : ajouter un compte Google, mettre à jour depuis le Play Store,
+   puis **supprimer ce compte**. Android refuse le verrouillage tant qu'un compte est présent.
 3. Activer le débogage USB : Paramètres › À propos › toucher 7 fois « Numéro de build », puis Options pour les
    développeurs › Débogage USB.
 4. Brancher la tablette, puis, sur l'ordinateur :
