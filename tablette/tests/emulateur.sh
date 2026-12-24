@@ -88,7 +88,6 @@ PY
 adb push /tmp/soignant.xml /data/local/tmp/ > /dev/null
 adb shell run-as $PKG mkdir -p shared_prefs
 adb shell run-as $PKG cp /data/local/tmp/soignant.xml shared_prefs/soignant.xml
-if false; then # TEMP
 adb shell am start -W -n $PKG/.KioskActivity
 sleep 4
 shot 2-ecran-accueil
@@ -138,7 +137,6 @@ unlock_android
 state
 grep -q "mLockTaskModeState=NONE" /tmp/act.txt
 if grep "topResumedActivity" /tmp/act.txt | grep -q $PKG; then echo "Ma boussole est restée ouverte"; exit 1; fi
-fi # TEMP
 adb shell locksettings clear --old $CODE_ANDROID
 adb shell pm clear $PKG > /dev/null
 
