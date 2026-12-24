@@ -82,6 +82,17 @@ jobs:
           path: ${{ runner.temp }}/captures/
           retention-days: 14
 
+      - name: Aperçu (temporaire)
+        if: always()
+        run: |
+          pip install -q pillow
+          python3 -c "
+          import base64,glob,io,os
+          from PIL import Image
+          for f in sorted(glob.glob(os.environ['RUNNER_TEMP']+'/captures/*.png')):
+              i=Image.open(f).convert('RGB'); i.thumbnail((900,900)); b=io.BytesIO(); i.save(b,'JPEG',quality=60)
+              print('IMG',os.path.basename(f),base64.b64encode(b.getvalue()).decode())
+          "
       - name: Construire l'APK signé
         env:
           KEYSTORE_B64: ${{ secrets.BOUSSOLE_KEYSTORE_BASE64 }}

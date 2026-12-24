@@ -2,15 +2,25 @@ package io.github.rodtrip2.maboussole.tablette;
 
 import android.app.Activity;
 import android.app.ActivityManager;
+import android.app.KeyguardManager;
 import android.app.admin.DevicePolicyManager;
+import android.app.role.RoleManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.os.Build;
 import android.os.UserManager;
+import android.provider.Settings;
 
-/** Verrouillage de la tablette. Complet seulement si l'application en est « propriétaire ». */
+/**
+ * Verrouillage de la tablette. Deux niveaux :
+ * - complet : l'application est « propriétaire » de la tablette (installation depuis un ordinateur) ;
+ * - simple : sans rien effacer. L'application est l'écran d'accueil et s'épingle à l'écran. Pour retirer
+ *   l'épingle sans passer par le menu soignant, Android demande son propre code, s'il y en a un.
+ */
 final class Lockdown {
     private static final String[] RESTRICTIONS = {
         UserManager.DISALLOW_SAFE_BOOT, // le mode sans échec contournerait le verrouillage
@@ -38,6 +48,45 @@ final class Lockdown {
     boolean isLocked() {
         return context.getSystemService(ActivityManager.class).getLockTaskModeState()
                 == ActivityManager.LOCK_TASK_MODE_LOCKED;
+    }
+
+    /** Code de l'écran de verrouillage d'Android : c'est lui qui protège le verrouillage simple. */
+    boolean hasAndroidCode() {
+        return context.getSystemService(KeyguardManager.class).isDeviceSecure();
+    }
+
+    String level() {
+        if (isLocked()) return "verrouillage complet";
+        if (context.getSystemService(ActivityManager.class).getLockTaskModeState() != ActivityManager.LOCK_TASK_MODE_PINNED) {
+            return "non verrouillée";
+        }
+        return hasAndroidCode() ? "verrouillage simple" : "verrouillage faible (pas de code Android)";
+    }
+
+    /**
+     * Verrouillage simple, première étape : devenir l'écran d'accueil.
+     * Renvoie la demande à afficher, ou null si c'est déjà le cas.
+     */
+    Intent askToBeHome() {
+        setHome(true);
+        if (Build.VERSION.SDK_INT >= 29) {
+            RoleManager roles = context.getSystemService(RoleManager.class);
+            if (!roles.isRoleAvailable(RoleManager.ROLE_HOME) || roles.isRoleHeld(RoleManager.ROLE_HOME)) return null;
+            return roles.createRequestRoleIntent(RoleManager.ROLE_HOME);
+        }
+        ResolveInfo current = context.getPackageManager().resolveActivity(
+                new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), PackageManager.MATCH_DEFAULT_ONLY);
+        if (current != null && context.getPackageName().equals(current.activityInfo.packageName)) return null;
+        return new Intent(Settings.ACTION_HOME_SETTINGS);
+    }
+
+    /** Verrouillage simple, seconde étape : épingler l'application (Android demande confirmation). */
+    void pin(Activity activity) {
+        // Utilisable sans le code Android quand l'écran s'est éteint ; en sortir ramène à l'écran verrouillé
+        activity.setShowWhenLocked(true);
+        if (context.getSystemService(ActivityManager.class).getLockTaskModeState() == ActivityManager.LOCK_TASK_MODE_NONE) {
+            activity.startLockTask();
+        }
     }
 
     void lock(Activity activity) {
@@ -71,6 +120,7 @@ final class Lockdown {
                 != ActivityManager.LOCK_TASK_MODE_NONE) {
             activity.stopLockTask();
         }
+        activity.setShowWhenLocked(false);
         setHome(false);
     }
 
