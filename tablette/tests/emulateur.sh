@@ -127,8 +127,11 @@ adb shell locksettings clear --old $CODE_ANDROID
 adb shell pm clear $PKG > /dev/null
 
 echo "== 1 ter. Utilisateur Android « Ma Boussole », sans code"
-adb root > /dev/null; sleep 5; adb wait-for-device
+adb root || true # coupe la connexion un instant
+sleep 8
+adb wait-for-device
 adb shell setprop fw.max_users 4
+adb shell pm get-max-users
 U=$(adb shell pm create-user "Ma\ Boussole" | grep -o '[0-9]\+' | tail -1)
 echo "utilisateur $U"
 adb shell settings put --user $U secure user_setup_complete 1
