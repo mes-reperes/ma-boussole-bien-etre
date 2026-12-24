@@ -47,6 +47,16 @@ PY
   done
   echo "Introuvable à l'écran : $1"; grep -o ' text="[^"]\+"' /tmp/ui.xml | head -30; exit 1
 }
+# « Got it » de la demande d'épinglage : fenêtre du système, invisible pour uiautomator, donc touchée par sa position
+accept_pin() {
+  adb exec-out screencap -p > /tmp/pin.png
+  XY=$(python3 -c "
+import struct
+w, h = struct.unpack('>II', open('/tmp/pin.png', 'rb').read(24)[16:24])
+print(int(w * 0.59), int(h * 0.961))")
+  adb shell input tap $XY
+  sleep 3
+}
 state() { adb shell dumpsys activity activities > /tmp/act.txt; grep -E "mLockTaskModeState|topResumedActivity" /tmp/act.txt; }
 is_pinned() { state; grep -q "mLockTaskModeState=PINNED" /tmp/act.txt; grep "topResumedActivity" /tmp/act.txt | grep -q $PKG; }
 unlock_android() { adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard; sleep 2; adb shell input text $CODE_ANDROID; adb shell input keyevent KEYCODE_ENTER; sleep 4; }
@@ -69,8 +79,7 @@ tap "Ma boussole – tablette"
 tap "Set as default"
 sleep 3
 shot 3-epingle
-tap "Got it"
-sleep 3
+accept_pin
 is_pinned
 echo "-- tentatives de sortie"
 adb shell input keyevent KEYCODE_HOME
@@ -95,7 +104,7 @@ unlock_android
 sleep 10
 state
 grep "topResumedActivity" /tmp/act.txt | grep -q $PKG
-tap "Got it"
+accept_pin
 is_pinned
 echo "-- sortie avec le code soignant"
 tap "Ma boussole" 5
