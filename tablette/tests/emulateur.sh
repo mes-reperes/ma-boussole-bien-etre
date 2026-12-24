@@ -51,14 +51,17 @@ PY
 }
 # « Got it » de la demande d'épinglage : fenêtre du système, invisible pour uiautomator, donc touchée par sa position
 accept_pin() {
-  adb exec-out screencap -p > /tmp/pin.png
-  cp /tmp/pin.png "$OUT/pin-$(date +%s).png" # TEMP
-  XY=$(python3 -c "
+  for _ in 1 2 3 4 5 6; do
+    adb exec-out screencap -p > /tmp/pin.png
+    XY=$(python3 -c "
 import struct
 w, h = struct.unpack('>II', open('/tmp/pin.png', 'rb').read(24)[16:24])
 print(int(w * 0.59), int(h * 0.961))")
-  adb shell input tap $XY
-  sleep 3
+    adb shell input tap $XY
+    sleep 4
+    state > /dev/null
+    if grep -q "mLockTaskModeState=PINNED" /tmp/act.txt; then return 0; fi
+  done
 }
 state() { adb shell dumpsys activity activities > /tmp/act.txt; grep -E "mLockTaskModeState|topResumedActivity" /tmp/act.txt; }
 is_pinned() { state; grep -q "mLockTaskModeState=PINNED" /tmp/act.txt; grep "topResumedActivity" /tmp/act.txt | grep -q $PKG; }
@@ -160,8 +163,12 @@ adb shell input tap 1200 1500
 sleep 3
 accept_pin
 is_pinned
-adb shell am task lock stop
+adb shell am task lock stop || true
+# Accueil normal, sinon Android rouvre Ma boussole avant les tests
+adb shell pm disable --user $U $PKG/.AccueilVerrouille
 adb shell am force-stop --user $U $PKG
+adb shell wm dismiss-keyguard
+sleep 5
 
 echo "== 1 quater. Verrouillage complet de cet utilisateur, sans rien effacer"
 adb shell dpm set-profile-owner --user $U $PKG/.AdminReceiver
