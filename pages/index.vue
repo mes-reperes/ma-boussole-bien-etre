@@ -21,7 +21,7 @@
     </section>
 
     <!-- Questionnaires d'auto-évaluation -->
-    <section id="self-tests" class="pt-12">
+    <section v-if="questionnaires" id="self-tests" class="pt-12">
       <div class="mx-auto max-w-6xl sektion">
         <NuxtLink
           :to="localePath('/self-tests')"
@@ -156,6 +156,7 @@
 </template>
 
 <script setup>
+const { questionnaires } = useTablette()
 const { allTechniques } = useTechniques();
 const localePath = useLocalePath();
 const { t, tm, rt } = useI18n();

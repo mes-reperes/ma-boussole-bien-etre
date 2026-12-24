@@ -136,16 +136,17 @@
         </details>
 
         <div class="no-print flex flex-wrap gap-3">
-          <button type="button" class="inline-flex items-center gap-2 bg-sky-700 px-4 py-2 font-medium text-white hover:bg-sky-800 disabled:opacity-60" :disabled="exporting" @click="exportPdf" v-if="!tablette">
+          <button type="button" class="inline-flex items-center gap-2 bg-sky-700 px-4 py-2 font-medium text-white hover:bg-sky-800 disabled:opacity-60" :disabled="exporting" @click="exportPdf" v-if="exports">
             <Icon name="ph:file-pdf" /> {{ $t('thoughtRecord.tool.s7.download') }}
           </button>
-          <button type="button" class="inline-flex items-center gap-2 border border-gray-300 px-4 py-2 text-gray-800 hover:bg-gray-50 dark:border-slate-600 dark:text-slate-100" @click="printPage" v-if="!tablette">
+          <button type="button" class="inline-flex items-center gap-2 border border-gray-300 px-4 py-2 text-gray-800 hover:bg-gray-50 dark:border-slate-600 dark:text-slate-100" @click="printPage" v-if="exports">
             <Icon name="ph:printer" /> {{ $t('thoughtRecord.tool.s7.print') }}
           </button>
           <button type="button" class="inline-flex items-center gap-2 border border-gray-300 px-4 py-2 text-gray-800 hover:bg-gray-50 dark:border-slate-600 dark:text-slate-100" @click="restart">
             <Icon name="ph:arrow-counter-clockwise" /> {{ $t('thoughtRecord.tool.restart') }}
           </button>
         </div>
+        <p v-if="tablette && exports" class="mt-3 text-sm text-gray-600 dark:text-slate-300">{{ tabletteText.exports }}</p>
         <p v-if="exportError" class="mt-3 text-sm text-red-700 dark:text-red-300">{{ $t('thoughtRecord.tool.s7.pdfError') }}</p>
       </div>
 
@@ -172,7 +173,7 @@ import { buildThoughtRecord, downloadThoughtRecordPdf } from '~/utils/thoughtRec
 
 // Toutes les réponses restent en mémoire dans la page : rien n'est enregistré ni envoyé.
 const { tm, rt } = useI18n()
-const { tablette, tabletteText } = useTablette()
+const { tablette, tabletteText, exports } = useTablette()
 const TOTAL = 7
 const step = ref(1)
 const otherEmotion = ref('')
@@ -241,7 +242,7 @@ async function exportPdf() {
 }
 
 function printPage() {
-  window.print()
+  printPageOrTablet()
 }
 
 // Curseur 0-100 réutilisable

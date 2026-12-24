@@ -14,13 +14,14 @@
         </div>
         <div class="flex flex-col items-start justify-start">
           <p class="text-lg font-semibold text-gray-800 dark:text-slate-100">{{ $t('header.title') }}</p>
-          <div class="text-xs text-gray-500 dark:text-slate-400 -mt-1">{{ $t('header.subtitle') }}</div>
+          <div v-if="questionnaires" class="text-xs text-gray-500 dark:text-slate-400 -mt-1">{{ $t('header.subtitle') }}</div>
         </div>
       </NuxtLink>
       
       <!-- Desktop navigation -->
       <nav class="hidden md:flex items-center gap-6">
         <NuxtLink
+          v-if="questionnaires"
           :to="localePath('/self-tests')"
           class="flex items-center gap-1.5 text-sm font-medium text-gray-700 dark:text-slate-300 hover:text-gray-900 dark:hover:text-slate-100 hover:underline decoration-2 underline-offset-4 transition-all duration-200"
         >
@@ -125,6 +126,7 @@
         <!-- Menu items -->
         <nav class="flex-1 overflow-y-auto p-4">
           <NuxtLink
+            v-if="questionnaires"
             :to="localePath('/self-tests')"
             @click="isMenuOpen = false"
             class="flex items-center px-4 py-3 mb-2 rounded text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors duration-200"
@@ -203,7 +205,7 @@
 </template>
 
 <script setup>
-const { tablette } = useTablette()
+const { tablette, questionnaires } = useTablette()
 const localePath = useLocalePath()
 const { available: pwaAvailable, open: openInstall, detect: detectInstall } = usePwaInstall()
 onMounted(detectInstall)

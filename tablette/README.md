@@ -4,52 +4,71 @@ Application Android qui verrouille une tablette sur Ma boussole bien-être. Elle
 espace d'apaisement, prêt en chambre.
 
 - **Sans réseau** : tout le site est dans l'application, qui n'a pas l'autorisation d'accéder à Internet.
-- **Verrouillée** : on en sort avec un code. Deux niveaux au choix, simple ou complet (voir plus bas).
+- **Verrouillée** : on en sort avec le code soignant. Trois façons de l'installer (voir plus bas).
 - **Rien n'est gardé** : « Terminer et effacer » remet tout à zéro. C'est aussi automatique après 30 minutes sans
   toucher l'écran, ou si l'écran est resté éteint plus de 2 minutes.
-- **Retirés** : export PDF, impression, partage, appels, liens vers d'autres sites.
+- **Retirés** : partage, appels, liens vers d'autres sites.
+- **Masqués par défaut** : questionnaires, PDF et impression. Un soignant les active avec son code, pour une séance.
 
 Mon PCC ne doit pas être utilisé sur une tablette partagée : il garde le plan sur l'appareil.
 
-## Deux façons de l'installer
+## Trois façons de l'installer
 
-| | Verrouillage simple | Verrouillage complet |
-| --- | --- | --- |
-| Ordinateur nécessaire | Non | Oui |
-| Contenu de la tablette | Conservé | **Effacé** |
-| Sortie par l'accueil, les applis récentes, les réglages | Bloquée | Bloquée |
-| Ce qui protège la sortie | Le code Android de la tablette | Le code soignant seul |
-| Après un redémarrage | Un soignant tape le code Android, puis confirme l'épinglage | Revient seule, verrouillée |
-| Notifications des autres applications | Peuvent apparaître tablette éteinte ou verrouillée | Aucune |
-| Mode sans échec, câble USB | Protégés par le code Android | Bloqués |
+| | Utilisateur dédié, simple | Utilisateur dédié, complet | Tablette entière, complet |
+| --- | --- | --- | --- |
+| Ordinateur nécessaire | Non | Oui, une fois | Oui, une fois |
+| Contenu de la tablette | Conservé | **Conservé** | **Effacé** |
+| Sortie par l'accueil, les applis récentes, les réglages | Bloquée | Bloquée | Bloquée |
+| Geste Android qui retire l'épingle | Possible | Bloqué | Bloqué |
+| Après un redémarrage | Choisir l'utilisateur, accepter l'épinglage | Choisir l'utilisateur | Revient seule |
+| Mode sans échec | Non bloqué | Non bloqué | Bloqué |
 
-L'application est la même : elle choisit le verrouillage complet si la tablette a été préparée pour cela, sinon le simple.
+**Conseillé : utilisateur dédié, complet.** L'application choisit seule le niveau selon la façon dont la tablette a été
+préparée. Le menu soignant affiche le niveau en cours.
 
-## Installer en verrouillage simple (rien n'est effacé)
+## Préparer un utilisateur « Ma Boussole »
 
-Il faut une tablette sous Android 9 ou plus récent.
+Il faut une tablette sous Android 9 ou plus récent qui permet plusieurs utilisateurs (ce n'est pas le cas de tous les modèles).
 
-1. Sur la tablette, retirer les comptes et applications personnels, ou au moins masquer leurs notifications sur l'écran
-   verrouillé (Paramètres › Notifications).
-2. Choisir un code de déverrouillage Android (Paramètres › Sécurité), **différent du code soignant**. C'est lui qui
-   protège la sortie : sans lui, un simple geste suffit pour quitter.
-3. Dans Paramètres › Sécurité, « Épinglage d'application » (nom variable selon la marque) : si l'option « Demander le code
-   avant de retirer l'épingle » est présente, l'activer.
-4. Copier l'APK sur la tablette, l'ouvrir et autoriser l'installation. Android peut avertir que l'application ne vient pas
-   du Play Store.
-5. Ouvrir Ma boussole, choisir le code soignant, puis accepter les deux demandes d'Android : cocher « Ma boussole –
-   tablette » comme application d'accueil par défaut, puis toucher « OK » pour l'épinglage.
+1. Donner un code de déverrouillage à **tous les autres utilisateurs** de la tablette.
+2. Paramètres › Système › Utilisateurs (nom variable) : ajouter l'utilisateur « Ma Boussole ». Au même endroit, désactiver
+   l'utilisateur « Invité » et l'ajout d'utilisateurs depuis l'écran verrouillé, si ces options existent.
+3. Passer sur « Ma Boussole ». N'y mettre **ni compte** (Google, Samsung…), **ni code**.
+4. Y désactiver les applications inutiles : navigateur, appareil photo, boutique, galerie…
 
-À refaire par le soignant après chaque sortie ou redémarrage : rouvrir Ma boussole et accepter l'épinglage. Vérifier qu'on
-ne peut plus sortir **avant** de confier la tablette. Après avoir quitté avec le code soignant, la tablette demande son
-code Android.
+### Verrouillage simple (sans ordinateur)
 
-Pour désinstaller : menu soignant › Quitter, puis Paramètres › Applications.
+1. Toujours dans l'utilisateur « Ma Boussole » : copier l'APK, l'ouvrir et autoriser l'installation.
+2. Ouvrir l'application, choisir le code soignant, puis accepter les deux demandes d'Android : cocher « Ma boussole –
+   tablette » comme application d'accueil, puis « OK » pour l'épinglage.
 
-## Installer en verrouillage complet (une fois par tablette)
+Limite : un geste d'Android peut retirer l'épingle. Ma boussole la redemande dès qu'on touche son écran, mais une personne
+décidée peut atteindre les autres applications de cet utilisateur. Les autres utilisateurs restent protégés par leur code.
 
-Il faut une tablette sous Android 9 ou plus récent, un câble USB et un ordinateur avec les
-[outils ADB](https://developer.android.com/tools/releases/platform-tools).
+### Verrouillage complet (avec un ordinateur, sans rien effacer)
+
+Il faut un câble USB et les [outils ADB](https://developer.android.com/tools/releases/platform-tools).
+
+1. Depuis l'utilisateur principal, activer le débogage USB : Paramètres › À propos › toucher 7 fois « Numéro de build »,
+   puis Options pour les développeurs › Débogage USB. Brancher la tablette.
+2. Passer sur l'utilisateur « Ma Boussole », puis, sur l'ordinateur :
+
+   ```
+   adb install ma-boussole-tablette-X.Y.Z.apk
+   adb shell pm list users
+   adb shell dpm set-profile-owner --user N io.github.rodtrip2.maboussole.tablette/.AdminReceiver
+   ```
+
+   Remplacer N par le numéro affiché devant « Ma Boussole » (souvent 10). La dernière commande doit répondre « Success ».
+3. **Désactiver le débogage USB** depuis l'utilisateur principal.
+4. Dans l'utilisateur « Ma Boussole », ouvrir l'application et choisir le code soignant. Elle se verrouille.
+
+## Sans utilisateur dédié
+
+L'application s'installe aussi dans l'utilisateur principal, en verrouillage simple. Il faut alors un **code Android**,
+différent du code soignant : c'est lui qui protège la sortie. L'application le rappelle s'il manque.
+
+## Verrouiller la tablette entière
 
 > **La première étape efface toute la tablette.**
 
@@ -72,8 +91,12 @@ Il faut une tablette sous Android 9 ou plus récent, un câble USB et un ordinat
 
 ## Au quotidien
 
-- **Menu soignant** : toucher 5 fois de suite le titre « Ma boussole », puis taper le code. Il permet de quitter, de
-  changer le code ou de rendre la tablette.
+- **Menu soignant** : toucher 5 fois de suite le titre « Ma boussole », puis taper le code.
+- **Questionnaires, PDF et impression** : à activer dans ce menu. Ils se désactivent à la fin de la séance (« Terminer et
+  effacer », inactivité, écran éteint). Rester avec la personne pendant un questionnaire : la tablette ne prévient personne.
+- **PDF** : ils sont rangés dans Téléchargements › Ma boussole, dans l'utilisateur en cours, et y **restent après la fin de
+  la séance**. Les récupérer, puis les effacer depuis le menu soignant, qui en affiche le nombre.
+- **Imprimer** demande une imprimante déjà configurée sur la tablette.
 - **Après avoir quitté**, la tablette reste ouverte jusqu'à ce qu'on relance Ma boussole.
 - **Entre deux personnes** : toucher « Terminer et effacer » et nettoyer la tablette.
 - **Après 5 codes faux**, il faut attendre 1 minute, puis 5, puis 15.

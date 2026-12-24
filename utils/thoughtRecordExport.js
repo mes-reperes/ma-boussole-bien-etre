@@ -2,6 +2,8 @@
  * Export PDF de la fiche « Questionner une pensée », généré dans le navigateur
  * (jsPDF chargé à la demande) : aucune donnée n'est envoyée sur internet.
  */
+import { savePdf } from './tabletteBridge.js'
+
 const clean = (s) => String(s ?? '').replace(/[’‘]/g, "'").replace(/[“”«»]/g, '"').replace(/ | /g, ' ')
 const pad = (n) => String(n).padStart(2, '0')
 
@@ -55,5 +57,5 @@ export async function downloadThoughtRecordPdf(report) {
   }
   y += 2
   text(report.footer, { size: 8, color: [110, 110, 110] })
-  doc.save(`Fiche-pensee_${report.fileDate}.pdf`)
+  savePdf(doc, `Fiche-pensee_${report.fileDate}.pdf`)
 }

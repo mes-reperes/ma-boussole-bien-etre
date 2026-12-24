@@ -3,6 +3,7 @@
  * aucune donnée n'est envoyée sur internet.
  */
 import { computeScore, itemDetails, needsSupport } from './assessmentScoring.js'
+import { savePdf } from './tabletteBridge.js'
 
 const pad = (n) => String(n).padStart(2, '0')
 
@@ -97,5 +98,5 @@ export async function downloadReportPdf(report, shortName) {
   y += 2
   text('Document généré localement par Ma boussole bien-être ; aucune donnée n’a été transmise.', { size: 8, color: [110, 110, 110] })
 
-  doc.save(`${shortName}_${report.fileDate}.pdf`)
+  savePdf(doc, `${shortName}_${report.fileDate}.pdf`)
 }

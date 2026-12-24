@@ -13,6 +13,8 @@ wait_boot() {
 }
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 
+# Machine de test lente : pas de « L'application ne répond pas » par-dessus l'écran
+adb shell settings put global hide_error_dialogs 1
 adb install -r -t app/build/outputs/apk/debug/app-debug.apk
 adb install -r -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 adb shell dumpsys package com.google.android.webview | grep -m1 versionName || true
@@ -26,7 +28,17 @@ adb shell am force-stop $PKG
 echo "== 1 bis. Verrouillage simple : sans ordinateur, sans rien effacer"
 CODE_ANDROID=7391
 CODE_SOIGNANT=482915
-ui() { adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1; adb shell cat /sdcard/ui.xml > /tmp/ui.xml; }
+ui() {
+  # Échoue parfois quand l'écran est en train de changer : on réessaie
+  for _ in 1 2 3 4 5; do
+    adb shell uiautomator dump /data/local/tmp/ui.xml > /dev/null 2>&1 || true
+    if adb shell cat /data/local/tmp/ui.xml > /tmp/ui.xml 2> /dev/null && [ -s /tmp/ui.xml ]; then
+      adb shell rm -f /data/local/tmp/ui.xml
+      return 0
+    fi
+    sleep 2
+  done
+}
 # Touche l'élément dont le texte est (ou contient) $1 (attend jusqu'à 30 s) ; $2 = nombre de touches
 tap() {
   for _ in $(seq 1 15); do
@@ -49,13 +61,17 @@ PY
 }
 # « Got it » de la demande d'épinglage : fenêtre du système, invisible pour uiautomator, donc touchée par sa position
 accept_pin() {
-  adb exec-out screencap -p > /tmp/pin.png
-  XY=$(python3 -c "
+  for _ in 1 2 3 4 5 6; do
+    adb exec-out screencap -p > /tmp/pin.png
+    XY=$(python3 -c "
 import struct
 w, h = struct.unpack('>II', open('/tmp/pin.png', 'rb').read(24)[16:24])
 print(int(w * 0.59), int(h * 0.961))")
-  adb shell input tap $XY
-  sleep 3
+    adb shell input tap $XY
+    sleep 4
+    state > /dev/null
+    if grep -q "mLockTaskModeState=PINNED" /tmp/act.txt; then return 0; fi
+  done
 }
 state() { adb shell dumpsys activity activities > /tmp/act.txt; grep -E "mLockTaskModeState|topResumedActivity" /tmp/act.txt; }
 is_pinned() { state; grep -q "mLockTaskModeState=PINNED" /tmp/act.txt; grep "topResumedActivity" /tmp/act.txt | grep -q $PKG; }
@@ -123,6 +139,52 @@ grep -q "mLockTaskModeState=NONE" /tmp/act.txt
 if grep "topResumedActivity" /tmp/act.txt | grep -q $PKG; then echo "Ma boussole est restée ouverte"; exit 1; fi
 adb shell locksettings clear --old $CODE_ANDROID
 adb shell pm clear $PKG > /dev/null
+
+echo "== 1 ter. Utilisateur Android « Ma Boussole », sans code"
+adb root || true # coupe la connexion un instant
+sleep 8
+adb wait-for-device
+adb shell setprop fw.max_users 4
+adb shell pm get-max-users
+U=$(adb shell pm create-user "Ma\ Boussole" | grep -o '[0-9]\+' | tail -1)
+echo "utilisateur $U"
+adb shell settings put --user $U secure user_setup_complete 1
+adb shell am switch-user $U
+sleep 25
+adb shell am get-current-user | grep -q "$U"
+adb shell pm install-existing --user $U $PKG
+adb shell pm install-existing --user $U $PKG.test
+adb shell run-as $PKG --user $U mkdir -p shared_prefs
+adb shell run-as $PKG --user $U cp /data/local/tmp/soignant.xml shared_prefs/soignant.xml
+adb shell am start --user $U -W -n $PKG/.KioskActivity
+tap "C'est fait"
+tap "Ma boussole – tablette"
+tap "Set as default"
+sleep 3
+accept_pin
+is_pinned
+echo "-- épingle retirée : redemandée dès qu'on touche l'écran"
+adb shell am task lock stop
+sleep 11
+state
+adb shell input tap 1200 1500
+sleep 3
+accept_pin
+is_pinned
+adb shell am task lock stop || true
+# Accueil normal, sinon Android rouvre Ma boussole avant les tests
+adb shell pm disable --user $U $PKG/.AccueilVerrouille
+adb shell am force-stop --user $U $PKG
+adb shell wm dismiss-keyguard
+sleep 5
+
+echo "== 1 quater. Verrouillage complet de cet utilisateur, sans rien effacer"
+adb shell dpm set-profile-owner --user $U $PKG/.AdminReceiver
+adb shell am instrument --user $U -w $PKG.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/instrument-u.txt
+grep -q "^OK (" /tmp/instrument-u.txt
+adb shell am switch-user 0
+sleep 10
+adb shell pm remove-user $U
 
 echo "== 2. Application propriétaire de la tablette"
 adb shell dpm set-device-owner $PKG/.AdminReceiver
