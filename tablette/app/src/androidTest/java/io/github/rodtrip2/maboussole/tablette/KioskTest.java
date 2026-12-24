@@ -116,8 +116,8 @@ public class KioskTest {
             js("document.querySelectorAll('[role=radio]')[1].click()");
             SystemClock.sleep(500);
         }
-        js("if(!/Votre score/.test(document.body.innerText))document.querySelector('section .grid button').click()");
-        waitJs("/Votre score/.test(document.body.innerText)");
+        js("if(!/votre score/i.test(document.body.innerText))document.querySelector('section .grid button').click()");
+        waitJs("/votre score/i.test(document.body.innerText)");
         assertEquals("true", js("/Parlez-en maintenant à un soignant/.test(document.body.innerText)"));
         assertEquals("false", js("/PDF|Imprimer/.test(document.querySelector('main').innerText)"));
     }

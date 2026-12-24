@@ -22,6 +22,15 @@ adb shell am start -W -n $PKG/.KioskActivity
 sleep 15
 shot 1-installation
 adb shell am force-stop $PKG
+# Puis l'accueil, avec un code déjà choisi (la tablette n'est pas encore verrouillée)
+echo '<map><string name="hash">x</string><string name="salt">x</string></map>' > /tmp/soignant.xml
+adb push /tmp/soignant.xml /data/local/tmp/ > /dev/null
+adb shell run-as $PKG mkdir -p shared_prefs
+adb shell run-as $PKG cp /data/local/tmp/soignant.xml shared_prefs/soignant.xml
+adb shell am start -W -n $PKG/.KioskActivity
+sleep 12
+shot 2-accueil
+adb shell am force-stop $PKG
 
 echo "== 2. Application propriétaire de la tablette"
 adb shell dpm set-device-owner $PKG/.AdminReceiver

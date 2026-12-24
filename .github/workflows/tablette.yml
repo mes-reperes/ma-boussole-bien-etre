@@ -82,6 +82,10 @@ jobs:
           path: ${{ runner.temp }}/captures/
           retention-days: 14
 
+      - name: Aperçu (temporaire)
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/captures" && for f in *.png; do convert "$f" -resize 900x900 -quality 60 "/tmp/$f.jpg"; echo "IMG $f $(base64 -w0 "/tmp/$f.jpg")"; done
       - name: Construire l'APK signé
         env:
           KEYSTORE_B64: ${{ secrets.BOUSSOLE_KEYSTORE_BASE64 }}
