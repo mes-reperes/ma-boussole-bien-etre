@@ -35,6 +35,7 @@
           <span>{{ $t('selfTests.help') }}</span>
         </NuxtLink>
         <button
+          v-if="!tablette"
           type="button"
           class="flex items-center gap-1.5 text-sm font-medium text-gray-700 dark:text-slate-300 hover:text-gray-900 dark:hover:text-slate-100 hover:underline decoration-2 underline-offset-4 transition-all duration-200"
           @click="shareOpen = true"
@@ -43,6 +44,7 @@
           <span>{{ $t('share.nav') }}</span>
         </button>
         <a
+          v-if="!tablette"
           href="https://github.com/rodtrip2/ma-boussole-bien-etre"
           target="_blank"
           rel="noopener noreferrer nofollow"
@@ -147,7 +149,7 @@
             <span>{{ $t('understanding.title') }}</span>
           </NuxtLink>
           <button
-            v-if="pwaAvailable"
+            v-if="pwaAvailable && !tablette"
             type="button"
             @click="isMenuOpen = false; openInstall()"
             class="flex w-full items-center px-4 py-3 mb-2 rounded text-left text-pink-700 dark:text-pink-300 hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors duration-200"
@@ -156,6 +158,7 @@
             <span>{{ $t('install.menu') }}</span>
           </button>
           <button
+            v-if="!tablette"
             type="button"
             @click="isMenuOpen = false; shareOpen = true"
             class="flex w-full items-center px-4 py-3 mb-2 rounded text-left text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors duration-200"
@@ -165,6 +168,7 @@
           </button>
 
           <a
+            v-if="!tablette"
             href="https://github.com/rodtrip2/ma-boussole-bien-etre"
             target="_blank"
             rel="noopener noreferrer nofollow"
@@ -199,6 +203,7 @@
 </template>
 
 <script setup>
+const { tablette } = useTablette()
 const localePath = useLocalePath()
 const { available: pwaAvailable, open: openInstall, detect: detectInstall } = usePwaInstall()
 onMounted(detectInstall)

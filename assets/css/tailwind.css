@@ -57,3 +57,11 @@ li::marker {
 html[data-integre] .mbb-chrome {
   display: none !important;
 }
+
+/* Application pour tablette : ni téléphone, ni autres sites. Ces liens deviennent du simple texte. */
+html[data-tablette] a[href^='tel:'],
+html[data-tablette] a[href^='http'][target='_blank'] {
+  pointer-events: none;
+  text-decoration: none;
+  color: inherit;
+}

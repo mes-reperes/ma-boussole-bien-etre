@@ -1,0 +1,7 @@
+.gradle
+build
+local.properties
+*.jks
+*.keystore
+# Copie du site, produite par npm run tablette
+app/src/main/assets/www

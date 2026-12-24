@@ -1,5 +1,6 @@
 <script setup>
 const head = useLocaleHead()
+const { tablette } = useTablette()
 </script>
 
 <template>
@@ -24,8 +25,10 @@ const head = useLocaleHead()
         </main>
         <div class="mbb-chrome">
           <AppFooter />
-          <InstallBanner />
-          <ShareSite />
+          <template v-if="!tablette">
+            <InstallBanner />
+            <ShareSite />
+          </template>
         </div>
       </Body>
     </Html>

@@ -1,0 +1,46 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace = 'io.github.rodtrip2.maboussole.tablette'
+    compileSdk = 37
+    defaultConfig {
+        applicationId = 'io.github.rodtrip2.maboussole.tablette'
+        minSdk = 28 // Android 9 : verrouillage complet disponible
+        targetSdk = 36
+        versionCode = (project.findProperty('vCode') ?: '1') as Integer
+        versionName = project.findProperty('vName') ?: 'dev'
+        testInstrumentationRunner = 'androidx.test.runner.AndroidJUnitRunner'
+    }
+    androidResources {
+        // Par défaut, Android écarte les dossiers commençant par « _ » (_nuxt, _i18n)
+        ignoreAssetsPattern = '!.svn:!.git:!.ds_store:.*:!CVS:!thumbs.db:!*~'
+        // Sons non compressés : lecture et avance rapide directes
+        noCompress += ['mp3']
+    }
+    // La clé de signature n'est jamais dans le dépôt : elle vient des secrets GitHub (BOUSSOLE_KEYSTORE_*)
+    def ks = System.getenv('BOUSSOLE_KEYSTORE_FILE')
+    signingConfigs {
+        if (ks) {
+            release {
+                storeFile = file(ks)
+                storePassword = System.getenv('BOUSSOLE_KEYSTORE_PASSWORD')
+                keyAlias = System.getenv('BOUSSOLE_KEY_ALIAS')
+                keyPassword = System.getenv('BOUSSOLE_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release { if (ks) signingConfig = signingConfigs.release }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+// Aucune bibliothèque dans l'application ; celles-ci ne servent qu'aux tests.
+dependencies {
+    androidTestImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.3.0'
+    androidTestImplementation 'androidx.test:runner:1.7.0'
+}
