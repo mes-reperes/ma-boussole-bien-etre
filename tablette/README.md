@@ -37,8 +37,8 @@ Il faut une tablette sous Android 9 ou plus récent.
    avant de retirer l'épingle » est présente, l'activer.
 4. Copier l'APK sur la tablette, l'ouvrir et autoriser l'installation. Android peut avertir que l'application ne vient pas
    du Play Store.
-5. Ouvrir Ma boussole, choisir le code soignant, puis accepter les deux demandes d'Android : écran d'accueil par défaut,
-   et épinglage.
+5. Ouvrir Ma boussole, choisir le code soignant, puis accepter les deux demandes d'Android : cocher « Ma boussole –
+   tablette » comme application d'accueil par défaut, puis toucher « OK » pour l'épinglage.
 
 À refaire par le soignant après chaque sortie ou redémarrage : rouvrir Ma boussole et accepter l'épinglage. Vérifier qu'on
 ne peut plus sortir **avant** de confier la tablette. Après avoir quitté avec le code soignant, la tablette demande son
