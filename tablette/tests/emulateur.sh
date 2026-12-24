@@ -30,6 +30,19 @@ adb shell run-as $PKG cp /data/local/tmp/soignant.xml shared_prefs/soignant.xml
 adb shell am start -W -n $PKG/.KioskActivity
 sleep 12
 shot 2-accueil
+# 5 touches sur le titre : demande du code soignant
+adb shell uiautomator dump /sdcard/ui.xml > /dev/null
+adb shell cat /sdcard/ui.xml > /tmp/ui.xml
+XY=$(python3 - <<'PY'
+import re
+t = open('/tmp/ui.xml', encoding='utf-8').read()
+x1, y1, x2, y2 = map(int, re.search(r'text="Ma boussole"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', t).groups())
+print((x1 + x2) // 2, (y1 + y2) // 2)
+PY
+)
+adb shell "for i in 1 2 3 4 5; do input tap $XY; done"
+sleep 3
+shot 3-code
 adb shell am force-stop $PKG
 
 echo "== 2. Application propriétaire de la tablette"
