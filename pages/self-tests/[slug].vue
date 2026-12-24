@@ -169,7 +169,7 @@
             </details>
 
             <!-- Export -->
-            <div v-if="tablette" class="border border-gray-200 bg-white p-6 dark:border-slate-600 dark:bg-slate-800">
+            <div v-if="!exports" class="border border-gray-200 bg-white p-6 dark:border-slate-600 dark:bg-slate-800">
               <h2 class="mb-1 text-lg font-semibold text-gray-800 dark:text-slate-100">{{ tabletteText.keepTitle }}</h2>
               <p class="text-gray-700 dark:text-slate-300">{{ tabletteText.keep }}</p>
             </div>
@@ -203,6 +203,7 @@
                   <Icon name="ph:printer" /> Imprimer
                 </button>
               </div>
+              <p v-if="tablette" class="mt-3 text-sm text-gray-600 dark:text-slate-300">{{ tabletteText.exports }}</p>
               <p v-if="exportError" class="mt-3 text-sm text-red-700 dark:text-red-300">{{ exportError }}</p>
             </div>
 
@@ -235,7 +236,7 @@ import { optionsFor, nextIndex, askedPath, computeScore, needsSupport } from '~/
 import { buildReport, downloadReportPdf } from '~/utils/assessmentExport'
 
 const route = useRoute()
-const { tablette, tabletteText } = useTablette()
+const { tablette, tabletteText, exports } = useTablette()
 const { locale } = useI18n()
 const localePath = useLocalePath()
 
@@ -344,7 +345,7 @@ async function exportPdf() {
 function print() {
   // affiche les réponses dans la version imprimée
   if (answersDetails.value) answersDetails.value.open = true
-  window.print()
+  printPageOrTablet()
 }
 
 function onKey(e) {

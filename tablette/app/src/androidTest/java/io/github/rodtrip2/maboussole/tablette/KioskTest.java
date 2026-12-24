@@ -97,6 +97,7 @@ public class KioskTest {
 
     @Test
     public void lesPagesEtLesSonsFonctionnent() throws Exception {
+        options(true, false);
         for (String page : new String[] {"grounding/", "guided-breathing/", "sound-therapy", "en/", "self-tests/phq-9/"}) {
             load(page);
             assertEquals(page, "false", js("/\\b(PDF|Imprimer|GitHub)\\b/.test(document.querySelector('main').innerText)"));
@@ -109,6 +110,57 @@ public class KioskTest {
 
     @Test
     public void questionnaireSansExportEtAvecRappelSoignant() throws Exception {
+        options(true, false);
+        passerLePhq9();
+        assertEquals("true", js("/Parlez-en maintenant à un soignant/.test(document.body.innerText)"));
+        assertEquals("false", js("/PDF|Imprimer/.test(document.querySelector('main').innerText)"));
+        // Même appelée directement, l'application refuse le PDF
+        js("MaBoussole.pdf('essai.pdf',btoa('essai'))");
+        SystemClock.sleep(1000);
+        assertEquals(0, new PdfFiles(context).count());
+    }
+
+    @Test
+    public void questionnairesEtPdfRetiresParDefaut() throws Exception {
+        assertEquals("false", js("/questionnaires?/i.test(document.body.innerText)"));
+        load("self-tests/phq-9/");
+        waitJs("location.pathname==='/'");
+        // Activés en cours de route, puis retirés avec la séance
+        options(true, true);
+        waitJs("/questionnaires?/i.test(document.body.innerText)");
+        inst.runOnMainSync(activity::eraseSession);
+        waitJs("!!(document.querySelector('#__nuxt')||{}).__vue_app__");
+        SystemClock.sleep(500);
+        assertFalse(activity.questionnaires || activity.exports);
+        assertEquals("false", js("/questionnaires?/i.test(document.body.innerText)"));
+    }
+
+    @Test
+    public void pdfEtImpressionAvecAccordDuSoignant() throws Exception {
+        PdfFiles pdfs = new PdfFiles(context);
+        pdfs.deleteAll();
+        options(true, true);
+        passerLePhq9();
+        js("[...document.querySelectorAll('main button')].find(b=>/PDF/.test(b.innerText)).click()");
+        for (int i = 0; i < 60 && pdfs.count() == 0; i++) SystemClock.sleep(250);
+        assertEquals(1, pdfs.count());
+        inst.runOnMainSync(activity::closeDialog);
+        js("[...document.querySelectorAll('main button')].find(b=>/Imprimer/.test(b.innerText)).click()");
+        for (int i = 0; i < 40 && !top().contains("printspooler"); i++) SystemClock.sleep(250);
+        assertTrue("écran d'impression : " + top(), top().contains("printspooler"));
+        shell("input keyevent KEYCODE_BACK");
+        for (int i = 0; i < 40 && !top().contains(context.getPackageName()); i++) SystemClock.sleep(250);
+        assertTrue("retour à Ma boussole : " + top(), top().contains(context.getPackageName()));
+        pdfs.deleteAll();
+        assertEquals(0, pdfs.count());
+    }
+
+    private void options(boolean questionnaires, boolean exports) {
+        inst.runOnMainSync(() -> activity.setOptions(questionnaires, exports));
+        SystemClock.sleep(300);
+    }
+
+    private void passerLePhq9() throws Exception {
         load("self-tests/phq-9/");
         js("[...document.querySelectorAll('main button')].find(b=>/Commencer/.test(b.innerText)).click()");
         for (int i = 1; i <= 9; i++) {
@@ -118,8 +170,6 @@ public class KioskTest {
         }
         js("if(!/votre score/i.test(document.body.innerText))document.querySelector('section .grid button').click()");
         waitJs("/votre score/i.test(document.body.innerText)");
-        assertEquals("true", js("/Parlez-en maintenant à un soignant/.test(document.body.innerText)"));
-        assertEquals("false", js("/PDF|Imprimer/.test(document.querySelector('main').innerText)"));
     }
 
     @Test

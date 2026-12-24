@@ -108,6 +108,8 @@ export default defineNuxtConfig({
       htmlAttrs: TABLETTE ? { 'data-tablette': '' } : {},
       viewport: "width=device-width, initial-scale=1, viewport-fit=cover",
       script: [
+        // Options choisies par le soignant, données par l'application Android
+        ...(TABLETTE ? [{ src: '/tablette-options.js', tagPosition: 'head' as const }] : []),
         {
           // Capte au plus tôt l'autorisation d'installer envoyée par Chrome / Edge (Android),
           // avant le chargement de l'application ; utilisée par composables/usePwaInstall.js

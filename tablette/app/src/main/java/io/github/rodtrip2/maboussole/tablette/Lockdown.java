@@ -14,10 +14,12 @@ import android.content.pm.ResolveInfo;
 import android.os.Build;
 import android.os.UserManager;
 import android.provider.Settings;
+import android.util.Log;
 
 /**
  * Verrouillage de la tablette. Deux niveaux :
- * - complet : l'application est « propriétaire » de la tablette (installation depuis un ordinateur) ;
+ * - complet : l'application est « propriétaire » de la tablette, ou seulement de l'utilisateur Android
+ *   « Ma boussole » (déclaration depuis un ordinateur ; dans le second cas, rien n'est effacé) ;
  * - simple : sans rien effacer. L'application est l'écran d'accueil et s'épingle à l'écran. Pour retirer
  *   l'épingle sans passer par le menu soignant, Android demande son propre code, s'il y en a un.
  */
@@ -42,7 +44,16 @@ final class Lockdown {
     }
 
     boolean isOwner() {
+        return isDeviceOwner() || dpm.isProfileOwnerApp(context.getPackageName());
+    }
+
+    private boolean isDeviceOwner() {
         return dpm.isDeviceOwnerApp(context.getPackageName());
+    }
+
+    /** Utilisateur Android ajouté pour Ma boussole, à côté de l'utilisateur principal. */
+    boolean isSeparateUser() {
+        return !context.getSystemService(UserManager.class).isSystemUser();
     }
 
     boolean isLocked() {
@@ -60,7 +71,8 @@ final class Lockdown {
         if (context.getSystemService(ActivityManager.class).getLockTaskModeState() != ActivityManager.LOCK_TASK_MODE_PINNED) {
             return "non verrouillée";
         }
-        return hasAndroidCode() ? "verrouillage simple" : "verrouillage faible (pas de code Android)";
+        if (hasAndroidCode()) return "verrouillage simple";
+        return isSeparateUser() ? "verrouillage simple, utilisateur sans code" : "verrouillage faible (pas de code Android)";
     }
 
     /**
@@ -89,16 +101,26 @@ final class Lockdown {
         }
     }
 
+    boolean isPinned() {
+        return context.getSystemService(ActivityManager.class).getLockTaskModeState() != ActivityManager.LOCK_TASK_MODE_NONE;
+    }
+
+    /** L'écran d'impression d'Android n'est autorisé que si le soignant a activé l'impression. */
+    void allowPrinting(boolean allowed) {
+        if (!isOwner()) return;
+        dpm.setLockTaskPackages(admin, allowed
+                ? new String[] {context.getPackageName(), "com.android.printspooler"}
+                : new String[] {context.getPackageName()});
+    }
+
     void lock(Activity activity) {
         if (!isOwner()) return;
-        dpm.setLockTaskPackages(admin, new String[] {context.getPackageName()});
+        if (!isLocked()) allowPrinting(false);
         // Heure et batterie visibles, extinction possible ; ni accueil, ni notifications, ni applis récentes
         dpm.setLockTaskFeatures(admin, DevicePolicyManager.LOCK_TASK_FEATURE_SYSTEM_INFO
                 | DevicePolicyManager.LOCK_TASK_FEATURE_GLOBAL_ACTIONS);
-        for (String r : RESTRICTIONS) dpm.addUserRestriction(admin, r);
-        dpm.setScreenCaptureDisabled(admin, true); // une capture d'écran resterait sur la tablette
-        dpm.setCameraDisabled(admin, true);
-        dpm.setKeyguardDisabled(admin, true); // pas d'écran de verrouillage Android entre deux usages
+        restrict(true);
+        activity.setShowWhenLocked(true);
         setHome(true);
         IntentFilter filter = new IntentFilter(Intent.ACTION_MAIN);
         filter.addCategory(Intent.CATEGORY_HOME);
@@ -111,10 +133,7 @@ final class Lockdown {
     void unlock(Activity activity) {
         if (isOwner()) {
             dpm.clearPackagePersistentPreferredActivities(admin, context.getPackageName());
-            for (String r : RESTRICTIONS) dpm.clearUserRestriction(admin, r);
-            dpm.setScreenCaptureDisabled(admin, false);
-            dpm.setCameraDisabled(admin, false);
-            dpm.setKeyguardDisabled(admin, false);
+            restrict(false);
         }
         if (context.getSystemService(ActivityManager.class).getLockTaskModeState()
                 != ActivityManager.LOCK_TASK_MODE_NONE) {
@@ -128,7 +147,29 @@ final class Lockdown {
     @SuppressWarnings("deprecation")
     void release(Activity activity) {
         unlock(activity);
-        if (isOwner()) dpm.clearDeviceOwnerApp(context.getPackageName());
+        if (isDeviceOwner()) dpm.clearDeviceOwnerApp(context.getPackageName());
+        else if (isOwner()) dpm.clearProfileOwner(admin);
+    }
+
+    private void restrict(boolean on) {
+        for (String r : RESTRICTIONS) {
+            attempt(() -> {
+                if (on) dpm.addUserRestriction(admin, r);
+                else dpm.clearUserRestriction(admin, r);
+            });
+        }
+        attempt(() -> dpm.setScreenCaptureDisabled(admin, on)); // une capture d'écran resterait sur la tablette
+        attempt(() -> dpm.setCameraDisabled(admin, on));
+        attempt(() -> dpm.setKeyguardDisabled(admin, on)); // pas d'écran de verrouillage entre deux usages
+    }
+
+    /** Certains réglages sont réservés au propriétaire de toute la tablette : on s'en passe pour un seul utilisateur. */
+    private static void attempt(Runnable setting) {
+        try {
+            setting.run();
+        } catch (SecurityException e) {
+            Log.i("Boussole", "Réglage non disponible : " + e.getMessage());
+        }
     }
 
     private void setHome(boolean on) {

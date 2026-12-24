@@ -12,6 +12,9 @@ on:
       - 'tablette/**'
       - 'scripts/tablette.mjs'
       - 'composables/useTablette.js'
+      - 'plugins/tablette.client.js'
+      - 'middleware/tablette.global.js'
+      - 'utils/tabletteBridge.js'
       - '.github/workflows/tablette.yml'
 
 # Droits minimaux : la construction n'a besoin que de lire le code.

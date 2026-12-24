@@ -7,13 +7,17 @@ import android.app.admin.DevicePolicyManager;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.graphics.Insets;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.PowerManager;
 import android.os.SystemClock;
+import android.print.PrintManager;
 import android.text.InputType;
+import android.util.Base64;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
@@ -22,6 +26,7 @@ import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
 import android.webkit.CookieManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -33,18 +38,24 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.function.Consumer;
 
 /**
  * Seul écran de l'application : une barre (retour, accueil, « Terminer et effacer ») et le site.
  *
- * Accès soignant : 5 touches rapides sur le titre, puis le code.
+ * Accès soignant : 5 touches rapides sur le titre, puis le code. Il permet aussi d'activer les questionnaires,
+ * les PDF et l'impression, pour la séance en cours seulement.
  * La séance est effacée : sur demande, après 30 minutes sans toucher l'écran, ou si l'écran
  * est resté éteint plus de 2 minutes.
  */
 public class KioskActivity extends Activity {
     static final long IDLE_MS = 30 * 60_000;
     static final long SCREEN_OFF_MS = 2 * 60_000;
+    static final long PRINT_MS = 10 * 60_000;
     private static final int MIN_WEBVIEW = 111;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -60,6 +71,11 @@ public class KioskActivity extends Activity {
     private boolean used;
     private int taps;
     private long firstTap;
+    boolean questionnaires;
+    boolean exports;
+    private PdfFiles pdfs;
+    private long stopLimit;
+    private long lastPin;
     private boolean homeAsked;
     private boolean codeAsked;
 
@@ -67,6 +83,7 @@ public class KioskActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(null); // jamais de restauration d'une séance précédente
         files = new SiteFiles(getAssets());
+        pdfs = new PdfFiles(this);
         lockdown = new Lockdown(this);
         pin = new PinCode(getSharedPreferences("soignant", MODE_PRIVATE));
         root = new LinearLayout(this);
@@ -98,7 +115,7 @@ public class KioskActivity extends Activity {
     @Override
     protected void onStart() {
         super.onStart();
-        if (stoppedAt > 0 && SystemClock.elapsedRealtime() - stoppedAt > SCREEN_OFF_MS) eraseSession();
+        if (stoppedAt > 0 && SystemClock.elapsedRealtime() - stoppedAt > stopLimit) eraseSession();
         stoppedAt = 0;
         web.onResume();
     }
@@ -107,6 +124,8 @@ public class KioskActivity extends Activity {
     protected void onStop() {
         super.onStop();
         stoppedAt = SystemClock.elapsedRealtime();
+        // Écran allumé : la personne est sans doute sur l'écran d'impression
+        stopLimit = getSystemService(PowerManager.class).isInteractive() ? PRINT_MS : SCREEN_OFF_MS;
         web.onPause(); // coupe aussi les sons
         handler.removeCallbacks(idleCheck);
     }
@@ -130,11 +149,20 @@ public class KioskActivity extends Activity {
         if (event.getAction() == MotionEvent.ACTION_DOWN) {
             used = true;
             wake();
+            repin();
         }
         return super.dispatchTouchEvent(event);
     }
 
     /* ---------- verrouillage ---------- */
+
+    /** Verrouillage simple : si l'épingle a été retirée, on la redemande dès que l'écran est touché. */
+    private void repin() {
+        long now = SystemClock.elapsedRealtime();
+        if (!pin.isSet() || lockdown.isOwner() || lockdown.isPinned() || now - lastPin < 10_000) return;
+        lastPin = now;
+        lockdown.pin(this);
+    }
 
     private void applyLock() {
         // Pas de capture d'écran : elle resterait sur la tablette
@@ -144,7 +172,22 @@ public class KioskActivity extends Activity {
             return;
         }
         // Verrouillage simple. Chaque question n'est posée qu'une fois par ouverture.
-        if (!codeAsked && !lockdown.hasAndroidCode()) {
+        SharedPreferences prefs = getSharedPreferences("reglages", MODE_PRIVATE);
+        if (lockdown.isSeparateUser() && !lockdown.hasAndroidCode()) {
+            // Utilisateur Android réservé à Ma boussole, volontairement sans code : on ne le rappelle qu'une fois
+            if (!prefs.getBoolean("utilisateur_sans_code", false)) {
+                prefs.edit().putBoolean("utilisateur_sans_code", true).apply();
+                show(new AlertDialog.Builder(this)
+                        .setTitle("Utilisateur sans code")
+                        .setMessage("Un geste d'Android peut retirer l'épingle : on accède alors aux autres "
+                                + "applications de cet utilisateur.\n\nVérifiez que :\n• les autres utilisateurs de la "
+                                + "tablette ont un code ;\n• cet utilisateur n'a aucun compte ;\n• les applications "
+                                + "inutiles y sont désactivées (navigateur, appareil photo, boutique…).")
+                        .setCancelable(false)
+                        .setPositiveButton("C'est fait", (d, w) -> handler.post(this::applyLock)));
+                return;
+            }
+        } else if (!codeAsked && !lockdown.hasAndroidCode()) {
             codeAsked = true;
             show(new AlertDialog.Builder(this)
                     .setTitle("Protéger la tablette")
@@ -166,6 +209,7 @@ public class KioskActivity extends Activity {
                 return;
             }
         }
+        lastPin = SystemClock.elapsedRealtime();
         lockdown.pin(this);
     }
 
@@ -194,10 +238,12 @@ public class KioskActivity extends Activity {
             web.clearCache(true);
             root.removeView(web);
             web.destroy();
+            web = null;
         }
         WebStorage.getInstance().deleteAllData();
         CookieManager.getInstance().removeAllCookies(null);
         getSystemService(ClipboardManager.class).clearPrimaryClip();
+        setOptions(false, false); // options du soignant : valables pour une seule séance
 
         web = new PrivateWebView(this);
         WebSettings s = web.getSettings();
@@ -230,9 +276,50 @@ public class KioskActivity extends Activity {
                 return true;
             }
         });
+        web.addJavascriptInterface(new Bridge(), "MaBoussole");
         root.addView(web, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
         web.loadUrl(SiteFiles.HOME);
         used = false;
+    }
+
+    /** Active ou retire les questionnaires et les PDF, sans effacer ce qui est en cours. */
+    void setOptions(boolean questionnaires, boolean exports) {
+        this.questionnaires = questionnaires;
+        this.exports = exports;
+        files.options = "window.__tablette={questionnaires:" + questionnaires + ",exports:" + exports + "};"
+                + "window.dispatchEvent(new Event('tablette-options'));";
+        lockdown.allowPrinting(exports);
+        if (web != null) web.evaluateJavascript(files.options, null);
+    }
+
+    /** Appelé par la page (utils/tabletteBridge.js). Sans effet si le soignant n'a pas activé les PDF. */
+    private final class Bridge {
+        @JavascriptInterface
+        public void pdf(String name, String base64) {
+            byte[] data = Base64.decode(base64, Base64.DEFAULT);
+            handler.post(() -> {
+                if (!exports) return;
+                try {
+                    pdfs.save(name, data);
+                    message("PDF enregistré", "Il est sur la tablette. Demandez à un soignant de le récupérer.");
+                } catch (IOException | RuntimeException e) {
+                    message("PDF non enregistré", "Prévenez un soignant.");
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void print() {
+            handler.post(() -> {
+                if (!exports) return;
+                try {
+                    getSystemService(PrintManager.class).print("Ma boussole",
+                            web.createPrintDocumentAdapter("Ma boussole"), null);
+                } catch (RuntimeException e) {
+                    message("Impression impossible", "Prévenez un soignant.");
+                }
+            });
+        }
     }
 
     /** Le clavier ne retient pas les mots saisis. */
@@ -307,20 +394,35 @@ public class KioskActivity extends Activity {
     }
 
     void staffMenu() {
-        String[] items = lockdown.isOwner()
-                ? new String[] {"Quitter Ma boussole et déverrouiller", "Changer le code", "Rendre la tablette (retirer le verrouillage)"}
-                : new String[] {"Quitter Ma boussole et déverrouiller", "Changer le code"};
+        int saved = pdfs.count();
+        List<String> items = new ArrayList<>(Arrays.asList(
+                questionnaires ? "✓ Questionnaires activés – retirer" : "Activer les questionnaires pour cette séance",
+                exports ? "✓ PDF et impression activés – retirer" : "Activer les PDF et l'impression pour cette séance",
+                saved == 0 ? "Aucun PDF gardé sur la tablette" : "Effacer les PDF gardés sur la tablette (" + saved + ")",
+                "Quitter Ma boussole et déverrouiller",
+                "Changer le code"));
+        if (lockdown.isOwner()) items.add("Retirer le verrouillage complet");
         String state = lockdown.level();
         show(new AlertDialog.Builder(this)
                 .setTitle("Soignant – version " + version() + ", " + state)
-                .setItems(items, (d, i) -> {
-                    if (i == 0) leave();
-                    else if (i == 1) choosePin(true);
+                .setItems(items.toArray(new String[0]), (d, i) -> {
+                    if (i == 0) setOptions(!questionnaires, exports);
+                    else if (i == 1) setOptions(questionnaires, !exports);
+                    else if (i == 2) {
+                        if (saved > 0) {
+                            show(new AlertDialog.Builder(this)
+                                    .setTitle("Effacer " + saved + " PDF ?")
+                                    .setMessage("Vérifiez qu'ils ont été récupérés. Ils sont dans Téléchargements › Ma boussole.")
+                                    .setPositiveButton("Effacer", (d2, w) -> pdfs.deleteAll())
+                                    .setNegativeButton("Annuler", null));
+                        }
+                    } else if (i == 3) leave();
+                    else if (i == 4) choosePin(true);
                     else show(new AlertDialog.Builder(this)
-                                .setTitle("Rendre la tablette ?")
+                                .setTitle("Retirer le verrouillage complet ?")
                                 .setMessage("Ma boussole ne pourra plus verrouiller la tablette. Pour la verrouiller à "
-                                        + "nouveau, il faudra refaire l'installation depuis un ordinateur.")
-                                .setPositiveButton("Rendre la tablette", (d2, w) -> {
+                                        + "nouveau de façon complète, il faudra un ordinateur.")
+                                .setPositiveButton("Retirer", (d2, w) -> {
                                     lockdown.release(this);
                                     leave();
                                 })
@@ -405,6 +507,10 @@ public class KioskActivity extends Activity {
 
     private void message(String title, String text) {
         show(new AlertDialog.Builder(this).setTitle(title).setMessage(text).setPositiveButton("OK", null));
+    }
+
+    void closeDialog() {
+        if (dialog != null) dialog.dismiss();
     }
 
     private void show(AlertDialog.Builder builder) {

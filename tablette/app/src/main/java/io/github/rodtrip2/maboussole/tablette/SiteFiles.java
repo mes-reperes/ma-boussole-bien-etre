@@ -9,6 +9,7 @@ import java.io.ByteArrayInputStream;
 import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -33,6 +34,8 @@ final class SiteFiles {
     }
 
     private final AssetManager assets;
+    /** Contenu de /tablette-options.js : options activées par le soignant. */
+    volatile String options = "";
 
     SiteFiles(AssetManager assets) {
         this.assets = assets;
@@ -46,6 +49,12 @@ final class SiteFiles {
         Uri uri = request.getUrl();
         String path = uri.getPath();
         if (!isSite(uri) || path == null || path.contains("..")) return empty(403, "Forbidden");
+        if (path.equals("/tablette-options.js")) {
+            Map<String, String> noStore = new HashMap<>();
+            noStore.put("Cache-Control", "no-store");
+            return new WebResourceResponse("text/javascript", "utf-8", 200, "OK", noStore,
+                    new ByteArrayInputStream(options.getBytes(StandardCharsets.UTF_8)));
+        }
         if (path.endsWith("/")) path += "index.html";
         else if (path.lastIndexOf('.') < path.lastIndexOf('/')) path += "/index.html";
         String file = "www" + path;

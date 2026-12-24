@@ -130,7 +130,7 @@
         </div>
       </div>
 
-      <div v-if="worries.length && !tablette" class="no-print text-center">
+      <div v-if="worries.length && exports" class="no-print text-center">
         <button type="button" class="inline-flex items-center gap-2 border border-gray-300 bg-white px-4 py-2 text-gray-800 hover:bg-gray-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100" @click="print">
           <Icon name="ph:printer" /> {{ $t('worryTime.tool.print') }}
         </button>
@@ -142,7 +142,7 @@
 <script setup>
 // Tout reste en mémoire dans la page : aucune inquiétude n'est enregistrée ni envoyée.
 const localePath = useLocalePath()
-const { tablette, tabletteText } = useTablette()
+const { tablette, tabletteText, exports } = useTablette()
 
 const draft = ref('')
 const worries = ref([])
@@ -189,7 +189,7 @@ function finish() {
 }
 
 function print() {
-  window.print()
+  printPageOrTablet()
 }
 
 onUnmounted(() => clearInterval(timer))

@@ -124,6 +124,45 @@ if grep "topResumedActivity" /tmp/act.txt | grep -q $PKG; then echo "Ma boussole
 adb shell locksettings clear --old $CODE_ANDROID
 adb shell pm clear $PKG > /dev/null
 
+echo "== 1 ter. Utilisateur Android « Ma Boussole », sans code"
+adb root > /dev/null; sleep 5; adb wait-for-device
+adb shell setprop fw.max_users 4
+U=$(adb shell pm create-user "Ma\ Boussole" | grep -o '[0-9]\+' | tail -1)
+echo "utilisateur $U"
+adb shell settings put --user $U secure user_setup_complete 1
+adb shell am switch-user $U
+sleep 25
+adb shell am get-current-user | grep -q "$U"
+adb shell pm install-existing --user $U $PKG
+adb shell pm install-existing --user $U $PKG.test
+adb shell run-as $PKG --user $U mkdir -p shared_prefs
+adb shell run-as $PKG --user $U cp /data/local/tmp/soignant.xml shared_prefs/soignant.xml
+adb shell am start --user $U -W -n $PKG/.KioskActivity
+tap "C'est fait"
+tap "Ma boussole – tablette"
+tap "Set as default"
+sleep 3
+accept_pin
+is_pinned
+echo "-- épingle retirée : redemandée dès qu'on touche l'écran"
+adb shell am task lock stop
+sleep 11
+state
+adb shell input tap 1200 1500
+sleep 3
+accept_pin
+is_pinned
+adb shell am task lock stop
+adb shell am force-stop --user $U $PKG
+
+echo "== 1 quater. Verrouillage complet de cet utilisateur, sans rien effacer"
+adb shell dpm set-profile-owner --user $U $PKG/.AdminReceiver
+adb shell am instrument --user $U -w $PKG.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/instrument-u.txt
+grep -q "^OK (" /tmp/instrument-u.txt
+adb shell am switch-user 0
+sleep 10
+adb shell pm remove-user $U
+
 echo "== 2. Application propriétaire de la tablette"
 adb shell dpm set-device-owner $PKG/.AdminReceiver
 
