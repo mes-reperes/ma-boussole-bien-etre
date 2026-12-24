@@ -3,6 +3,7 @@ package io.github.rodtrip2.maboussole.tablette;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.admin.DevicePolicyManager;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
@@ -59,6 +60,8 @@ public class KioskActivity extends Activity {
     private boolean used;
     private int taps;
     private long firstTap;
+    private boolean homeAsked;
+    private boolean codeAsked;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -87,7 +90,7 @@ public class KioskActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (pin.isSet()) lockdown.lock(this);
+        if (pin.isSet()) applyLock();
         else if (dialog == null || !dialog.isShowing()) firstSetup();
         wake();
     }
@@ -129,6 +132,41 @@ public class KioskActivity extends Activity {
             wake();
         }
         return super.dispatchTouchEvent(event);
+    }
+
+    /* ---------- verrouillage ---------- */
+
+    private void applyLock() {
+        // Pas de capture d'écran : elle resterait sur la tablette
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        if (lockdown.isOwner()) {
+            lockdown.lock(this);
+            return;
+        }
+        // Verrouillage simple. Chaque question n'est posée qu'une fois par ouverture.
+        if (!codeAsked && !lockdown.hasAndroidCode()) {
+            codeAsked = true;
+            show(new AlertDialog.Builder(this)
+                    .setTitle("Protéger la tablette")
+                    .setMessage("Cette tablette n'a pas de code de déverrouillage Android. Sans lui, on peut sortir "
+                            + "de Ma boussole par un simple geste.\n\nChoisissez un code différent du code soignant, "
+                            + "et ne le donnez pas aux patients.")
+                    .setCancelable(false)
+                    .setPositiveButton("Choisir un code Android", (d, w) ->
+                            startActivity(new Intent(DevicePolicyManager.ACTION_SET_NEW_PASSWORD)))
+                    .setNegativeButton("Continuer sans", (d, w) -> handler.post(this::applyLock)));
+            return;
+        }
+        if (dialog != null && dialog.isShowing()) return;
+        if (!homeAsked) {
+            homeAsked = true;
+            Intent ask = lockdown.askToBeHome();
+            if (ask != null) {
+                startActivityForResult(ask, 1); // la suite reprend dans onResume
+                return;
+            }
+        }
+        lockdown.pin(this);
     }
 
     /* ---------- séance ---------- */
@@ -251,7 +289,7 @@ public class KioskActivity extends Activity {
 
     private void staffTap() {
         long now = SystemClock.elapsedRealtime();
-        if (now - firstTap > 3000) {
+        if (now - firstTap > 5000) {
             firstTap = now;
             taps = 0;
         }
@@ -269,8 +307,10 @@ public class KioskActivity extends Activity {
     }
 
     void staffMenu() {
-        String[] items = {"Quitter Ma boussole et déverrouiller", "Changer le code", "Rendre la tablette (retirer le verrouillage)"};
-        String state = lockdown.isLocked() ? "verrouillage complet" : "verrouillage incomplet";
+        String[] items = lockdown.isOwner()
+                ? new String[] {"Quitter Ma boussole et déverrouiller", "Changer le code", "Rendre la tablette (retirer le verrouillage)"}
+                : new String[] {"Quitter Ma boussole et déverrouiller", "Changer le code"};
+        String state = lockdown.level();
         show(new AlertDialog.Builder(this)
                 .setTitle("Soignant – version " + version() + ", " + state)
                 .setItems(items, (d, i) -> {
@@ -305,8 +345,8 @@ public class KioskActivity extends Activity {
         StringBuilder m = new StringBuilder("Avant de confier la tablette, choisissez un code soignant. "
                 + "Il sera demandé pour sortir de Ma boussole.\n");
         if (!lockdown.isOwner()) {
-            m.append("\n⚠ Verrouillage non activé : on pourra sortir de l'application sans code. "
-                    + "Suivez le guide d'installation (tablette/README.md).\n");
+            m.append("\nVerrouillage simple : rien n'est effacé sur la tablette, mais la protection est moins forte. "
+                    + "Pour un verrouillage complet, suivez le guide d'installation avant de continuer.\n");
         }
         if (webViewVersion() < MIN_WEBVIEW) {
             m.append("\n⚠ « Android System WebView » est trop ancien (version ").append(webViewVersion())
@@ -332,10 +372,11 @@ public class KioskActivity extends Activity {
                     return;
                 }
                 pin.set(first);
-                lockdown.lock(this);
-                message("Code enregistré", "Pour accéder au menu soignant : touchez 5 fois de suite le titre "
-                        + "« Ma boussole », puis tapez le code.\n\nNotez-le en lieu sûr : en cas d'oubli, il faut "
-                        + "réinitialiser la tablette.");
+                show(new AlertDialog.Builder(this).setTitle("Code enregistré").setMessage("Pour accéder au menu soignant : touchez 5 fois de suite le titre "
+                        + "« Ma boussole », puis tapez le code.\n\nNotez-le en lieu sûr."
+                        + (lockdown.isOwner() ? " En cas d'oubli, il faut réinitialiser la tablette." : ""))
+                        .setCancelable(false)
+                        .setPositiveButton("OK", (d, w) -> handler.post(this::applyLock)));
             }, cancelable);
         }, cancelable);
     }

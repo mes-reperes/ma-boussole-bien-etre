@@ -22,28 +22,107 @@ adb shell am start -W -n $PKG/.KioskActivity
 sleep 15
 shot 1-installation
 adb shell am force-stop $PKG
-# Puis l'accueil, avec un code déjà choisi (la tablette n'est pas encore verrouillée)
-echo '<map><string name="hash">x</string><string name="salt">x</string></map>' > /tmp/soignant.xml
+
+echo "== 1 bis. Verrouillage simple : sans ordinateur, sans rien effacer"
+CODE_ANDROID=7391
+CODE_SOIGNANT=482915
+ui() { adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1; adb shell cat /sdcard/ui.xml > /tmp/ui.xml; }
+# Touche l'élément dont le texte est (ou contient) $1 (attend jusqu'à 30 s) ; $2 = nombre de touches
+tap() {
+  for _ in $(seq 1 15); do
+    ui
+    XY=$(python3 - "$1" <<'PY'
+import re, sys
+t = open('/tmp/ui.xml', encoding='utf-8', errors='replace').read()
+nodes = [(re.search(r' text="([^"]*)"', n).group(1), n) for n in re.findall(r'<node [^>]*>', t)]
+# Texte exact d'abord, sinon texte contenant le mot cherché
+found = [n for x, n in nodes if x == sys.argv[1]] or [n for x, n in nodes if sys.argv[1] in x]
+if found:
+    x1, y1, x2, y2 = map(int, re.search(r'bounds="\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]"', found[0]).groups())
+    print((x1 + x2) // 2, (y1 + y2) // 2)
+PY
+)
+    if [ -n "$XY" ]; then adb shell "for i in $(seq -s ' ' 1 "${2:-1}"); do input tap $XY; done"; sleep 2; return 0; fi
+    sleep 2
+  done
+  echo "Introuvable à l'écran : $1"; grep -o ' text="[^"]\+"' /tmp/ui.xml | head -30; exit 1
+}
+# « Got it » de la demande d'épinglage : fenêtre du système, invisible pour uiautomator, donc touchée par sa position
+accept_pin() {
+  adb exec-out screencap -p > /tmp/pin.png
+  XY=$(python3 -c "
+import struct
+w, h = struct.unpack('>II', open('/tmp/pin.png', 'rb').read(24)[16:24])
+print(int(w * 0.59), int(h * 0.961))")
+  adb shell input tap $XY
+  sleep 3
+}
+state() { adb shell dumpsys activity activities > /tmp/act.txt; grep -E "mLockTaskModeState|topResumedActivity" /tmp/act.txt; }
+is_pinned() { state; grep -q "mLockTaskModeState=PINNED" /tmp/act.txt; grep "topResumedActivity" /tmp/act.txt | grep -q $PKG; }
+unlock_android() { adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard; sleep 2; adb shell input text $CODE_ANDROID; adb shell input keyevent KEYCODE_ENTER; sleep 4; }
+
+adb shell locksettings set-pin $CODE_ANDROID
+python3 - > /tmp/soignant.xml <<PY
+import base64, hashlib
+salt = bytes(range(16))
+b = lambda x: base64.b64encode(x).decode()
+h = hashlib.pbkdf2_hmac('sha256', b'$CODE_SOIGNANT', salt, 120000)
+print(f'<map><string name="hash">{b(h)}</string><string name="salt">{b(salt)}</string></map>')
+PY
 adb push /tmp/soignant.xml /data/local/tmp/ > /dev/null
 adb shell run-as $PKG mkdir -p shared_prefs
 adb shell run-as $PKG cp /data/local/tmp/soignant.xml shared_prefs/soignant.xml
 adb shell am start -W -n $PKG/.KioskActivity
-sleep 12
-shot 2-accueil
-# 5 touches sur le titre : demande du code soignant
-adb shell uiautomator dump /sdcard/ui.xml > /dev/null
-adb shell cat /sdcard/ui.xml > /tmp/ui.xml
-XY=$(python3 - <<'PY'
-import re
-t = open('/tmp/ui.xml', encoding='utf-8').read()
-x1, y1, x2, y2 = map(int, re.search(r'text="Ma boussole"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', t).groups())
-print((x1 + x2) // 2, (y1 + y2) // 2)
-PY
-)
-adb shell "for i in 1 2 3 4 5; do input tap $XY; done"
+sleep 4
+shot 2-ecran-accueil
+tap "Ma boussole – tablette"
+tap "Set as default"
 sleep 3
-shot 3-code
-adb shell am force-stop $PKG
+shot 3-epingle
+accept_pin
+is_pinned
+echo "-- tentatives de sortie"
+adb shell input keyevent KEYCODE_HOME
+adb shell input keyevent KEYCODE_APP_SWITCH
+adb shell input keyevent KEYCODE_BACK
+adb shell am start -a android.settings.SETTINGS || true
+sleep 3
+is_pinned
+echo "-- écran éteint puis rallumé : utilisable sans le code Android"
+adb shell input keyevent KEYCODE_SLEEP
+sleep 3
+adb shell input keyevent KEYCODE_WAKEUP
+sleep 4
+ui
+grep -q "Terminer et effacer" /tmp/ui.xml
+is_pinned
+echo "-- redémarrage : le code Android est demandé, puis Ma boussole revient"
+adb reboot
+sleep 15
+wait_boot
+unlock_android
+sleep 10
+state
+grep "topResumedActivity" /tmp/act.txt | grep -q $PKG
+accept_pin
+is_pinned
+echo "-- sortie avec le code soignant"
+for _ in 1 2 3; do
+  tap "Ma boussole" 5
+  ui
+  if grep -q "Valider" /tmp/ui.xml; then break; fi
+  sleep 6
+done
+adb shell input text $CODE_SOIGNANT
+tap "Valider"
+tap "Quitter Ma boussole"
+sleep 3
+unlock_android
+state
+grep -q "mLockTaskModeState=NONE" /tmp/act.txt
+if grep "topResumedActivity" /tmp/act.txt | grep -q $PKG; then echo "Ma boussole est restée ouverte"; exit 1; fi
+adb shell locksettings clear --old $CODE_ANDROID
+adb shell pm clear $PKG > /dev/null
 
 echo "== 2. Application propriétaire de la tablette"
 adb shell dpm set-device-owner $PKG/.AdminReceiver
