@@ -27,19 +27,19 @@ echo "== 1 bis. Verrouillage simple : sans ordinateur, sans rien effacer"
 CODE_ANDROID=7391
 CODE_SOIGNANT=482915
 ui() { adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1; adb shell cat /sdcard/ui.xml > /tmp/ui.xml; }
-# Touche l'élément dont le texte contient $1 (attend jusqu'à 30 s) ; $2 = nombre de touches
+# Touche l'élément dont le texte est (ou contient) $1 (attend jusqu'à 30 s) ; $2 = nombre de touches
 tap() {
   for _ in $(seq 1 15); do
     ui
     XY=$(python3 - "$1" <<'PY'
 import re, sys
 t = open('/tmp/ui.xml', encoding='utf-8', errors='replace').read()
-for n in re.findall(r'<node [^>]*>', t):
-    text = re.search(r' text="([^"]*)"', n).group(1)
-    if sys.argv[1] in text:
-        x1, y1, x2, y2 = map(int, re.search(r'bounds="\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]"', n).groups())
-        print((x1 + x2) // 2, (y1 + y2) // 2)
-        break
+nodes = [(re.search(r' text="([^"]*)"', n).group(1), n) for n in re.findall(r'<node [^>]*>', t)]
+# Texte exact d'abord, sinon texte contenant le mot cherché
+found = [n for x, n in nodes if x == sys.argv[1]] or [n for x, n in nodes if sys.argv[1] in x]
+if found:
+    x1, y1, x2, y2 = map(int, re.search(r'bounds="\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]"', found[0]).groups())
+    print((x1 + x2) // 2, (y1 + y2) // 2)
 PY
 )
     if [ -n "$XY" ]; then adb shell "for i in $(seq -s ' ' 1 "${2:-1}"); do input tap $XY; done"; sleep 2; return 0; fi
