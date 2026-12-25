@@ -13,33 +13,36 @@
 
         <!-- Technique Selection Grid -->
         <div class="mx-auto mb-8 grid max-w-5xl gap-4 md:grid-cols-2 lg:grid-cols-3">
-          <div
+          <button
             v-for="technique in techniques"
             :key="technique.key"
+            type="button"
+            :aria-pressed="selectedTechnique === technique.key"
             @click="selectedTechnique = technique.key"
-            class="cursor-pointer border-2 p-6 touch-manipulation transition-all duration-100 hover:border-blue-300 hover:bg-blue-50/50 dark:hover:border-blue-500 dark:hover:bg-blue-900/20"
+            class="relative border-2 p-6 text-center touch-manipulation transition-all duration-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
             :class="
               selectedTechnique === technique.key
-                ? 'border-blue-500 bg-blue-50 dark:border-blue-400 dark:bg-blue-900/30'
-                : 'border-gray-200 dark:border-slate-600 bg-white dark:bg-slate-800'
+                ? 'border-blue-600 bg-blue-100 ring-2 ring-blue-600 dark:border-blue-400 dark:bg-blue-900/60 dark:ring-blue-400'
+                : 'border-gray-200 dark:border-slate-600 bg-white dark:bg-slate-800 hover:border-blue-300 hover:bg-blue-50/50 dark:hover:border-blue-500 dark:hover:bg-blue-900/20'
             "
           >
-            <div class="mb-3">
+            <Icon v-if="selectedTechnique === technique.key" name="ph:check-circle-fill" class="absolute right-3 top-3 text-2xl text-blue-600 dark:text-blue-400" aria-hidden="true" />
+            <span class="mb-3 block">
               <Icon
                 :name="technique.icon"
                 class="mx-auto text-3xl"
                 :class="selectedTechnique === technique.key ? 'text-blue-600 dark:text-blue-400' : 'text-gray-400 dark:text-slate-500'"
               />
-            </div>
-            <p class="mb-2 font-semibold text-gray-800 dark:text-slate-100">{{ technique.name }}</p>
-            <p class="mb-3 text-sm text-gray-600 dark:text-slate-300">{{ technique.description }}</p>
-            <div class="text-xs font-medium text-gray-700 dark:text-slate-200">
+            </span>
+            <span class="mb-2 block font-semibold text-gray-800 dark:text-slate-100">{{ technique.name }}</span>
+            <span class="mb-3 block text-sm text-gray-600 dark:text-slate-300">{{ technique.description }}</span>
+            <span class="block text-xs font-medium text-gray-700 dark:text-slate-200">
               {{ technique.timing }}
-            </div>
-            <div class="mt-2 text-xs text-gray-600 dark:text-slate-300">
+            </span>
+            <span class="mt-2 block text-xs text-gray-600 dark:text-slate-300">
               {{ technique.bestFor }}
-            </div>
-          </div>
+            </span>
+          </button>
         </div>
 
         <AudioControl

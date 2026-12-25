@@ -144,7 +144,11 @@
               <div
                 v-for="label in thoughtLabels"
                 :key="label.id"
+                role="checkbox"
+                tabindex="0"
+                :aria-checked="selectedLabels.includes(label.id)"
                 @click="toggleLabel(label.id)"
+                @keydown.enter.space.prevent="toggleLabel(label.id)"
                 class="group cursor-pointer border-2 p-4 transition-all duration-100"
                 :class="[
                   selectedLabels.includes(label.id)

@@ -151,6 +151,23 @@ with sync_playwright() as p:
     check(page.frames[1].evaluate("document.documentElement.hasAttribute('data-integre')"), "mode intégré à Mon PCC")
     ctx.close()
 
+    # Choix visibles au toucher : l'élément sélectionné est seul marqué, avec une coche et un contour
+    options = {k: v for k, v in p.devices["Pixel 7"].items() if k != "default_browser_type"}
+    for scheme in ("light", "dark"):
+        ctx = browser.new_context(**options, locale="fr-FR", service_workers="block", color_scheme=scheme)
+        page = ctx.new_page()
+        for path, role, name in (("guided-breathing/", "button", "4-7-8"), ("sound-therapy/", "radio", ""), ("worry-time/", "button", "20 min")):
+            page.goto(BASE + path, wait_until="networkidle")
+            choice = page.get_by_role(role, name=name).first if name else page.get_by_role(role).nth(2)
+            choice.tap()
+            page.wait_for_timeout(400)
+            state = choice.evaluate("""e => { const on = (x) => (x.getAttribute('aria-pressed') || x.getAttribute('aria-checked')) === 'true';
+                const others = [...e.parentElement.children].filter((x) => x !== e && x.tagName === 'BUTTON');
+                return { on: on(e), check: !!e.querySelector('svg, .iconify'), ring: getComputedStyle(e).boxShadow !== 'none', others: others.filter(on).length }; }""")
+            check(state["on"] and state["check"] and state["ring"] and not state["others"], f"choix visible ({scheme}) : {path} {state}")
+        check(">" not in [t.strip() for t in page.locator("button").all_inner_texts()], "aucun caractère parasite")
+        ctx.close()
+
     # Installation sur téléphone : bandeau, guide de l'appareil utilisé en premier, « Ne plus proposer » respecté
     for device, first in (("iPhone 14", "Sur iPhone ou iPad"), ("Pixel 7", "Sur Android")):
         options = {k: v for k, v in p.devices[device].items() if k != "default_browser_type"}
