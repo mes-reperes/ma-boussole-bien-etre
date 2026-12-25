@@ -1,0 +1,41 @@
+# Ma boussole bien-être — règles du projet
+
+Ce fichier s'adresse à toute personne (ou assistant IA) qui modifie le dépôt. **À relire avant tout changement, à mettre à jour quand une décision est prise.** Le README décrit le site, `tablette/README.md` l'application pour tablette.
+
+## 1. Confidentialité
+
+- **Aucune donnée ne quitte l'appareil** : pas de compte, de cookie, de statistique de visite ni de ressource extérieure. Les réponses aux questionnaires et aux exercices ne sont jamais enregistrées.
+- La politique de sécurité du contenu (`scripts/csp.mjs`) est propre à chaque page. Ne l'élargir qu'au strict nécessaire.
+- **La page Confidentialité doit rester exacte**, en français et en anglais (`i18n/locales/*/legal.json`), version tablette comprise. Si un délai d'effacement, un fichier gardé ou une option change dans le code, corriger cette page et sa date (`legalCommon.date`, commune aux trois pages légales).
+
+## 2. Contenus
+
+- Français par défaut, anglais sous `/en/`. Tout texte affiché existe dans les deux langues.
+- **Questionnaires** (`data/assessments.js`) : versions validées, à ne pas modifier sans vérifier la source.
+- Numéros d'aide (`data/helpResources.js`) : les revérifier sur les sites officiels avant toute modification.
+
+## 3. Adresses
+
+- Le site est à `https://mes-reperes.github.io/ma-boussole-bien-etre/` (organisation `mes-reperes`, décembre 2026).
+- **L'ancien dépôt, `rodtrip2/ma-boussole-bien-etre`, reste en ligne** : il redirige vers la même page de la nouvelle adresse (liens et QR codes déjà diffusés). Cette redirection n'est pas dans ce dépôt.
+- **Identifiant de l'application tablette** : `io.github.rodtrip2.maboussole.tablette` n'est pas une adresse. Le changer ferait une autre application : tablettes déjà préparées à refaire, commandes `dpm` du guide à corriger.
+
+## 4. Lien avec Mon PCC
+
+- Mon PCC (`mes-reperes/mon-pcc`) affiche les exercices dans un cadre, à la même adresse (`mes-reperes.github.io`). Il dépend du mode intégré (`?integre=1`, `data-integre`, classe `.mbb-chrome`), des caches `mbb-audios` et `mbb-pages-en`, et des listes `audios/offline-fr.json` et `audios/offline-en.json`. **Ne pas les renommer sans modifier Mon PCC.**
+- Les deux sites partagent `localStorage` et les caches : ne jamais appeler `localStorage.clear()` ni effacer les caches `mon-pcc-*`.
+- Licences différentes (GPL-3.0 ici, CC BY-NC-SA pour Mon PCC) : ne pas copier de code de l'un à l'autre.
+
+## 5. Version tablette
+
+- Construite avec `NUXT_PUBLIC_TABLETTE=true` ; le site public n'est pas concerné. Application **sans autorisation internet**.
+- Questionnaires, PDF et impression : **masqués par défaut**, activés par un soignant avec son code, pour une séance.
+- Deux installations possibles : verrouillage complet, ou verrouillage simple sans effacer la tablette.
+- La clé de signature n'est jamais dans le dépôt (secrets `BOUSSOLE_KEYSTORE_*`).
+
+## 6. Méthode de travail
+
+- **Ne jamais pousser sur `main`** : elle est protégée. Travailler sur une branche, puis ouvrir une demande de fusion (PR). Messages de commit en français.
+- Une PR n'est fusionnée que si le test « e2e » réussit, **uniquement en « Squash and merge »**, par le porteur du projet : GitHub signe alors le changement.
+- Avant une PR : `npm test`, `npx nuxt generate` avec `NUXT_APP_BASE_URL=/ma-boussole-bien-etre/`, puis `python tests/e2e.py`. Ajouter un test pour chaque nouvelle fonctionnalité.
+- Le site est publié par `.github/workflows/pages.yml` à chaque fusion dans `main`.

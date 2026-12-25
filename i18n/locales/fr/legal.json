@@ -1,7 +1,7 @@
 {
   "legalCommon": {
     "lastUpdated": "Dernière mise à jour :",
-    "date": "24 octobre 2026",
+    "date": "25 décembre 2026",
     "toc": "Sommaire",
     "footerPrivacy": "Confidentialité",
     "footerTerms": "Mentions légales",
@@ -49,6 +49,23 @@
         ],
         "after": [
           "Ces éléments servent uniquement au fonctionnement et à la personnalisation de l'interface : ils ne nécessitent pas votre consentement, selon les règles de la CNIL. Vous pouvez les effacer à tout moment depuis les réglages de votre navigateur (« Effacer les données du site »)."
+        ]
+      },
+      {
+        "title": "Version tablette",
+        "paragraphs": [
+          "Ma boussole existe aussi sous forme d'application Android verrouillée, pour une tablette partagée dans un service de soins (espace d'apaisement, prêt en chambre). Elle contient tout le site et n'a pas l'autorisation d'accéder à internet : l'application n'envoie rien, et l'hébergeur du site ne reçoit aucune donnée de connexion.",
+          "Ce que vous écrivez et vos réponses ne servent que pendant votre séance. Tout est effacé :"
+        ],
+        "list": [
+          "quand vous touchez « Terminer et effacer », en haut de l'écran ;",
+          "après 30 minutes sans toucher l'écran ;",
+          "au retour dans l'application, si l'écran est resté éteint plus de 2 minutes."
+        ],
+        "after": [
+          "Les questionnaires, les PDF et l'impression sont désactivés par défaut. Un soignant peut les activer avec son code, pour une séance seulement.",
+          "Un PDF créé pendant la séance reste sur la tablette après la fin de celle-ci, jusqu'à ce qu'un soignant le récupère ou l'efface. Il contient vos réponses, et votre nom si vous l'avez écrit. Une impression passe par l'imprimante configurée sur la tablette. Pour récupérer ou faire effacer un document, adressez-vous au service qui prête la tablette : l'éditeur du site n'y a pas accès.",
+          "En dehors de ces PDF, l'application ne garde que ses propres réglages et une empreinte du code soignant, jamais le code lui-même. Les captures d'écran sont bloquées."
         ]
       },
       {
@@ -100,7 +117,7 @@
         ],
         "link": {
           "label": "Discussions GitHub",
-          "url": "https://github.com/rodtrip2/ma-boussole-bien-etre/discussions"
+          "url": "https://github.com/mes-reperes/ma-boussole-bien-etre/discussions"
         }
       },
       {
@@ -137,7 +154,7 @@
         ],
         "link": {
           "label": "Code source sur GitHub",
-          "url": "https://github.com/rodtrip2/ma-boussole-bien-etre"
+          "url": "https://github.com/mes-reperes/ma-boussole-bien-etre"
         }
       },
       {
@@ -198,11 +215,11 @@
         "links": [
           {
             "label": "Poser une question ou proposer une idée (Discussions)",
-            "url": "https://github.com/rodtrip2/ma-boussole-bien-etre/discussions"
+            "url": "https://github.com/mes-reperes/ma-boussole-bien-etre/discussions"
           },
           {
             "label": "Signaler un problème technique (Issues)",
-            "url": "https://github.com/rodtrip2/ma-boussole-bien-etre/issues"
+            "url": "https://github.com/mes-reperes/ma-boussole-bien-etre/issues"
           }
         ]
       },

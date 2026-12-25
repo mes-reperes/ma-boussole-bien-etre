@@ -346,9 +346,9 @@ For planning purposes:
 
 ## Questions or Issues?
 
-- **General Questions:** [GitHub Discussions](https://github.com/rodtrip2/ma-boussole-bien-etre/discussions)
+- **General Questions:** [GitHub Discussions](https://github.com/mes-reperes/ma-boussole-bien-etre/discussions)
 - **Translation Help:** Check existing translations in `/i18n/locales/` for reference
-- **Technical Issues:** [GitHub Issues](https://github.com/rodtrip2/ma-boussole-bien-etre/issues)
+- **Technical Issues:** [GitHub Issues](https://github.com/mes-reperes/ma-boussole-bien-etre/issues)
 - **Community:** [r/AnxietyAidTools](https://www.reddit.com/r/AnxietyAidTools/)
 
 ---

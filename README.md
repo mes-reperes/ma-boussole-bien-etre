@@ -6,7 +6,7 @@
 
 **Exercices d’apaisement et questionnaires d’auto-évaluation — gratuits, sans inscription, sans pistage**
 
-[**Ouvrir le site**](https://rodtrip2.github.io/ma-boussole-bien-etre/) · Licence GPL-3.0
+[**Ouvrir le site**](https://mes-reperes.github.io/ma-boussole-bien-etre/) · Licence GPL-3.0
 
 </div>
 
@@ -23,6 +23,16 @@
 - **Respect de la vie privée** : aucune inscription, aucune statistique de visite, aucune requête vers un
   service extérieur ; les réponses aux questionnaires ne sont jamais enregistrées.
 - Français par défaut et version anglaise ; utilisable hors ligne une fois visité.
+- **Version tablette** : application Android verrouillée et sans réseau, pour une tablette partagée dans un service
+  de soins. Installation et usage : [tablette/README.md](tablette/README.md).
+- **Dans Mon PCC** : les exercices s’affichent aussi dans [Mon PCC](https://github.com/mes-reperes/mon-pcc), aide à la
+  rédaction d’un plan de crise conjoint (mode intégré, sans en-tête ni pied de page).
+
+## Changement d’adresse
+
+Depuis décembre 2026, le site est à `mes-reperes.github.io/ma-boussole-bien-etre`. L’ancienne adresse
+(`rodtrip2.github.io/ma-boussole-bien-etre`) reste en ligne et mène à la même page de la nouvelle : les liens et QR codes
+déjà diffusés fonctionnent toujours. La redirection se trouve dans l’ancien dépôt, pas dans celui-ci.
 
 > Ce site aide à faire le point et à s’apaiser ; il ne remplace pas un avis médical.
 
@@ -53,6 +63,8 @@ python tests/e2e.py      # tests dans un navigateur (pip install playwright pypd
 | `utils/` | Calcul des scores, export PDF, sons |
 | `i18n/locales/` | Traductions |
 | `public/audios/` | Narrations et sons |
+| `tablette/` | Application Android verrouillée ([guide](tablette/README.md)) |
+| `tests/` | Calculs des questionnaires et tests dans un navigateur |
 
 ## Crédits
 
