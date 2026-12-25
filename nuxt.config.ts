@@ -110,6 +110,12 @@ export default defineNuxtConfig({
       script: [
         // Options choisies par le soignant, données par l'application Android
         ...(TABLETTE ? [{ src: '/tablette-options.js', tagPosition: 'head' as const }] : []),
+        // Ancienne adresse : on passe à la nouvelle (QR codes déjà diffusés), même page. Pas dans Mon PCC (mode
+        // intégré), ni hors connexion. Absent quand le site est construit pour une autre adresse.
+        ...(!TABLETTE && process.env.NUXT_SITE_URL?.startsWith('https://rodtrip2.github.io/') ? [{
+          innerHTML: "try{if(location.hostname==='rodtrip2.github.io'&&navigator.onLine&&window.self===window.top&&!/[?&]integre=1/.test(location.search))location.replace('https://mes-reperes.github.io'+location.pathname+location.search+location.hash)}catch(e){}",
+          tagPosition: 'head' as const,
+        }] : []),
         {
           // Capte au plus tôt l'autorisation d'installer envoyée par Chrome / Edge (Android),
           // avant le chargement de l'application ; utilisée par composables/usePwaInstall.js
