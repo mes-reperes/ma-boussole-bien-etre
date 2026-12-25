@@ -1,7 +1,7 @@
 {
   "legalCommon": {
     "lastUpdated": "Last updated:",
-    "date": "24 October 2026",
+    "date": "25 December 2026",
     "toc": "Contents",
     "footerPrivacy": "Privacy",
     "footerTerms": "Legal notice",
@@ -49,6 +49,23 @@
         ],
         "after": [
           "These items are only used for the site to work and to personalise the interface: under CNIL (French data protection authority) rules, they do not require your consent. You can delete them at any time from your browser settings ('Clear site data')."
+        ]
+      },
+      {
+        "title": "Tablet version",
+        "paragraphs": [
+          "Ma boussole also exists as a locked Android app, for a tablet shared within a care service (calming space, loan to a patient's room). It contains the whole site and has no permission to access the internet: the app sends nothing, and the site's host receives no connection data.",
+          "What you write and your answers are only used during your session. Everything is erased:"
+        ],
+        "list": [
+          "when you tap 'Terminer et effacer' (finish and erase) at the top of the screen;",
+          "after 30 minutes without touching the screen;",
+          "when the app is reopened, if the screen has been off for more than 2 minutes."
+        ],
+        "after": [
+          "Questionnaires, PDFs and printing are turned off by default. A member of the care team can turn them on with their code, for one session only.",
+          "A PDF created during the session stays on the tablet after it ends, until a member of the care team collects or erases it. It contains your answers, and your name if you wrote it. Printing goes through the printer set up on the tablet. To collect a document or have it erased, ask the service that lends the tablet: the site's publisher has no access to it.",
+          "Apart from these PDFs, the app only keeps its own settings and a fingerprint of the care team's code, never the code itself. Screenshots are blocked."
         ]
       },
       {
@@ -100,7 +117,7 @@
         ],
         "link": {
           "label": "GitHub Discussions",
-          "url": "https://github.com/rodtrip2/ma-boussole-bien-etre/discussions"
+          "url": "https://github.com/mes-reperes/ma-boussole-bien-etre/discussions"
         }
       },
       {
@@ -137,7 +154,7 @@
         ],
         "link": {
           "label": "Source code on GitHub",
-          "url": "https://github.com/rodtrip2/ma-boussole-bien-etre"
+          "url": "https://github.com/mes-reperes/ma-boussole-bien-etre"
         }
       },
       {
@@ -198,11 +215,11 @@
         "links": [
           {
             "label": "Ask a question or suggest an idea (Discussions)",
-            "url": "https://github.com/rodtrip2/ma-boussole-bien-etre/discussions"
+            "url": "https://github.com/mes-reperes/ma-boussole-bien-etre/discussions"
           },
           {
             "label": "Report a technical problem (Issues)",
-            "url": "https://github.com/rodtrip2/ma-boussole-bien-etre/issues"
+            "url": "https://github.com/mes-reperes/ma-boussole-bien-etre/issues"
           }
         ]
       },

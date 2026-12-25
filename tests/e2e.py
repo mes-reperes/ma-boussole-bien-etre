@@ -85,6 +85,13 @@ with sync_playwright() as p:
             check(False, f"page {rel} (statut {status}, csp {csp}, active {hydrated}) {seen[before:]}")
     check(not problems, "toutes les pages : actives, avec CSP, sans erreur ni appel extérieur")
 
+    # Nouvelle adresse : plus aucun lien vers l'ancienne dans les pages construites
+    old = [f.relative_to(PUBLIC).as_posix() for f in PUBLIC.rglob("*.html") if "rodtrip2" in f.read_text(encoding="utf-8")]
+    check(not old, f"aucun lien vers l'ancienne adresse {old[:3] or ''}")
+    for rel, title in (("privacy/", "Version tablette"), ("en/privacy/", "Tablet version")):
+        page.goto(BASE + rel, wait_until="networkidle")
+        check(page.get_by_role("heading", name=title, exact=True).count() == 1, f"confidentialité : « {title} »")
+
     # 2. La CSP bloque bien un script injecté et un envoi vers l'extérieur
     probe = ctx.new_page()
     probe.goto(BASE, wait_until="networkidle")

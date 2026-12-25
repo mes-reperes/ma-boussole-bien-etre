@@ -46,7 +46,7 @@
         </button>
         <a
           v-if="!tablette"
-          href="https://github.com/rodtrip2/ma-boussole-bien-etre"
+          href="https://github.com/mes-reperes/ma-boussole-bien-etre"
           target="_blank"
           rel="noopener noreferrer nofollow"
           class="flex items-center gap-1.5 text-sm font-medium text-gray-700 dark:text-slate-300 hover:text-gray-900 dark:hover:text-slate-100 hover:underline decoration-2 underline-offset-4 transition-all duration-200"
@@ -171,7 +171,7 @@
 
           <a
             v-if="!tablette"
-            href="https://github.com/rodtrip2/ma-boussole-bien-etre"
+            href="https://github.com/mes-reperes/ma-boussole-bien-etre"
             target="_blank"
             rel="noopener noreferrer nofollow"
             class="flex items-center px-4 py-3 mb-2 rounded text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors duration-200"
