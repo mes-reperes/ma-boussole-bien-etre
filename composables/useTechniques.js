@@ -24,6 +24,12 @@ export const useTechniques = () => {
       iconColor: 'text-purple-600',
       tags: ['moderate-anxiety', 'medium-time']
     },
+    'body-scan': {
+      id: 'bodyScan',
+      icon: 'ph:person-fill',
+      iconColor: 'text-teal-600',
+      tags: ['moderate-anxiety', 'medium-time']
+    },
     'peaceful-visualization': {
       id: 'peacefulVisualization',
       icon: 'material-symbols:landscape',

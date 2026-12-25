@@ -150,7 +150,8 @@
         "title": "Intellectual property and licence",
         "paragraphs": [
           "The site's code is free software, distributed under the GNU GPL version 3: you may use, study, modify and redistribute it, provided you keep the same licence.",
-          "The site is derived from the free project Anxiety Aid Tools (Alvin Unreal and contributors), from which it reuses illustrations and audio narrations, distributed under the same licence."
+          "The site is derived from the free project Anxiety Aid Tools (Alvin Unreal and contributors), from which it reuses illustrations and audio narrations, distributed under the same licence.",
+          "The body scan voices are computer-generated, made with Qwen3-TTS (Apache 2.0 licence) and Pocket TTS by Kyutai (CC BY 4.0 licence). These recordings are distributed under the same licence as the site."
         ],
         "link": {
           "label": "Source code on GitHub",
@@ -240,7 +241,7 @@
           },
           {
             "q": "Does the site work offline?",
-            "a": "Yes, after a first visit, the French pages work offline. Audio narrations for visualizations need a connection the first time."
+            "a": "Yes, after a first visit, the French pages work offline. Audio narrations (visualizations, body scan) need a connection the first time."
           },
           {
             "q": "How do I install it on my phone?",

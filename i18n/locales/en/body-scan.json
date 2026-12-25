@@ -1,0 +1,188 @@
+{
+  "bodyScan": {
+    "tool": {
+      "intro": "A voice guides you to bring your attention to each area of the body, from the feet to the head. The idea is to notice what is there, without trying to relax or to achieve anything.",
+      "freedom": "You can open your eyes, move, skip an area or stop at any time.",
+      "voice": "Voice",
+      "voices": {
+        "claire": "Female voice 1",
+        "estelle": "Female voice 2",
+        "paul": "Male voice"
+      },
+      "listen": "Play a sample",
+      "stopListening": "Stop the sample",
+      "synthetic": "These are computer-generated voices.",
+      "duration": "Length",
+      "minutes": "{n} min",
+      "start": "Start",
+      "pause": "Pause",
+      "resume": "Resume",
+      "skip": "Skip this area",
+      "stop": "Stop",
+      "remaining": "left",
+      "silence": "A moment of silence, to notice.",
+      "paused": "Paused",
+      "audioError": "The sound is not available: the text will keep going.",
+      "doneTitle": "The body scan is over",
+      "done": "Take all the time you need before going back to your day.",
+      "again": "Start again"
+    },
+    "passages": {
+      "p01": {
+        "title": "Welcome",
+        "text": "Welcome. For the next few minutes, I invite you to move through your body with attention, one area after another. There is nothing to achieve, and no particular sensation to look for. Simply notice what is there."
+      },
+      "p02": {
+        "title": "Settling in",
+        "text": "Find a comfortable position, sitting or lying down. Let your body be supported by the chair, the bed or the floor. You can close your eyes, or rest your gaze on a point in front of you, slightly downwards."
+      },
+      "p03": {
+        "title": "In your own way",
+        "text": "Throughout the exercise, you remain free. You can open your eyes, move, change position, skip an area of the body, or stop at any time. Do what feels right for you today."
+      },
+      "p04": {
+        "title": "The breath",
+        "text": "Begin by noticing your breathing, just as it is. The air coming in, the air going out. No need to change it or slow it down: let it do its work on its own."
+      },
+      "p05": {
+        "title": "The feet",
+        "text": "Now bring your attention to your feet. The toes, the soles, the heels. Notice the sensations that are present: the contact with the floor or with your socks, warmth or coolness, perhaps some tingling. And if you don't feel anything in particular, that is an observation too."
+      },
+      "p06": {
+        "title": "Ankles, calves and knees",
+        "text": "Let your attention move gently up to the ankles. Then the calves, and the knees. Notice the weight of your legs, the areas of contact, the areas where there is no contact. Simply observing, without changing anything."
+      },
+      "p07": {
+        "title": "The legs",
+        "text": "Now let your attention widen to the whole of your legs, up to the thighs. Perhaps some heaviness, some tension, a feeling of warmth. Perhaps nothing clear. Everything you notice has its place."
+      },
+      "p08": {
+        "title": "The pelvis and hips",
+        "text": "Bring your attention to the pelvis and hips. Notice the points of support, where your body rests on the chair or on the floor. Feel how this support holds you, without any effort on your part."
+      },
+      "p09": {
+        "title": "The belly",
+        "text": "Now come to the belly. Notice how it rises a little as you breathe in, and falls as you breathe out. If you feel some tension or a knot, you can simply notice it, and leave it there, just as it is."
+      },
+      "p10": {
+        "title": "The back",
+        "text": "Bring your attention to the lower back, then slowly move up along the back, to the space between the shoulder blades. Notice the areas in contact, the tenser areas, the looser areas. Nothing to correct: just getting to know what is there."
+      },
+      "p11": {
+        "title": "The chest",
+        "text": "Now come to the chest. Notice the movement of the breath in this place, the rib cage opening and closing. If bringing your attention here is unpleasant, you can return to your feet, or to the contact with the floor, for as long as you need."
+      },
+      "p12": {
+        "title": "The hands",
+        "text": "Bring your attention to your hands. The fingers, the palms, the backs of the hands. Notice their temperature, what they are touching, the small sensations at the fingertips."
+      },
+      "p13": {
+        "title": "The arms",
+        "text": "Let your attention travel up along the arms: the wrists, the forearms, the elbows, the upper arms. Notice their weight, where they are resting. Perhaps some areas are easier to feel than others. That is normal."
+      },
+      "p14": {
+        "title": "The shoulders",
+        "text": "Now come to the shoulders. This is often a place where tension settles. Simply notice their position, their weight, what you feel there. If they want to drop a little by themselves, let them. If not, leave them just as they are."
+      },
+      "p15": {
+        "title": "The neck and throat",
+        "text": "Bring your attention to the back of the neck, then to the throat. Notice the sensations, the passage of air, perhaps swallowing. With curiosity, and with gentleness."
+      },
+      "p16": {
+        "title": "The face",
+        "text": "Now come to the face. The jaw, the teeth, the tongue in the mouth. Notice whether the jaw is clenched or loose, without trying to change it. Then the cheeks, and the nose, where the air comes in and goes out."
+      },
+      "p17": {
+        "title": "The eyes, forehead and top of the head",
+        "text": "Bring your attention to the eyes and the eyelids. Then the forehead, the temples, and the top of the head. Notice what is present, tension or ease, warmth or coolness, and simply let it be there."
+      },
+      "p18": {
+        "title": "The whole body",
+        "text": "Now let your attention widen to the whole body, from the feet to the head. A body that is breathing, that is here, right now. Welcome all the sensations, just as they are, without needing to change them."
+      },
+      "p19": {
+        "title": "If the mind wanders",
+        "text": "If your mind has gone somewhere else, to a thought, a memory or a plan, that is completely normal. Notice it, then gently bring your attention back to the body, without judging yourself."
+      },
+      "p20": {
+        "title": "If the mind wanders",
+        "text": "Thoughts come and go, that is what the mind does. Each time you notice that it has wandered, you can simply come back to the area of the body where we are."
+      },
+      "p21": {
+        "title": "An unpleasant sensation",
+        "text": "If an area is painful or unpleasant, you don't have to stay there. You can observe it from a distance, the way you would look at a landscape, or bring your attention elsewhere, to a more neutral place, such as the hands or the feet."
+      },
+      "p22": {
+        "title": "Coming back",
+        "text": "We are reaching the end of this journey. Reconnect with the sounds around you, with the room you are in. You can gently move your fingers and toes, and stretch if you feel like it. When you wish, at your own pace, open your eyes. Thank you for taking this time for yourself."
+      }
+    },
+    "howItWorks": {
+      "title": "How the body scan works",
+      "description1": "The body scan comes from mindfulness programmes. You bring your attention to one area of the body after another, and notice the sensations that are present: contact, warmth, tension, or nothing in particular.",
+      "description2": "When we are anxious, our attention is often caught up in thoughts. Coming back to the sensations of the body gives it somewhere else to rest.",
+      "description3": "This is not an exercise in relaxing at all costs. Relaxation sometimes comes, and sometimes it doesn't: both are fine.",
+      "notice": {
+        "title": "Noticing",
+        "description": "Observing what is there, pleasant or not, without trying to change it."
+      },
+      "wander": {
+        "title": "Coming back",
+        "description": "The mind wanders, that is normal. You notice it and come back to the body."
+      },
+      "choose": {
+        "title": "Choosing",
+        "description": "Staying with an area, skipping it or stopping: you decide."
+      }
+    },
+    "science": {
+      "title": "What the studies say",
+      "description": "The body scan is part of longer mindfulness programmes. Practised on its own, it has been studied less, and its effects are modest.",
+      "bottomLine": "the body scan on its own may help a little with paying attention to the present moment. Studies have not shown that it is enough to improve health.",
+      "research": {
+        "meta": {
+          "title": "What trials of the body scan alone show",
+          "type": "Review of 14 trials",
+          "who": "A wide range of participants, with no restriction on population.",
+          "what": "The body scan practised alone, without the rest of the mindfulness programme, compared with other groups.",
+          "result": "A small effect on mindfulness, compared with groups that had no activity. Not enough effect on health.",
+          "caution": "The trials were of low quality and very different from one another.",
+          "url": "https://doi.org/10.1111/aphw.12366"
+        }
+      }
+    },
+    "whenToPractice": {
+      "title": "When to practise",
+      "items": [
+        "When thoughts go round and round",
+        "During a break in the day",
+        "In the evening, before sleep",
+        "After a tense moment, once things are calm"
+      ]
+    },
+    "whatYoullNotice": {
+      "title": "What you might notice",
+      "items": [
+        "Some areas that are easy to feel, others much less so",
+        "Your mind going elsewhere, several times",
+        "Tension you had not noticed",
+        "Relaxation, boredom, irritation or nothing special"
+      ]
+    },
+    "tips": {
+      "title": "Tips",
+      "position": {
+        "title": "Position",
+        "description": "Sitting or lying down, whichever you prefer. The exercise keeps going if you turn off your phone screen."
+      },
+      "eyes": {
+        "title": "Your eyes",
+        "description": "Closed or open. If closing your eyes makes you uneasy, rest your gaze on a fixed point."
+      },
+      "unpleasant": {
+        "title": "If it feels unpleasant",
+        "description": "Paying attention to the body can bring up unease or difficult memories. You can skip the area or stop, and try 5-4-3-2-1 grounding instead, which turns towards the outside."
+      }
+    }
+  }
+}

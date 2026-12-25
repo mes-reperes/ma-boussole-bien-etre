@@ -24,6 +24,12 @@
       "description": "Anxiety often creates physical tension that you might not even notice. This technique teaches you to systematically tense and then release different muscle groups, helping you become aware of physical stress and learn to let it go. The contrast between tension and relaxation helps your body reach a deeper state of calm.",
       "duration": "8-12 min"
     },
+    "bodyScan": {
+      "name": "Body Scan",
+      "short_description": "Bring your attention to each area of the body, from feet to head, guided by a voice",
+      "description": "A voice guides you to bring your attention to each area of the body, from feet to head, and notice what is there. Three voices and three lengths to choose from.",
+      "duration": "5-15 min"
+    },
     "peacefulVisualization": {
       "name": "Peaceful Visualization",
       "short_description": "Guided, narrated mental imagery for a calm moment in a peaceful place",
