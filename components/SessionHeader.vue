@@ -30,7 +30,7 @@
         <span class="text-sm font-medium text-gray-700 dark:text-slate-200">{{ statusText }}</span>
       </div>
       
-      <div class="text-xs text-gray-500 dark:text-slate-400">
+      <div class="text-xs text-gray-500 dark:text-slate-300">
         {{ secondaryInfo }}
       </div>
     </div>
