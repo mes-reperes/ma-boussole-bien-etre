@@ -51,7 +51,39 @@
       "Open your browser menu (⋮ at the top right, or ≡ at the bottom).",
       "Tap 'Install app' or 'Add to Home screen'.",
       "Confirm: the icon appears on your home screen."
-    ]
+    ],
+    "never": "Don't offer again",
+    "guide": "Step-by-step guide",
+    "guideIntro": "Once installed, Ma boussole opens from an icon on your home screen, even offline. Nothing is downloaded from an app store and no account is needed.",
+    "ios": {
+      "title": "On iPhone or iPad",
+      "steps": [
+        "Open the site in Safari.",
+        "Tap the Share button: at the bottom of the screen on iPhone, at the top on iPad. If you can't see it, tap '•••' first.",
+        "Scroll down the list, then tap 'Add to Home Screen'.",
+        "If the 'Open as Web App' option appears, leave it on.",
+        "Tap 'Add'."
+      ],
+      "helpTitle": "If 'Add to Home Screen' does not appear",
+      "help": [
+        "The site may be open inside another app (messaging, social network): open it in Safari.",
+        "At the bottom of the list, 'Edit Actions' lets you add this choice back."
+      ]
+    },
+    "android": {
+      "title": "On Android",
+      "steps": [
+        "Open the site in Chrome, or in your usual browser.",
+        "Open the browser menu (⋮ at the top right, or ≡ at the bottom).",
+        "Tap 'Install app' or 'Add to Home screen'.",
+        "Confirm: the icon appears on your home screen or in your list of apps."
+      ],
+      "helpTitle": "If installation is not offered",
+      "help": [
+        "The site may be open inside another app (messaging, social network): open it in Chrome.",
+        "Ma boussole may already be installed: look for its icon among your apps."
+      ]
+    }
   },
   "share": {
     "nav": "Share",

@@ -36,6 +36,12 @@ function precachePages(entries) {
 // Site construit pour l'application Android verrouillée (dossier tablette/)
 const TABLETTE = process.env.NUXT_PUBLIC_TABLETTE === 'true';
 
+// Adresse du site sans son dossier (NUXT_SITE_URL) : les modules de référencement ajoutent eux-mêmes
+// NUXT_APP_BASE_URL. Donner le dossier dans les deux l'écrirait deux fois dans les adresses des pages.
+const SITE_URL = process.env.NUXT_SITE_URL || 'http://localhost:3000';
+const BASE_URL = process.env.NUXT_APP_BASE_URL || '/';
+if (new URL(SITE_URL).pathname !== '/') throw new Error("NUXT_SITE_URL ne doit pas contenir de dossier : le mettre dans NUXT_APP_BASE_URL.");
+
 export default defineNuxtConfig({
   ssr: true,
   devtools: { enabled: false },
@@ -46,7 +52,7 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      baseUrl: process.env.NUXT_SITE_URL || 'http://localhost:3000',
+      baseUrl: SITE_URL,
       // Variante incluse dans l'application pour tablette : voir composables/useTablette.js
       tablette: TABLETTE,
     }
@@ -64,6 +70,12 @@ export default defineNuxtConfig({
     hooks: {
       // Politique de sécurité du contenu, propre à chaque page
       "prerender:generate": (route) => {
+        // L'accueil est visité deux fois quand le site est dans un sous-dossier (« / » et « /dossier/ ») :
+        // sans cela, il figure aussi dans le plan du site avec le dossier en double.
+        if (BASE_URL !== '/' && route.route.replace(/\/$/, '') === BASE_URL.replace(/\/$/, '')) {
+          route.skip = true;
+          return;
+        }
         if (route.fileName?.endsWith(".html") && route.contents) route.contents = addCsp(route.contents);
       },
     }
@@ -147,7 +159,7 @@ export default defineNuxtConfig({
   },
 
   site: {
-    url: process.env.NUXT_SITE_URL || 'http://localhost:3000',
+    url: SITE_URL,
     name: 'Ma boussole bien-être',
   },
 
@@ -161,7 +173,7 @@ export default defineNuxtConfig({
   seo: {
     meta: {
       // Adresse complète, nécessaire aux aperçus de lien
-      ogImage: `${process.env.NUXT_SITE_URL || 'http://localhost:3000'}/og.png`,
+      ogImage: new URL(`${BASE_URL.replace(/\/?$/, '/')}og.png`, SITE_URL).href,
       twitterCard: 'summary_large_image',
       themeColor: '#ffffff',
     }
@@ -182,7 +194,7 @@ export default defineNuxtConfig({
   skewProtection: { enabled: false },
 
   i18n: {
-    baseUrl: process.env.NUXT_SITE_URL || 'http://localhost:3000',
+    baseUrl: SITE_URL,
     compilation: {
       strictMessage: false,
     },

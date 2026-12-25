@@ -39,12 +39,18 @@
             </li>
           </ol>
 
-          <div class="mt-3 flex gap-2">
+          <div class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1">
             <button v-if="state.canPrompt" type="button" class="bg-pink-600 px-4 py-2 font-medium text-white hover:bg-pink-700" @click="install">
               {{ $t('install.install') }}
             </button>
             <button type="button" class="px-4 py-2 text-gray-600 hover:text-gray-900 dark:text-slate-300" @click="dismiss">
-              {{ state.canPrompt ? $t('install.later') : $t('install.close') }}
+              {{ $t('install.later') }}
+            </button>
+            <NuxtLink :to="localePath('/install')" class="px-2 py-2 text-sm text-blue-700 underline underline-offset-2 dark:text-blue-300" @click="hide">
+              {{ $t('install.guide') }}
+            </NuxtLink>
+            <button type="button" class="px-2 py-2 text-sm text-gray-600 underline underline-offset-2 hover:text-gray-900 dark:text-slate-300" @click="never">
+              {{ $t('install.never') }}
             </button>
           </div>
         </div>
@@ -58,7 +64,8 @@
 
 <script setup>
 const { tm, rt } = useI18n()
-const { state, detect, install, dismiss, available } = usePwaInstall()
+const localePath = useLocalePath()
+const { state, detect, install, dismiss, hide, never, available } = usePwaInstall()
 onMounted(detect)
 </script>
 

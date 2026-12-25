@@ -23,6 +23,8 @@
 - **Respect de la vie privée** : aucune inscription, aucune statistique de visite, aucune requête vers un
   service extérieur ; les réponses aux questionnaires ne sont jamais enregistrées.
 - Français par défaut et version anglaise ; utilisable hors ligne une fois visité.
+- **Installable sur téléphone** : bandeau proposé sur smartphone (« Plus tard » = 30 jours, « Ne plus proposer » = définitif),
+  menu « Installer l’application » et guide pas à pas pour iPhone, iPad et Android (page `/install/`).
 - **Version tablette** : application Android verrouillée et sans réseau, pour une tablette partagée dans un service
   de soins. Installation et usage : [tablette/README.md](tablette/README.md).
 - **Dans Mon PCC** : les exercices s’affichent aussi dans [Mon PCC](https://github.com/mes-reperes/mon-pcc), aide à la
@@ -49,7 +51,8 @@ python tests/e2e.py      # tests dans un navigateur (pip install playwright pypd
 
 - **GitHub Pages** : publication automatique à chaque modification de `main`
   (`.github/workflows/pages.yml`, source « GitHub Actions » dans Settings → Pages).
-- **Sous-dossier** : compiler avec `NUXT_APP_BASE_URL=/nom-du-dossier/`.
+- **Adresse** : compiler avec `NUXT_SITE_URL=https://exemple.org` (sans dossier) et, si le site est dans un sous-dossier,
+  `NUXT_APP_BASE_URL=/nom-du-dossier/`.
 - **Docker** : `docker compose up -d`, puis http://localhost:8080.
 - **Développement** : `npm run dev`.
 

@@ -62,6 +62,10 @@ const { tablette, tabletteText } = useTablette()
             {{ $t('footer.disclaimer') }}
           </p>
           <div v-if="!tablette" class="flex items-center gap-3 text-xs text-gray-500 dark:text-slate-400">
+            <NuxtLink :to="localePath('/install')" class="hover:text-gray-700 dark:hover:text-slate-200 transition-colors duration-200">
+              {{ $t('install.install') }}
+            </NuxtLink>
+            <span>•</span>
             <NuxtLink :to="localePath('/privacy')" class="hover:text-gray-700 dark:hover:text-slate-200 transition-colors duration-200">
               {{ $t('legalCommon.footerPrivacy') }}
             </NuxtLink>
