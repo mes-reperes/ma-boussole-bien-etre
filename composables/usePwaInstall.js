@@ -3,7 +3,8 @@
  * - Android (Chrome, Edge…) : l'autorisation « beforeinstallprompt » est captée dès le chargement
  *   (script dans nuxt.config.ts) ; si elle est là, on propose un bouton « Installer ».
  * - Sinon (événement pas encore reçu, autre navigateur, iPhone) : on affiche les étapes à suivre.
- * Seul un choix « plus tard » est mémorisé dans le navigateur (30 jours), jamais de données personnelles.
+ * Seul un choix « Plus tard » (30 jours) ou « Ne plus proposer » est mémorisé dans le navigateur, jamais de
+ * données personnelles. L'installation reste possible depuis le menu et la page /install.
  */
 const DISMISS_KEY = 'mbb-install-dismissed-until'
 let listening = false
@@ -21,7 +22,8 @@ export function usePwaInstall() {
 
   function dismissedRecently() {
     try {
-      return Number(localStorage.getItem(DISMISS_KEY) || 0) > Date.now()
+      const until = localStorage.getItem(DISMISS_KEY)
+      return until === 'never' || Number(until || 0) > Date.now()
     } catch {
       return false
     }
@@ -45,7 +47,10 @@ export function usePwaInstall() {
       Object.assign(state.value, { ready: true, isIos, isAndroid, isStandalone, isMobile })
       syncPrompt()
       if (isMobile && !isStandalone && !dismissedRecently()) {
-        setTimeout(() => (state.value.visible = true), 2500)
+        setTimeout(() => {
+          // Inutile sur le guide lui-même
+          if (!/\/install\/?$/.test(location.pathname)) state.value.visible = true
+        }, 2500)
       }
     }
     if (!listening) {
@@ -68,14 +73,21 @@ export function usePwaInstall() {
     state.value.visible = false
   }
 
-  function dismiss() {
+  function hide() {
     state.value.visible = false
+  }
+
+  function remember(value) {
+    hide()
     try {
-      localStorage.setItem(DISMISS_KEY, String(Date.now() + 30 * 24 * 3600 * 1000))
+      // « Plus tard » ou la croix, depuis le menu, n'annule pas « Ne plus proposer »
+      if (localStorage.getItem(DISMISS_KEY) !== 'never') localStorage.setItem(DISMISS_KEY, value)
     } catch {
       /* navigation privée : on ignore */
     }
   }
+  const dismiss = () => remember(String(Date.now() + 30 * 24 * 3600 * 1000))
+  const never = () => remember('never')
 
   function open() {
     syncPrompt()
@@ -85,5 +97,5 @@ export function usePwaInstall() {
   // Proposé sur tout smartphone ou tablette, tant que le site n'est pas déjà installé
   const available = computed(() => state.value.ready && state.value.isMobile && !state.value.isStandalone)
 
-  return { state, detect, install, dismiss, open, available }
+  return { state, detect, install, dismiss, hide, never, open, available }
 }

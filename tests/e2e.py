@@ -92,6 +92,17 @@ with sync_playwright() as p:
         page.goto(BASE + rel, wait_until="networkidle")
         check(page.get_by_role("heading", name=title, exact=True).count() == 1, f"confidentialité : « {title} »")
 
+    # Adresses données aux moteurs de recherche et aux aperçus de partage : le dossier n'y figure qu'une fois
+    built = [f for f in PUBLIC.rglob("*") if f.suffix in (".html", ".xml")]
+    twice = [f.relative_to(PUBLIC).as_posix() for f in built if PREFIX * 2 in f.read_text(encoding="utf-8")]
+    check(not twice, f"aucune adresse avec le dossier en double {twice[:3] or ''}")
+    locs = re.findall(r"<loc>([^<]+)", (PUBLIC / "__sitemap__/fr.xml").read_text(encoding="utf-8"))
+    check(any(u.rstrip("/").endswith(PREFIX) for u in locs) and len(locs) > 20, f"plan du site : accueil et pages ({len(locs)})")
+    canon = re.search(r'rel="canonical" href="([^"]+)"', (PUBLIC / "grounding/index.html").read_text(encoding="utf-8"))
+    check(canon and canon[1].rstrip("/").endswith(f".github.io{PREFIX}/grounding"), f"adresse de référence : {canon and canon[1]}")
+    image = re.search(r'property="og:image" content="([^"]+)"', (PUBLIC / "index.html").read_text(encoding="utf-8"))
+    check(image and image[1].endswith(f".github.io{PREFIX}/og.png") and (PUBLIC / "og.png").is_file(), "image d'aperçu")
+
     # 2. La CSP bloque bien un script injecté et un envoi vers l'extérieur
     probe = ctx.new_page()
     probe.goto(BASE, wait_until="networkidle")
@@ -139,6 +150,30 @@ with sync_playwright() as p:
     page.goto(f"{ORIGIN}/cadre", wait_until="networkidle")
     check(page.frames[1].evaluate("document.documentElement.hasAttribute('data-integre')"), "mode intégré à Mon PCC")
     ctx.close()
+
+    # Installation sur téléphone : bandeau, guide de l'appareil utilisé en premier, « Ne plus proposer » respecté
+    for device, first in (("iPhone 14", "Sur iPhone ou iPad"), ("Pixel 7", "Sur Android")):
+        options = {k: v for k, v in p.devices[device].items() if k != "default_browser_type"}
+        ctx = browser.new_context(**options, locale="fr-FR", service_workers="block")
+        page = ctx.new_page()
+        seen = watch(page)
+        page.goto(BASE, wait_until="networkidle")
+        page.locator("#install-title").wait_for(timeout=8000)
+        page.get_by_role("link", name="Guide pas à pas").click()
+        page.wait_for_url("**/install")
+        page.locator("#install-title").wait_for(state="detached", timeout=3000)
+        check(page.locator("article h2").first.inner_text() == first and not page.locator("#install-title").count(), f"{device} : guide d'installation")
+        page.goto(BASE, wait_until="networkidle")
+        page.locator("#install-title").wait_for(timeout=8000)
+        page.get_by_role("button", name="Ne plus proposer").click()
+        page.goto(BASE, wait_until="networkidle")
+        page.wait_for_timeout(3500)
+        check(not page.locator("#install-title").count(), f"{device} : « Ne plus proposer » respecté")
+        page.get_by_role("button", name="Ouvrir le menu").click()
+        page.get_by_role("button", name="Installer l'application").click()
+        page.locator("#install-title").wait_for(timeout=3000)
+        check(not seen, f"{device} : installation toujours possible depuis le menu {seen}")
+        ctx.close()
 
     # 6. Hors connexion
     raw_keys = re.compile(r"\b(?!www\.)[a-z][A-Za-z]+\.[a-zA-Z]+\.[a-zA-Z0-9.]+\b")  # texte manquant : « grounding.exercise.title »

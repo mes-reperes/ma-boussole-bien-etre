@@ -14,9 +14,12 @@ Ce fichier s'adresse à toute personne (ou assistant IA) qui modifie le dépôt.
 - **Questionnaires** (`data/assessments.js`) : versions validées, à ne pas modifier sans vérifier la source.
 - Numéros d'aide (`data/helpResources.js`) : les revérifier sur les sites officiels avant toute modification.
 
+- **Installation sur téléphone** : comme dans Mon PCC, un bandeau (« Installer », « Plus tard », « Guide pas à pas », « Ne plus proposer »), le menu et la page `/install/`. « Ne plus proposer » ne masque que le bandeau. Rien de tout cela dans la version tablette ni dans le mode intégré.
+
 ## 3. Adresses
 
 - Le site est à `https://mes-reperes.github.io/ma-boussole-bien-etre/` (organisation `mes-reperes`, décembre 2026).
+- **`NUXT_SITE_URL` sans dossier** (`https://mes-reperes.github.io`), le dossier dans `NUXT_APP_BASE_URL` : sinon il apparaît deux fois dans les adresses données aux moteurs de recherche et dans le plan du site.
 - **L'ancien dépôt, `rodtrip2/ma-boussole-bien-etre`, reste en ligne** : il redirige vers la même page de la nouvelle adresse (liens et QR codes déjà diffusés). Cette redirection n'est pas dans ce dépôt.
 - **Identifiant de l'application tablette** : `io.github.rodtrip2.maboussole.tablette` n'est pas une adresse. Le changer ferait une autre application : tablettes déjà préparées à refaire, commandes `dpm` du guide à corriger.
 
@@ -35,6 +38,7 @@ Ce fichier s'adresse à toute personne (ou assistant IA) qui modifie le dépôt.
 
 ## 6. Méthode de travail
 
+- **`overrides` dans `package.json`** : impose `tar` 8 à `@mapbox/node-pre-gyp` (outil de construction), qui demande encore la version 7, vulnérable. Seule sa fonction de recherche sert ici : `tar` 8 a changé d'utilisation, donc installer un module avec `node-pre-gyp` ne marcherait plus. À retirer quand il acceptera `tar` 8.
 - **Ne jamais pousser sur `main`** : elle est protégée. Travailler sur une branche, puis ouvrir une demande de fusion (PR). Messages de commit en français.
 - Une PR n'est fusionnée que si le test « e2e » réussit, **uniquement en « Squash and merge »**, par le porteur du projet : GitHub signe alors le changement.
 - Avant une PR : `npm test`, `npx nuxt generate` avec `NUXT_APP_BASE_URL=/ma-boussole-bien-etre/`, puis `python tests/e2e.py`. Ajouter un test pour chaque nouvelle fonctionnalité.

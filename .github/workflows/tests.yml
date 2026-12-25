@@ -30,7 +30,7 @@ jobs:
         run: npx nuxt generate
         env:
           NUXT_APP_BASE_URL: /ma-boussole-bien-etre/
-          NUXT_SITE_URL: https://mes-reperes.github.io/ma-boussole-bien-etre
+          NUXT_SITE_URL: https://mes-reperes.github.io
       - name: Installer Playwright et pypdf
         run: |
           pip install playwright pypdf

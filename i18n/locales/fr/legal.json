@@ -42,7 +42,7 @@
           "Le site ne dépose aucun cookie. Il utilise seulement l'espace de stockage de votre navigateur pour quelques réglages et pour fonctionner hors ligne. Ces informations restent sur votre appareil et ne sont jamais envoyées :"
         ],
         "list": [
-          "votre choix « Plus tard » lorsque le site vous propose de l'installer (conservé 30 jours) ;",
+          "votre choix « Plus tard » (valable 30 jours) ou « Ne plus proposer » lorsque le site vous propose de l'installer ;",
           "le réglage du son de la toupie anti-stress ;",
           "votre préférence d'affichage (clair ou sombre), le cas échéant ;",
           "une copie des pages du site, pour qu'il fonctionne sans connexion."
@@ -244,7 +244,7 @@
           },
           {
             "q": "Comment l'installer sur mon téléphone ?",
-            "a": "Sur smartphone, un bandeau vous le propose ; vous pouvez aussi passer par le menu ☰, puis « Installer l'application »."
+            "a": "Sur smartphone, un bandeau vous le propose ; vous pouvez aussi passer par le menu ☰, puis « Installer l'application ». Un guide pas à pas se trouve en bas de chaque page (« Installer »)."
           },
           {
             "q": "Par quel exercice commencer ?",

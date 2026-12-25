@@ -42,7 +42,7 @@
           "The site sets no cookies. It only uses your browser's storage for a few settings and to work offline. This information stays on your device and is never sent:"
         ],
         "list": [
-          "your 'Later' choice when the site offers to be installed (kept for 30 days);",
+          "your 'Later' (valid for 30 days) or 'Don't offer again' choice when the site offers to be installed;",
           "the sound setting of the fidget spinner;",
           "your display preference (light or dark), if any;",
           "a copy of the site's pages, so it works without a connection."
@@ -244,7 +244,7 @@
           },
           {
             "q": "How do I install it on my phone?",
-            "a": "On a smartphone, a banner offers it; you can also use the ☰ menu, then 'Install the app'."
+            "a": "On a smartphone, a banner offers it; you can also use the ☰ menu, then 'Install the app'. A step-by-step guide is at the bottom of every page ('Install')."
           },
           {
             "q": "Which exercise should I start with?",
