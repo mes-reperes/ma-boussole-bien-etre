@@ -77,7 +77,11 @@
             v-for="(item, index) in senses[currentStepConfig.key].items"
             :key="index"
             class="group cursor-pointer"
+            role="checkbox"
+            tabindex="0"
+            :aria-checked="!!item.checked"
             @click="toggleItem(currentStepConfig.key, index)"
+            @keydown.enter.space.prevent="toggleItem(currentStepConfig.key, index)"
           >
             <div
               class="border transition-all duration-100 cursor-pointer touch-manipulation"
@@ -94,7 +98,7 @@
                     <h4 class="text-sm font-medium text-gray-900 dark:text-slate-100 leading-snug mb-2">
                       {{ $t(`grounding.exercise.steps.${currentStepConfig.key}.items.${index}.text`) }}
                     </h4>
-                    <p class="text-xs text-gray-500 dark:text-slate-400 leading-relaxed">
+                    <p class="text-xs text-gray-500 dark:text-slate-300 leading-relaxed">
                       {{ $t(`grounding.exercise.steps.${currentStepConfig.key}.items.${index}.guidance`) }}
                     </p>
                   </div>

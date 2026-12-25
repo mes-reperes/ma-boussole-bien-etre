@@ -14,6 +14,7 @@ Ce fichier s'adresse à toute personne (ou assistant IA) qui modifie le dépôt.
 - **Questionnaires** (`data/assessments.js`) : versions validées, à ne pas modifier sans vérifier la source.
 - Numéros d'aide (`data/helpResources.js`) : les revérifier sur les sites officiels avant toute modification.
 
+- **Choix visibles** : un élément sélectionné se voit sans dépendre de la couleur seule (contour épais, fond et coche) et l'indique aux lecteurs d'écran (`aria-pressed` ou `aria-checked`). Ne pas mettre de style `hover:` sur l'élément sélectionné.
 - **Installation sur téléphone** : comme dans Mon PCC, un bandeau (« Installer », « Plus tard », « Guide pas à pas », « Ne plus proposer »), le menu et la page `/install/`. « Ne plus proposer » ne masque que le bandeau. Rien de tout cela dans la version tablette ni dans le mode intégré.
 
 ## 3. Adresses

@@ -3,6 +3,8 @@ import { type Config } from "tailwindcss";
 export default {
   // content: ["./src/**/*.{html,js}"],
   darkMode: "media",
+  // Sur écran tactile, le style de survol resterait sur le dernier bouton touché et masquerait la sélection
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
       fontFamily: {

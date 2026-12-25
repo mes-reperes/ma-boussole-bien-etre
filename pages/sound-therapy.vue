@@ -28,15 +28,16 @@
                   :key="freq.value"
                   @click="selectFrequency(freq)"
                   :class="[
-                    'border p-4 text-left transition-all duration-200 hover:border-purple-300 dark:hover:border-purple-500',
+                    'relative border p-4 text-left transition-all duration-200 pr-10',
                     selectedFrequency?.value === freq.value
-                      ? 'border-purple-500 dark:border-purple-400 bg-purple-50 dark:bg-purple-900/30'
-                      : 'border-gray-200 dark:border-slate-600 bg-white dark:bg-slate-700',
+                      ? 'border-purple-600 dark:border-purple-400 bg-purple-100 dark:bg-purple-900/60 ring-2 ring-purple-600 dark:ring-purple-400'
+                      : 'border-gray-200 dark:border-slate-600 bg-white dark:bg-slate-700 hover:border-purple-300 dark:hover:border-purple-500',
                   ]"
                   :aria-label="`${$t(`soundTherapy.frequencies.${freq.index}.name`)} - ${$t(`soundTherapy.frequencies.${freq.index}.description`)}`"
                   role="radio"
                   :aria-checked="selectedFrequency?.value === freq.value"
                 >
+                  <Icon v-if="selectedFrequency?.value === freq.value" name="ph:check-circle-fill" class="absolute right-3 top-3 text-xl text-purple-600 dark:text-purple-400" aria-hidden="true" />
                   <div class="text-sm font-semibold text-gray-900 dark:text-slate-100">{{ $t(`soundTherapy.frequencies.${freq.index}.name`) }}</div>
                   <div class="mt-1 text-xs leading-tight text-gray-600 dark:text-slate-300">{{ $t(`soundTherapy.frequencies.${freq.index}.description`) }}</div>
                 </button>
@@ -53,13 +54,16 @@
                     v-for="beat in binauralBeats"
                     :key="beat.value"
                     @click="selectBinauralBeat(beat.value)"
+                    type="button"
+                    :aria-pressed="selectedBeat === beat.value"
                     :class="[
-                      'w-full border p-3 text-left text-sm transition-all duration-200 hover:border-green-300 dark:hover:border-green-500',
+                      'relative w-full border p-3 text-left text-sm transition-all duration-200 pr-10',
                       selectedBeat === beat.value
-                        ? 'border-green-500 dark:border-green-400 bg-green-50 dark:bg-green-900/30'
-                        : 'border-gray-200 dark:border-slate-600 bg-white dark:bg-slate-700',
+                        ? 'border-green-600 dark:border-green-400 bg-green-100 dark:bg-green-900/60 ring-2 ring-green-600 dark:ring-green-400'
+                        : 'border-gray-200 dark:border-slate-600 bg-white dark:bg-slate-700 hover:border-green-300 dark:hover:border-green-500',
                     ]"
                   >
+                    <Icon v-if="selectedBeat === beat.value" name="ph:check-circle-fill" class="absolute right-3 top-3 text-xl text-green-600 dark:text-green-400" aria-hidden="true" />
                     <div class="font-medium text-gray-900 dark:text-slate-100">{{ $t(`soundTherapy.binauralBeats.${beat.index}.name`) }}</div>
                     <div class="mt-1 text-xs text-gray-600 dark:text-slate-300">{{ $t(`soundTherapy.binauralBeats.${beat.index}.description`) }}</div>
                   </button>
@@ -74,13 +78,16 @@
                     v-for="preset in lfoPresets"
                     :key="preset.name"
                     @click="selectLfoPreset(preset)"
+                    type="button"
+                    :aria-pressed="selectedLfoPreset?.index === preset.index"
                     :class="[
-                      'w-full border p-3 text-left text-sm transition-all duration-200 hover:border-blue-300 dark:hover:border-blue-500',
+                      'relative w-full border p-3 text-left text-sm transition-all duration-200 pr-10',
                       selectedLfoPreset?.index === preset.index
-                        ? 'border-blue-500 dark:border-blue-400 bg-blue-50 dark:bg-blue-900/30'
-                        : 'border-gray-200 dark:border-slate-600 bg-white dark:bg-slate-700',
-                    ]">
+                        ? 'border-blue-600 dark:border-blue-400 bg-blue-100 dark:bg-blue-900/60 ring-2 ring-blue-600 dark:ring-blue-400'
+                        : 'border-gray-200 dark:border-slate-600 bg-white dark:bg-slate-700 hover:border-blue-300 dark:hover:border-blue-500',
+                    ]"
                   >
+                    <Icon v-if="selectedLfoPreset?.index === preset.index" name="ph:check-circle-fill" class="absolute right-3 top-3 text-xl text-blue-600 dark:text-blue-400" aria-hidden="true" />
                     <div class="font-medium text-gray-900 dark:text-slate-100">{{ $t(`soundTherapy.modulation.${preset.index}.name`) }}</div>
                     <div class="mt-1 text-xs text-gray-600 dark:text-slate-300">{{ $t(`soundTherapy.modulation.${preset.index}.description`) }}</div>
                   </button>
@@ -122,7 +129,7 @@
               <button
                 @click="toggleSession"
                 :disabled="!selectedFrequency"
-                class="mx-auto flex items-center gap-2 bg-purple-600 hover:bg-purple-700 dark:bg-purple-500 dark:hover:bg-purple-600 px-8 py-4 text-lg font-medium text-white transition-colors duration-200 disabled:cursor-not-allowed disabled:bg-gray-400 dark:disabled:bg-slate-600"
+                class="mx-auto flex items-center gap-2 bg-purple-600 hover:bg-purple-700 dark:bg-purple-600 dark:hover:bg-purple-700 px-8 py-4 text-lg font-medium text-white transition-colors duration-200 disabled:cursor-not-allowed disabled:bg-gray-400 dark:disabled:bg-slate-600"
                 :aria-label="isPlaying ? $t('soundTherapy.interface.stopSession') : $t('soundTherapy.interface.startSession')"
               >
                 <Icon :name="isPlaying ? 'ph:pause-fill' : 'ph:play-fill'" class="text-xl" />

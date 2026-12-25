@@ -80,10 +80,12 @@
             v-for="m in [10, 15, 20, 30]"
             :key="m"
             type="button"
-            class="border px-3 py-1.5 text-sm"
-            :class="minutes === m ? 'border-amber-600 bg-amber-50 text-amber-800 dark:bg-amber-900/30 dark:text-amber-200' : 'border-gray-300 text-gray-700 dark:border-slate-600 dark:text-slate-300'"
+            class="inline-flex items-center gap-1 border px-3 py-1.5 text-sm"
+            :aria-pressed="minutes === m"
+            :class="minutes === m ? 'border-amber-700 bg-amber-100 font-semibold text-amber-900 ring-1 ring-amber-700 dark:border-amber-400 dark:bg-amber-900/60 dark:text-amber-100 dark:ring-amber-400' : 'border-gray-300 text-gray-700 dark:border-slate-600 dark:text-slate-300'"
             @click="minutes = m"
           >
+            <Icon v-if="minutes === m" name="ph:check-circle-fill" aria-hidden="true" />
             {{ m }} {{ $t('worryTime.tool.minutes') }}
           </button>
           <button type="button" class="ml-auto inline-flex items-center gap-2 bg-amber-700 px-5 py-2 font-medium text-white hover:bg-amber-800" @click="start">

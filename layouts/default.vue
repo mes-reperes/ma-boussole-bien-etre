@@ -18,11 +18,12 @@ const { tablette } = useTablette()
         <!-- Mode intégré : quand la page est affichée dans une autre application (ex. Mon PCC),
              l'en-tête, le pied de page et les bandeaux sont masqués (voir app.head et tailwind.css) -->
         <div class="mbb-chrome"><AppHeader /></div>
-        <main>
+        <!-- Chaque page a déjà son propre <main> -->
+        <div>
           <div class="">
             <slot />
           </div>
-        </main>
+        </div>
         <div class="mbb-chrome">
           <AppFooter />
           <template v-if="!tablette">
