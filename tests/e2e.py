@@ -166,6 +166,27 @@ with sync_playwright() as p:
             check(False, f"hors connexion : /{url} ne s'ouvre pas ({str(e)[:80]})")
         page.close()
     ctx.close()
+
+    # Changement d'adresse : l'ancienne mène à la même page de la nouvelle, sauf dans Mon PCC (mode intégré)
+    ctx = browser.new_context(**phone, service_workers="block")
+
+    def public(route):
+        path = route.request.url.split(".github.io", 1)[1].split("?")[0].split("#")[0]
+        if route.request.url.startswith("https://mes-reperes."):
+            return route.fulfill(body="nouvelle adresse", content_type="text/html")
+        file = PUBLIC / path[len(PREFIX):].strip("/")
+        file = file / "index.html" if file.is_dir() else file
+        return route.fulfill(path=str(file)) if file.is_file() else route.fulfill(status=404, body="")
+
+    ctx.route("https://*.github.io/**", public)
+    page = ctx.new_page()
+    page.goto(f"https://rodtrip2.github.io{PREFIX}/grounding/?a=1")
+    page.wait_for_timeout(1500)
+    check(page.url == f"https://mes-reperes.github.io{PREFIX}/grounding/?a=1", f"redirection vers la nouvelle adresse : {page.url}")
+    page.goto(f"https://rodtrip2.github.io{PREFIX}/grounding/?integre=1")
+    page.wait_for_timeout(1500)
+    check(page.url.startswith("https://rodtrip2."), "pas de redirection en mode intégré")
+    ctx.close()
     browser.close()
 
 print(f"\n{len(problems)} échec(s)" if problems else "\nTout est bon.")
