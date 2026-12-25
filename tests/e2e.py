@@ -168,6 +168,59 @@ with sync_playwright() as p:
         check(">" not in [t.strip() for t in page.locator("button").all_inner_texts()], "aucun caractère parasite")
         ctx.close()
 
+    # Scan corporel : voix, extrait, durée, pause, zone passée, séance jusqu'au bout (sons accélérés 16 fois)
+    fast = """const play = HTMLMediaElement.prototype.play;
+        HTMLMediaElement.prototype.play = function () { this.defaultPlaybackRate = this.playbackRate = window.__lent ? 1 : 16; return play.call(this); };"""
+    for lang, texts in (("", ("Victor", "Écouter un extrait", "5 min", "Commencer", "Passer cette zone", "Pause", "Reprendre", "Le parcours est terminé")),
+                        ("en/", ("Victor", "Play a sample", "5 min", "Start", "Skip this area", "Pause", "Resume", "The body scan is over"))):
+        name, sample, length, begin, skip, pause, resume, done = texts
+        options = {k: v for k, v in p.devices["Pixel 7"].items() if k != "default_browser_type"}
+        ctx = browser.new_context(**options, locale="fr-FR", service_workers="block")
+        ctx.add_init_script(fast)
+        page = ctx.new_page()
+        seen = watch(page)
+        sounds = []
+        page.on("response", lambda r: sounds.append((r.status, r.url)) if "/body-scan/" in r.url and r.url.endswith(".mp3") else None)
+        page.goto(f"{BASE}{lang}body-scan/", wait_until="networkidle")
+        voice = page.get_by_role("button", name=name).first
+        voice.tap()
+        check(voice.get_attribute("aria-pressed") == "true" and page.locator("[aria-pressed=true]").count() == 2, f"scan corporel /{lang} : voix choisie, seule marquée")
+        page.get_by_role("button", name=sample).first.tap()
+        page.wait_for_timeout(500)
+        check(any("/elise/p01" in u for _, u in sounds), f"scan corporel /{lang} : extrait d'une voix")
+        page.get_by_role("button", name=length, exact=True).tap()
+        page.get_by_role("button", name=begin, exact=True).tap()
+        title = page.locator("main h2").first
+        page.evaluate("window.__lent = true")
+        page.get_by_role("button", name=skip).tap()
+        page.wait_for_timeout(800)
+        before = title.inner_text()
+        page.get_by_role("button", name=pause, exact=True).tap()
+        page.wait_for_timeout(400)
+        clock = page.locator("main .font-mono").inner_text()
+        page.wait_for_timeout(1500)
+        after = page.locator("main .font-mono").inner_text()
+        check(after == clock and re.match(r"4:[0-5]\d$", clock), f"scan corporel /{lang} : pause ({clock}, {after})")
+        page.evaluate("window.__lent = false")
+        page.get_by_role("button", name=resume, exact=True).tap()
+        page.get_by_text(done).wait_for(timeout=60000)
+        good = {u for status, u in sounds if status == 200}
+        check(before and len([u for u in good if "/victor/" in u]) == 14 and len(good) == len({u for _, u in sounds}), f"scan corporel /{lang} : séance de 5 minutes jusqu'au bout")
+        check(not seen, f"scan corporel /{lang} : sans erreur {seen}")
+        ctx.close()
+        # Son absent : le texte continue
+        ctx = browser.new_context(**options, locale="fr-FR", service_workers="block")
+        ctx.add_init_script(fast)
+        page = ctx.new_page()
+        page.route("**/body-scan/**/*.mp3", lambda r: r.abort())
+        page.goto(f"{BASE}{lang}body-scan/", wait_until="networkidle")
+        page.get_by_role("button", name=begin, exact=True).tap()
+        page.get_by_role("alert").wait_for(timeout=5000)
+        first = page.locator("main h2").first.inner_text()
+        page.wait_for_function("t => document.querySelector('main h2').innerText !== t", arg=first, timeout=15000)
+        check(True, f"scan corporel /{lang} : sans le son, le texte continue")
+        ctx.close()
+
     # Installation sur téléphone : bandeau, guide de l'appareil utilisé en premier, « Ne plus proposer » respecté
     for device, first in (("iPhone 14", "Sur iPhone ou iPad"), ("Pixel 7", "Sur Android")):
         options = {k: v for k, v in p.devices[device].items() if k != "default_browser_type"}
@@ -194,7 +247,7 @@ with sync_playwright() as p:
 
     # 6. Hors connexion
     raw_keys = re.compile(r"\b(?!www\.)[a-z][A-Za-z]+\.[a-zA-Z]+\.[a-zA-Z0-9.]+\b")  # texte manquant : « grounding.exercise.title »
-    exercises = ["breathing", "guided-breathing", "grounding", "thought-record", "self-compassion"]
+    exercises = ["breathing", "guided-breathing", "grounding", "thought-record", "self-compassion", "body-scan"]
     ctx = browser.new_context(**phone)
     page = ctx.new_page()
     page.goto(BASE, wait_until="networkidle")

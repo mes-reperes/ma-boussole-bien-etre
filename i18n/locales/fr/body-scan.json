@@ -5,9 +5,18 @@
       "freedom": "Vous pouvez ouvrir les yeux, bouger, passer une zone ou arrêter à tout moment.",
       "voice": "Voix",
       "voices": {
-        "claire": "Voix féminine 1",
-        "estelle": "Voix féminine 2",
-        "paul": "Voix masculine"
+        "elise": {
+          "name": "Élise",
+          "type": "voix féminine feutrée"
+        },
+        "victor": {
+          "name": "Victor",
+          "type": "voix masculine grave"
+        },
+        "simon": {
+          "name": "Simon",
+          "type": "voix masculine plus claire"
+        }
       },
       "listen": "Écouter un extrait",
       "stopListening": "Arrêter l'extrait",

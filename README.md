@@ -12,7 +12,7 @@
 
 ## Ce que propose le site
 
-- **16 exercices** : scan corporel guidé (3 voix, 5, 10 ou 15 minutes), respiration en 2 minutes, respiration guidée (dont la cohérence cardiaque), temps d’inquiétude, feuilles sur la rivière, pause d’autocompassion, fiche « Questionner une pensée » (TCC, export PDF), ancrage 5-4-3-2-1, relaxation musculaire
+- **16 exercices** : scan corporel guidé (3 voix en français, 4 en anglais ; 5, 10 ou 15 minutes), respiration en 2 minutes, respiration guidée (dont la cohérence cardiaque), temps d’inquiétude, feuilles sur la rivière, pause d’autocompassion, fiche « Questionner une pensée » (TCC, export PDF), ancrage 5-4-3-2-1, relaxation musculaire
   progressive, visualisations apaisantes narrées en français, étiquetage des pensées, thérapie sonore, bulles,
   balle anti-stress, toupie.
 - **5 questionnaires d’auto-évaluation** en versions françaises validées : PHQ-9 (humeur), GAD-7 (anxiété),
@@ -76,9 +76,9 @@ Ce projet est dérivé d’[Anxiety Aid Tools](https://github.com/alvinunreal/an
 GPL-3.0. Narrations des visualisations générées avec ElevenLabs par le projet d’origine. Les illustrations et sons du projet
 d’origine sont distribués sous la même licence GPL-3.0.
 
-Les voix du scan corporel sont des voix de synthèse, créées avec [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS)
-(Apache 2.0) et [Pocket TTS](https://huggingface.co/kyutai/pocket-tts) de Kyutai (CC BY 4.0, voix « Estelle »). Pour les
-refaire : `scripts/body-scan-audio/`.
+Les voix du scan corporel sont des voix de synthèse, créées avec
+[Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) (Apache 2.0) sans imiter de personne réelle. Pour les refaire :
+`scripts/body-scan-audio/`.
 
 Les questionnaires restent la propriété de leurs auteurs ; leurs sources et conditions d’utilisation sont
 indiquées sur chaque page du site.

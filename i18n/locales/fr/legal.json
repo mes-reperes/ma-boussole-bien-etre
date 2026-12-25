@@ -151,7 +151,7 @@
         "paragraphs": [
           "Le code du site est un logiciel libre, distribué sous licence GNU GPL version 3 : vous pouvez l'utiliser, l'étudier, le modifier et le redistribuer, à condition de conserver la même licence.",
           "Le site est dérivé du projet libre Anxiety Aid Tools (Alvin Unreal et contributeurs), dont il reprend notamment les illustrations et les narrations audio, distribuées sous la même licence.",
-          "Les voix du scan corporel sont des voix de synthèse, créées avec Qwen3-TTS (licence Apache 2.0) et Pocket TTS de Kyutai (licence CC BY 4.0). Ces enregistrements sont distribués sous la même licence que le site."
+          "Les voix du scan corporel sont des voix de synthèse, créées avec Qwen3-TTS (licence Apache 2.0). Elles n'imitent aucune personne réelle. Ces enregistrements sont distribués sous la même licence que le site."
         ],
         "link": {
           "label": "Code source sur GitHub",

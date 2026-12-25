@@ -14,15 +14,15 @@
       <div role="group" aria-labelledby="scan-voice">
         <h2 id="scan-voice" class="mb-3 text-lg font-semibold text-gray-800 dark:text-slate-100">{{ $t('bodyScan.tool.voice') }}</h2>
         <div class="space-y-3">
-          <div v-for="v in VOICES" :key="v" class="flex items-stretch gap-2">
+          <div v-for="v in VOICES[locale]" :key="v" class="flex items-stretch gap-2">
             <button type="button" class="flex flex-1 items-center gap-2 border-2 px-4 py-3 text-left" :aria-pressed="voice === v" :class="choice(voice === v)" @click="chooseVoice(v)">
               <Icon :name="voice === v ? 'ph:check-circle-fill' : 'ph:circle'" class="shrink-0 text-xl" aria-hidden="true" />
-              {{ $t(`bodyScan.tool.voices.${v}`) }}
+              <span><span class="block font-semibold">{{ $t(`bodyScan.tool.voices.${v}.name`) }}</span><span class="block text-sm font-normal">{{ $t(`bodyScan.tool.voices.${v}.type`) }}</span></span>
             </button>
             <button
               type="button"
               class="inline-flex items-center gap-2 border border-gray-300 bg-white px-3 text-sm text-gray-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200"
-              :aria-label="`${$t(sample === v ? 'bodyScan.tool.stopListening' : 'bodyScan.tool.listen')} : ${$t(`bodyScan.tool.voices.${v}`)}`"
+              :aria-label="`${$t(sample === v ? 'bodyScan.tool.stopListening' : 'bodyScan.tool.listen')} : ${$t(`bodyScan.tool.voices.${v}.name`)}`"
               @click="toggleSample(v)"
             >
               <Icon :name="sample === v ? 'ph:stop-fill' : 'ph:speaker-high-fill'" class="shrink-0" aria-hidden="true" />
@@ -96,7 +96,7 @@ const { locale } = useI18n()
 
 const root = ref(null)
 const state = ref('ready') // ready, running, done
-const voice = ref(VOICES[0])
+const voice = ref(VOICES[locale.value][0])
 const minutes = ref(MINUTES[1])
 const sample = ref(null)
 const session = ref([])
@@ -179,6 +179,7 @@ async function play(i) {
   const mine = ++token
   index.value = i
   silent.value = false
+  paused.value = false // passer une zone pendant une pause relance la lecture
   const { id, seconds, silence: gap } = session.value[i]
   if (session.value[i + 1]) load(voice.value, session.value[i + 1].id)
   const after = () => {

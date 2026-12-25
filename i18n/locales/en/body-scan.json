@@ -5,9 +5,22 @@
       "freedom": "You can open your eyes, move, skip an area or stop at any time.",
       "voice": "Voice",
       "voices": {
-        "claire": "Female voice 1",
-        "estelle": "Female voice 2",
-        "paul": "Male voice"
+        "elise": {
+          "name": "Élise",
+          "type": "soft female voice"
+        },
+        "victor": {
+          "name": "Victor",
+          "type": "very deep male voice"
+        },
+        "arthur": {
+          "name": "Arthur",
+          "type": "warm, slightly husky male voice"
+        },
+        "simon": {
+          "name": "Simon",
+          "type": "lighter male voice"
+        }
       },
       "listen": "Play a sample",
       "stopListening": "Stop the sample",

@@ -27,7 +27,7 @@
     "bodyScan": {
       "name": "Body Scan",
       "short_description": "Bring your attention to each area of the body, from feet to head, guided by a voice",
-      "description": "A voice guides you to bring your attention to each area of the body, from feet to head, and notice what is there. Three voices and three lengths to choose from.",
+      "description": "A voice guides you to bring your attention to each area of the body, from feet to head, and notice what is there. Four voices and three lengths to choose from.",
       "duration": "5-15 min"
     },
     "peacefulVisualization": {

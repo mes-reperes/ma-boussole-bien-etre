@@ -5,7 +5,11 @@
  */
 import durations from './bodyScanDurations.json' with { type: 'json' }
 
-export const VOICES = ['claire', 'estelle', 'paul']
+/** Voix proposées dans chaque langue, dans l'ordre d'affichage */
+export const VOICES = {
+  fr: ['elise', 'victor', 'simon'],
+  en: ['elise', 'victor', 'arthur', 'simon'],
+}
 export const MINUTES = [5, 10, 15]
 
 const SEQUENCES = {

@@ -18,7 +18,7 @@
     "prettier:fix": "prettier --write . --fix",
     "sync-locales": "node scripts/sync-locales.js",
     "generate:peaceful-visualization": "node scripts/generate-peaceful-visualization-audio.mjs",
-    "test": "node --test tests/assessments.test.mjs"
+    "test": "node --test tests/assessments.test.mjs tests/bodyScan.test.mjs"
   },
   "devDependencies": {
     "@babel/eslint-parser": "^7.29.20",
