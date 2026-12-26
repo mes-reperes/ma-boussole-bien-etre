@@ -1,5 +1,5 @@
 <template>
-  <section>
+  <section data-lecture>
     <div class="border border-gray-200 dark:border-slate-600 bg-white/60 dark:bg-slate-800/60 p-6 transition-colors duration-200">
       <div>
         <SectionHeader icon="ph:brain" color="gray">

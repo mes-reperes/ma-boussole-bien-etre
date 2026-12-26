@@ -74,7 +74,7 @@
     },
     "worryTime": {
       "title": "Le temps d'inquiétude - Reporter ses inquiétudes",
-      "description": "Outil gratuit pour noter vos inquiétudes et leur donner rendez-vous à un moment choisi de la journée. Rien n'est enregistré."
+      "description": "Outil gratuit pour noter vos inquiétudes et leur donner rendez-vous à un moment choisi de la journée. Rien n'est envoyé."
     },
     "leavesOnStream": {
       "title": "Les feuilles sur la rivière - Prendre du recul avec ses pensées",
@@ -86,7 +86,7 @@
     },
     "thoughtRecord": {
       "title": "Questionner une pensée - Fiche TCC guidée",
-      "description": "Fiche guidée et gratuite pour examiner une pensée anxieuse : situation, émotions, pièges de pensée, faits, pensée nuancée. Export PDF, rien n'est enregistré."
+      "description": "Fiche guidée et gratuite pour examiner une pensée anxieuse : situation, émotions, pièges de pensée, faits, pensée nuancée. Export PDF, rien n'est envoyé."
     }
   }
 }

@@ -35,6 +35,14 @@
           <Icon name="ph:lifebuoy" class="text-lg" />
           <span>{{ $t('selfTests.help') }}</span>
         </NuxtLink>
+        <NuxtLink
+          v-if="!tablette"
+          :to="localePath('/notebook')"
+          class="flex items-center gap-1.5 text-sm font-medium text-gray-700 dark:text-slate-300 hover:text-gray-900 dark:hover:text-slate-100 hover:underline decoration-2 underline-offset-4 transition-all duration-200"
+        >
+          <Icon name="ph:notebook" class="text-lg" />
+          <span>{{ $t('carnet.nav') }}</span>
+        </NuxtLink>
         <button
           v-if="!tablette"
           type="button"
@@ -126,6 +134,15 @@
         <!-- Menu items -->
         <nav class="flex-1 overflow-y-auto p-4">
           <NuxtLink
+            v-if="!tablette"
+            :to="localePath('/notebook')"
+            @click="isMenuOpen = false"
+            class="flex items-center px-4 py-3 mb-2 rounded text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors duration-200"
+          >
+            <Icon name="ph:notebook" class="text-xl mr-3" />
+            <span>{{ $t('carnet.nav') }}</span>
+          </NuxtLink>
+          <NuxtLink
             v-if="questionnaires"
             :to="localePath('/self-tests')"
             @click="isMenuOpen = false"
@@ -179,6 +196,16 @@
             <Icon name="mdi:github" class="text-xl mr-3" />
             <span>{{ $t('navigation.github') }}</span>
           </a>
+
+          <NuxtLink
+            v-if="!tablette"
+            :to="localePath('/settings')"
+            @click="isMenuOpen = false"
+            class="flex items-center px-4 py-3 mb-2 rounded text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors duration-200"
+          >
+            <Icon name="ph:gear" class="text-xl mr-3" />
+            <span>{{ $t('carnet.settings.nav') }}</span>
+          </NuxtLink>
 
           <!-- Language Section -->
           <div class="mt-4 pt-4 border-t border-gray-200 dark:border-slate-700">

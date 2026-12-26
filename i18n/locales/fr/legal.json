@@ -18,7 +18,8 @@
         "list": [
           "Aucun compte, aucune inscription.",
           "Aucun cookie, aucune statistique de visite, aucune publicité.",
-          "Vos réponses aux questionnaires et exercices restent sur votre appareil : elles ne sont ni transmises ni enregistrées.",
+          "Vos réponses aux questionnaires ne sont jamais enregistrées. Rien de ce que vous écrivez n'est transmis.",
+          "Vous pouvez, si vous le voulez, tenir un carnet de bord. Il reste sur votre appareil et vous pouvez l'effacer à tout moment.",
           "Le site ne charge aucune ressource extérieure (polices, scripts, icônes) : tout est servi par le site lui-même."
         ]
       },
@@ -32,7 +33,7 @@
       {
         "title": "Vos réponses aux questionnaires et aux exercices",
         "paragraphs": [
-          "Les réponses aux questionnaires d'auto-évaluation, les pensées notées dans les exercices et les fiches remplies sont traitées uniquement dans votre navigateur, en mémoire. Elles ne quittent jamais votre appareil et disparaissent quand vous fermez ou rechargez la page.",
+          "Les réponses aux questionnaires d'auto-évaluation, les pensées notées dans les exercices et les fiches remplies sont traitées uniquement dans votre navigateur, en mémoire. Elles ne sont jamais transmises et disparaissent quand vous fermez ou rechargez la page. Seule exception : les fiches que vous choisissez de garder dans votre carnet de bord (voir plus bas).",
           "Les documents PDF que vous choisissez de télécharger sont créés sur votre appareil, sans passer par internet. Une fois téléchargés, ils sont sous votre seule responsabilité : sur un appareil partagé, pensez à les supprimer et à fermer l'onglet du navigateur."
         ]
       },
@@ -48,7 +49,24 @@
           "une copie des pages du site, pour qu'il fonctionne sans connexion."
         ],
         "after": [
-          "Ces éléments servent uniquement au fonctionnement et à la personnalisation de l'interface : ils ne nécessitent pas votre consentement, selon les règles de la CNIL. Vous pouvez les effacer à tout moment depuis les réglages de votre navigateur (« Effacer les données du site »)."
+          "Ces éléments servent uniquement au fonctionnement et à la personnalisation de l'interface : ils ne nécessitent pas votre consentement, selon les règles de la CNIL. Vous pouvez les effacer à tout moment depuis les réglages de votre navigateur (« Effacer les données du site »). Attention : cela efface aussi votre carnet de bord et, si vous utilisez Mon PCC dans le même navigateur, votre plan. Pour effacer seulement le carnet, passez par les Réglages de Ma boussole."
+        ]
+      },
+      {
+        "title": "Votre carnet de bord (facultatif)",
+        "paragraphs": [
+          "Rien n'est enregistré tant que vous n'avez pas commencé de carnet. Si vous en commencez un, il contient seulement :"
+        ],
+        "list": [
+          "les notes que vous écrivez ;",
+          "les fiches que vous choisissez de garder (« Questionner une pensée », « Le temps d'inquiétude ») ;",
+          "si vous laissez l'historique activé, le nom des exercices que vous faites, avec la date et l'heure."
+        ],
+        "after": [
+          "Le carnet est gardé dans l'espace de stockage de votre navigateur, sur votre appareil. Il n'est envoyé nulle part, et l'éditeur du site n'y a pas accès. Il est gardé jusqu'à ce que vous l'effaciez. Votre navigateur peut aussi l'effacer, par exemple si vous effacez ses données ou si l'espace manque.",
+          "Ces notes peuvent parler de votre santé. Dans les Réglages, vous pouvez mettre un code : il est demandé à l'ouverture, et le carnet est chiffré sur l'appareil. Sans code, une personne qui utilise votre appareil peut lire le carnet. Un code oublié ne peut pas être retrouvé.",
+          "Vous pouvez exporter le carnet dans un fichier, pour l'importer sur un autre appareil. Ce fichier est chiffré si le carnet a un code, ou si vous en choisissez un pour le fichier. Une fois exporté, il est sous votre responsabilité.",
+          "Quand les exercices s'ouvrent dans Mon PCC, rien n'est ajouté au carnet et aucun code n'est demandé."
         ]
       },
       {
@@ -65,7 +83,8 @@
         "after": [
           "Les questionnaires, les PDF et l'impression sont désactivés par défaut. Un soignant peut les activer avec son code, pour une séance seulement.",
           "Un PDF créé pendant la séance reste sur la tablette après la fin de celle-ci, jusqu'à ce qu'un soignant le récupère ou l'efface. Il contient vos réponses, et votre nom si vous l'avez écrit. Une impression passe par l'imprimante configurée sur la tablette. Pour récupérer ou faire effacer un document, adressez-vous au service qui prête la tablette : l'éditeur du site n'y a pas accès.",
-          "En dehors de ces PDF, l'application ne garde que ses propres réglages et une empreinte du code soignant, jamais le code lui-même. Les captures d'écran sont bloquées."
+          "En dehors de ces PDF, l'application ne garde que ses propres réglages et une empreinte du code soignant, jamais le code lui-même. Les captures d'écran sont bloquées.",
+          "Le carnet de bord n'existe pas dans cette version : l'appareil étant partagé, rien ne peut y être enregistré d'une personne à l'autre."
         ]
       },
       {
@@ -88,7 +107,7 @@
       {
         "title": "Vos droits",
         "paragraphs": [
-          "Le RGPD vous donne des droits sur vos données : accès, rectification, effacement, limitation, opposition et portabilité. L'éditeur ne détenant aucune donnée vous concernant, il n'a aucune information à vous communiquer ou à effacer. Pour les journaux de connexion conservés par l'hébergeur, adressez-vous à GitHub.",
+          "Le RGPD vous donne des droits sur vos données : accès, rectification, effacement, limitation, opposition et portabilité. L'éditeur ne détenant aucune donnée vous concernant, il n'a aucune information à vous communiquer ou à effacer. Votre carnet de bord est entre vos mains : vous pouvez le lire, le modifier, l'exporter et l'effacer vous-même. Pour les journaux de connexion conservés par l'hébergeur, adressez-vous à GitHub.",
           "Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL (www.cnil.fr)."
         ],
         "link": {
@@ -205,6 +224,7 @@
           "Le temps d'inquiétude et la pause d'autocompassion",
           "Des outils sensoriels (bulles, balle anti-stress, toupie) et une thérapie sonore",
           "Des questionnaires d'auto-évaluation, avec export PDF",
+          "Un carnet de bord facultatif : notes, historique des exercices, fiches à reprendre un autre jour",
           "Une page pour comprendre l'anxiété et une page pour trouver de l'aide en France"
         ]
       },
@@ -238,7 +258,11 @@
           },
           {
             "q": "Mes réponses sont-elles enregistrées ?",
-            "a": "Non. Elles restent sur votre appareil, en mémoire, et disparaissent quand vous quittez la page. Seul un PDF que vous choisissez de télécharger est conservé, sur votre appareil. Voir la page Confidentialité."
+            "a": "Pas sans votre accord. Les réponses aux questionnaires ne sont jamais enregistrées. Pour les exercices, vous pouvez garder vos fiches dans un carnet de bord facultatif, uniquement sur votre appareil. Voir la page Confidentialité."
+          },
+          {
+            "q": "Comment retrouver mon carnet sur un autre téléphone ?",
+            "a": "Dans le menu ☰, ouvrez « Réglages », puis « Exporter mon carnet ». Envoyez le fichier sur l'autre téléphone, ouvrez-y Ma boussole, puis « Réglages » et « Importer un carnet »."
           },
           {
             "q": "Le site fonctionne-t-il sans connexion ?",

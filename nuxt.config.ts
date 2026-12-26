@@ -227,7 +227,8 @@ export default defineNuxtConfig({
           'en/leaves.json',
           'en/self-compassion.json',
           'en/understanding.json',
-          'en/thought-record.json'
+          'en/thought-record.json',
+          'en/carnet.json'
         ]
       },
       {
@@ -257,7 +258,8 @@ export default defineNuxtConfig({
           'fr/leaves.json',
           'fr/self-compassion.json',
           'fr/understanding.json',
-          'fr/thought-record.json'
+          'fr/thought-record.json',
+          'fr/carnet.json'
         ]
       },
     ],

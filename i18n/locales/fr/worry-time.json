@@ -2,7 +2,7 @@
   "worryTime": {
     "tool": {
       "intro": "Quand une inquiétude revient sans cesse, on peut décider de ne pas la chasser, mais de lui donner rendez-vous plus tard. Notez vos inquiétudes, puis retrouvez-les pendant un moment choisi de la journée.",
-      "privacy": "Rien n'est enregistré : si vous fermez la page, la liste s'efface. Vous pouvez l'imprimer ou utiliser un carnet.",
+      "privacy": "Si vous fermez la page, la liste s'efface, sauf si vous la gardez dans votre carnet, sur cet appareil. Vous pouvez aussi l'imprimer.",
       "step1": "1. Noter mes inquiétudes",
       "placeholder": "Par exemple : « Et si je ratais mon rendez-vous de demain ? »",
       "add": "Ajouter",

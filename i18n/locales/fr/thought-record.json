@@ -2,7 +2,7 @@
   "thoughtRecord": {
     "tool": {
       "intro": "Quand une pensée anxieuse s'impose, cette fiche vous guide pas à pas pour l'examiner, comme on le fait en thérapie cognitive et comportementale (TCC). Le but n'est pas de « penser positif », mais de trouver un regard plus juste et plus nuancé.",
-      "privacy": "Rien n'est enregistré : vos réponses s'effacent quand vous quittez la page. Vous pouvez télécharger la fiche en PDF pour la garder ou la montrer à votre soignant.",
+      "privacy": "Vos réponses s'effacent quand vous quittez la page, sauf si vous les gardez dans votre carnet, sur cet appareil. Vous pouvez aussi télécharger la fiche en PDF pour la garder ou la montrer à votre soignant.",
       "stepOf": "Étape {n} sur {total}",
       "prev": "Précédent",
       "next": "Suivant",

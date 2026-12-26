@@ -1,7 +1,7 @@
 <template>
   <!-- Original Pen Author: Emil Andersson - https://codepen.io/emilandersson/pen/bNNOYyK -->
   <main id="main-content" tabindex="-1" class="page-container bg-white dark:bg-slate-900">
-    <div class="stress-ball-container w-full h-full overflow-hidden font-medium">
+    <div data-exercice class="stress-ball-container w-full h-full overflow-hidden font-medium">
       <div class="ball"></div>
     </div>
 
