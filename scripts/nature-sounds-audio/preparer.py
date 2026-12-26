@@ -28,7 +28,7 @@ BEGIN, LOOP, END = 200, 2500, 500  # en trames de 24 ms ; mêmes valeurs dans da
 LEVEL = -20  # LUFS, le même pour tous les sons
 DEST = pathlib.Path(__file__).resolve().parents[2] / "public" / "audios" / "nature-sounds"
 
-# nom : [(numéro freesound, auteur·e, niveau, passe-haut en Hz)], et fondu de la boucle en secondes
+# nom : [(numéro freesound, auteur·e, niveau, passe-haut en Hz, puis au besoin début et fin en secondes)], et fondu de la boucle en secondes
 SOURCES = {
     "waves": ([(558755, "itinerantmonk108", 1, 50)], 1.5),
     "river": ([(337620, "borralbi", 1, 80)], 3),
@@ -56,10 +56,10 @@ def looped(x, fade):
     return y
 
 
-def source(folder, number, highpass):
+def source(folder, number, highpass, start=0, stop=None):
     x, sr = sf.read(folder / f"{number}.flac", always_2d=True)
     assert sr == SR
-    x = sosfiltfilt(butter(2, highpass, "highpass", fs=SR, output="sos"), x.mean(1))
+    x = sosfiltfilt(butter(2, highpass, "highpass", fs=SR, output="sos"), x.mean(1))[start * SR : stop and stop * SR]
     return x / np.sqrt(np.mean(x**2))
 
 
@@ -85,7 +85,7 @@ def build(name, folder):
         noise = np.random.default_rng(2026).standard_normal(LOOP * FRAME)
         y = np.stack([noise, noise], axis=1)
     else:
-        mono = sum(level * looped(source(folder, number, hp), fade) for number, _, level, hp in parts)
+        mono = sum(level * looped(source(folder, number, *cut), fade) for number, _, level, *cut in parts)
         # Sources mono : un second passage, décalé de 23 s, donne de l'espace au casque.
         # Pas d'une demi-minute : la boucle semblerait alors deux fois plus courte.
         other = np.roll(mono, 23 * SR)
