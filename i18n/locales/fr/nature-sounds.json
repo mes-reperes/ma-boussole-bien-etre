@@ -6,8 +6,11 @@
       "sound": "Son",
       "change": "Changer de son",
       "groups": {
-        "water": "Eau",
-        "land": "Vent, forêt et oiseaux",
+        "sea": "Mer",
+        "streams": "Ruisseaux",
+        "rain": "Pluie",
+        "wind": "Vent",
+        "forest": "Forêt et oiseaux",
         "noise": "Bruits continus"
       },
       "sounds": {
@@ -19,21 +22,53 @@
           "name": "Océan",
           "type": "un grondement continu"
         },
+        "beach": {
+          "name": "Plage et mouettes",
+          "type": "vagues et cris de mouettes"
+        },
+        "coast": {
+          "name": "Côte bretonne",
+          "type": "mer et goélands, aux îles des Glénan"
+        },
+        "ripples": {
+          "name": "Petites vagues",
+          "type": "quelques mouettes, au loin"
+        },
         "stream": {
           "name": "Ruisseau",
           "type": "en forêt, avec des clapotis"
         },
         "brook": {
           "name": "Petit ruisseau",
-          "type": "eau qui file doucement"
+          "type": "l'eau file doucement"
         },
-        "rain": {
-          "name": "Pluie légère",
-          "type": "des gouttes sur des feuilles"
+        "trickle": {
+          "name": "Filet d'eau",
+          "type": "il clapote, tout près"
         },
-        "wind": {
-          "name": "Vent léger",
-          "type": "une brise dans les feuilles"
+        "drops": {
+          "name": "Gouttes et averse",
+          "type": "des gouttes sur des feuilles, puis une averse qui passe"
+        },
+        "forest-rain": {
+          "name": "Pluie en forêt",
+          "type": "des gouttes et quelques oiseaux"
+        },
+        "drizzle": {
+          "name": "Pluie fine",
+          "type": "à la campagne"
+        },
+        "grass": {
+          "name": "Vent dans les herbes",
+          "type": "il monte et retombe"
+        },
+        "savanna": {
+          "name": "Vent dans la savane",
+          "type": "avec des oiseaux lointains"
+        },
+        "evening": {
+          "name": "Vent du soir",
+          "type": "dans un frêne, avec de longs moments calmes"
         },
         "forest": {
           "name": "Forêt",
@@ -64,7 +99,6 @@
           "type": "plus grave, comme un grondement"
         }
       },
-      "gulls": "Ajouter des mouettes et des goélands, au loin",
       "duration": "Temps d'écoute",
       "minutes": "{n} min",
       "start": "Écouter",

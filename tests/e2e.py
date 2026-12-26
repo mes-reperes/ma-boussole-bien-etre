@@ -225,9 +225,9 @@ with sync_playwright() as p:
         ctx.close()
 
     # Sons de la nature : son et durée au choix, changement en cours d'écoute, pause, écoute jusqu'au bout, son absent
-    for lang, texts in (("", ("Pluie", "5 min", "15 min", "Écouter", "Vagues", "Ajouter des mouettes", "Pause", "Reprendre", "L'écoute est terminée", "Arrêter")),
-                        ("en/", ("Light rain", "5 min", "15 min", "Listen", "Waves", "Add gulls", "Pause", "Resume", "Listening time is over", "Stop"))):
-        name, length, longer, begin, other, gulls, pause, resume, done, stop = texts
+    for lang, texts in (("", ("Pluie", "Pluie fine", "5 min", "15 min", "Écouter", "Vent", "Vent du soir", "Pause", "Reprendre", "L'écoute est terminée", "Arrêter")),
+                        ("en/", ("Rain", "Fine rain", "5 min", "15 min", "Listen", "Wind", "Evening wind", "Pause", "Resume", "Listening time is over", "Stop"))):
+        group, name, length, longer, begin, other_group, other, pause, resume, done, stop = texts
         options = {k: v for k, v in p.devices["Pixel 7"].items() if k != "default_browser_type"}
         ctx = browser.new_context(**options, locale="fr-FR", service_workers="block")
         ctx.add_init_script("window.__lent = true;" + fast)
@@ -236,9 +236,10 @@ with sync_playwright() as p:
         page.goto(f"{BASE}{lang}nature-sounds/", wait_until="networkidle")
         clock = page.locator("main .font-mono")
         seconds = lambda: (lambda m, s: int(m) * 60 + int(s))(*clock.inner_text().split(":"))
-        page.get_by_role("button", name=name).tap()
+        page.locator("main h3").get_by_role("button", name=group).tap()
+        check(page.locator("[aria-expanded=true][aria-controls^=nature]").count() == 1, f"sons de la nature /{lang} : une seule catégorie ouverte")
+        page.get_by_role("button", name=re.compile(f"^{name}")).tap()
         page.get_by_role("button", name=longer, exact=True).tap()
-        check(page.get_by_label(gulls).count() == 0, f"sons de la nature /{lang} : mouettes proposées seulement avec les vagues")
         check(page.locator("[aria-pressed=true]").count() == 2, f"sons de la nature /{lang} : son et durée seuls marqués")
         page.get_by_role("button", name=begin, exact=True).tap()
         page.wait_for_timeout(2500)
@@ -249,17 +250,12 @@ with sync_playwright() as p:
         page.get_by_role("button", name=begin, exact=True).tap()
         page.wait_for_timeout(2500)
         page.evaluate("window.__lent = true")
+        page.locator("main h3").get_by_role("button", name=other_group).tap()
         page.get_by_role("button", name=re.compile(f"^{other}")).tap()
         page.get_by_role("button", name=pause, exact=True).wait_for()
         page.wait_for_timeout(700)
         before = seconds()
         check(before < 290 and page.locator("main h2").first.inner_text() == other, f"sons de la nature /{lang} : autre son, à la même position ({clock.inner_text()})")
-        check(not page.get_by_label(gulls).is_checked(), f"sons de la nature /{lang} : mouettes décochées par défaut")
-        with page.expect_request("**/nature-sounds/waves-gulls.mp3"):
-            page.get_by_label(gulls).check()
-        page.get_by_role("button", name=pause, exact=True).wait_for()
-        page.wait_for_timeout(700)
-        check(page.locator("main h2").first.inner_text() == other and seconds() < 290, f"sons de la nature /{lang} : mouettes ajoutées pendant l'écoute ({clock.inner_text()})")
         page.get_by_role("button", name=pause, exact=True).tap()
         page.wait_for_timeout(300)
         held = seconds()
@@ -268,8 +264,8 @@ with sync_playwright() as p:
         page.evaluate("window.__lent = false")
         page.get_by_role("button", name=resume, exact=True).tap()
         page.get_by_text(done).wait_for(timeout=40000)
-        # Deux sons, puis les mouettes, chacun précédé du silence du chargement : rien d'autre n'est lancé
-        check(page.evaluate("new Set(window.__sons.slice(window.__avant)).size") == 6, f"sons de la nature /{lang} : écoute jusqu'au bout, un seul son")
+        # Deux sons choisis, chacun précédé du silence du chargement : rien d'autre n'est lancé
+        check(page.evaluate("new Set(window.__sons.slice(window.__avant)).size") == 4, f"sons de la nature /{lang} : écoute jusqu'au bout, un seul son")
         check(not seen, f"sons de la nature /{lang} : sans erreur {seen}")
         page.route("**/nature-sounds/*.mp3", lambda r: r.abort())
         page.goto(f"{BASE}{lang}nature-sounds/", wait_until="networkidle")

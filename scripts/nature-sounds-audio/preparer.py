@@ -28,7 +28,7 @@ FRAME_BYTES = 336  # 112 kbit/s à 48 kHz
 BEGIN, LOOP, END = 200, 2500, 500  # en trames de 24 ms ; mêmes valeurs dans data/natureSounds.js
 DEST = pathlib.Path(__file__).resolve().parents[2] / "public" / "audios" / "nature-sounds"
 
-# Chants posés un à un sur un fond : (numéro freesound, auteur·e, début et fin en secondes, bande en Hz,
+# Chants posés un à un dans la forêt et le sous-bois : (numéro freesound, auteur·e, début et fin en secondes, bande en Hz,
 # moment dans la minute, position de -1 à gauche à 1 à droite, niveau en dB, éloignement de 0 à 1)
 BIRDS = [
     (332851, "Travesia_Sonora", 19.2, 21.5, (1800, 8000), 3, -0.5, -3, 0.5),  # pinson
@@ -41,33 +41,30 @@ BIRDS = [
     (607224, "D4XX", 0, 3.05, (280, 650), 50, -0.75, -2, 0.7),  # pigeon ramier
     (517477, "Artemis_R_Swann", 24.1, 26.6, (1700, 7000), 55.5, 0.45, -4, 0.6),  # grive musicienne
 ]
-GULLS = [
-    (537854, "Ambientsoundapp", 6.4, 9.4, (1700, 5500), 6, -0.4, -3, 0.7),
-    (510204, "se2001", 0.3, 6.6, (900, 4000), 17, 0.65, -3, 0.75),
-    (318092, "Vurca", 5.4, 10.2, (900, 5000), 30, -0.6, -6, 0.9),
-    (537854, "Ambientsoundapp", 18.1, 20.8, (1700, 5500), 42, 0.3, -3, 0.7),
-    (372213, "achats57", 14, 17.8, (900, 4500), 51, 0.5, -3, 0.8),  # goéland argenté
-]
-
-WAVES = dict(parts=[(392643, "corkob", 1, 40)], fade=3, level=-21)
-OCEAN = dict(parts=[(500642, "zachrau", 1, 40)], fade=4, level=-20, stereo="passages")
 LEAVES = (575380, "Cinetony", 1, 200)
 
 # parts : (numéro freesound, auteur·e, niveau, passe-haut en Hz, puis au besoin début et fin en secondes)
 # fade : fondu de la boucle en secondes ; level : LUFS
 # stereo : « sides » (par défaut, voir breeze), « passages » (second passage décalé) ou « same » (deux oreilles identiques)
-# birds : chants ajoutés, et leur niveau en dB par rapport au fond
+# birds : chants de BIRDS ajoutés, et leur niveau en dB par rapport au fond
+# Pluie, vent et bords de mer avec mouettes : enregistrements entiers, sans montage ni fausse stéréo, jugés plus naturels
 SOUNDS = {
-    "waves": WAVES,
-    "waves-gulls": WAVES | dict(birds=(GULLS, 2)),
-    "ocean": OCEAN,
-    "ocean-gulls": OCEAN | dict(birds=(GULLS, 2)),
+    "waves": dict(parts=[(392643, "corkob", 1, 40)], fade=3, level=-21),
+    "ocean": dict(parts=[(500642, "zachrau", 1, 40)], fade=4, level=-20, stereo="passages"),
+    "beach": dict(parts=[(410323, "suukadi", 1, 50)], fade=3, level=-22, stereo="same"),
+    "coast": dict(parts=[(570928, "bruno.auzet", 1, 60)], fade=3, level=-23, stereo="same"),
+    "ripples": dict(parts=[(518637, "jackmichaelking", 1, 50)], fade=3, level=-22, stereo="same"),
     "stream": dict(parts=[(275627, "hanneswannerberger", 1, 80)], fade=3, level=-20, stereo="passages"),
     "brook": dict(parts=[(437319, "Celtenator", 1, 200)], fade=3, level=-22, stereo="passages"),
-    "rain": dict(parts=[(452297, "kyles", 1, 300, 0, 80), (584268, "SamsterBirdies", 0.3, 300)], fade=3, level=-24),
-    "wind": dict(parts=[LEAVES], fade=5, level=-24),
-    "forest": dict(parts=[LEAVES, (548234, "bruno.auzet", 0.2, 4000, 45, 118)], fade=5, level=-23, birds=(BIRDS, 4)),
-    "woods": dict(parts=[(523389, "arpeggio1980", 1, 200)], fade=5, level=-23, birds=(BIRDS, 4)),
+    "trickle": dict(parts=[(381202, "kaydinhamby", 1, 250)], fade=3, level=-22),
+    "drops": dict(parts=[(572267, "TRP", 1, 120)], fade=4, level=-26, stereo="same"),
+    "forest-rain": dict(parts=[(452230, "kyles", 1, 200, 8)], fade=3, level=-27, stereo="same"),
+    "drizzle": dict(parts=[(587360, "jordir", 1, 120, 82)], fade=4, level=-27, stereo="same"),
+    "grass": dict(parts=[(197232, "felix.blume", 1, 120)], fade=5, level=-24, stereo="same"),
+    "savanna": dict(parts=[(171445, "felix.blume", 1, 120)], fade=5, level=-24, stereo="same"),
+    "evening": dict(parts=[(245824, "1ratatosk1", 1, 100)], fade=2, level=-25, stereo="same"),
+    "forest": dict(parts=[LEAVES, (548234, "bruno.auzet", 0.2, 4000, 45, 118)], fade=5, level=-23, birds=4),
+    "woods": dict(parts=[(523389, "arpeggio1980", 1, 200)], fade=5, level=-23, birds=4),
     "dusk": dict(parts=[(383394, "emanuele.caro", 1, 250)], fade=3, level=-20, stereo="passages"),
     "dawn": dict(parts=[(474836, "Kirschsaft", 1, 250), (575380, "Cinetony", 0.18, 200)], fade=3, level=-22),
     "white": dict(level=-20, stereo="same"),
@@ -77,11 +74,11 @@ SOUNDS = {
 # Bruits calculés : pente du spectre, et fréquence la plus basse en Hz
 NOISES = {"pink": (0.5, 40), "brown": (1, 60)}
 # Enregistrement prolongé par un autre passage de lui-même : début et fin de chaque morceau, en secondes
-JOINED = {437319: [(0.5, 30.5), (11, 31), (1, 22)]}
+JOINED = {437319: [(0.5, 30.5), (11, 31), (1, 22)], 381202: [(1, 59.5), (20, 35)]}
 # Moments forts adoucis (rafales, grosses vagues) : 0 = inchangé, 1 = niveau constant
 SOFTENED = {523389: 0.55, 392643: 0.4}
 # Gouttes et clapotis isolés trop forts, ramenés près du niveau moyen
-LIMITED = {275627, 437319, 452297, 584268}
+LIMITED = {275627, 437319, 381202}
 
 
 def looped(x, fade):
@@ -206,9 +203,9 @@ def call(folder, number, start, stop, band, far, seed):
     return np.stack(ears, 1)
 
 
-def add_calls(y, mono, folder, calls, level):
+def add_calls(y, mono, folder, level):
     reference = heard(mono) + level
-    for i, (number, _, start, stop, band, at, side, gain, far) in enumerate(calls):
+    for i, (number, _, start, stop, band, at, side, gain, far) in enumerate(BIRDS):
         c = call(folder, number, start, stop, band, far, i)
         c *= 10 ** ((reference + gain - heard(c.mean(1))) / 20)
         c *= np.array([np.cos((side + 1) * np.pi / 4), np.sin((side + 1) * np.pi / 4)]) * 2**0.5
@@ -238,7 +235,7 @@ def build(name, folder):
         mono = np.random.default_rng(2026).standard_normal(LOOP * FRAME)
     y = STEREO[sound.get("stereo", "sides")](mono)
     if "birds" in sound:
-        add_calls(y, mono, folder, *sound["birds"])
+        add_calls(y, mono, folder, sound["birds"])
     y *= 10 ** ((sound["level"] - loudness(y)) / 20)
     # Pointes adoucies au-dessus de 0,6, jamais plus de 0,9
     over = np.abs(y) > 0.6

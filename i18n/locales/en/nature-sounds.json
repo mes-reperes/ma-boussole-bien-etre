@@ -6,8 +6,11 @@
       "sound": "Sound",
       "change": "Change the sound",
       "groups": {
-        "water": "Water",
-        "land": "Wind, forest and birds",
+        "sea": "Sea",
+        "streams": "Streams",
+        "rain": "Rain",
+        "wind": "Wind",
+        "forest": "Forest and birds",
         "noise": "Continuous noise"
       },
       "sounds": {
@@ -19,6 +22,18 @@
           "name": "Ocean",
           "type": "a constant rumble"
         },
+        "beach": {
+          "name": "Beach and gulls",
+          "type": "waves and calling gulls"
+        },
+        "coast": {
+          "name": "Brittany coast",
+          "type": "sea and gulls, on the Glénan islands"
+        },
+        "ripples": {
+          "name": "Small waves",
+          "type": "a few gulls in the distance"
+        },
         "stream": {
           "name": "Stream",
           "type": "in a forest, gently lapping"
@@ -27,13 +42,33 @@
           "name": "Small brook",
           "type": "water running softly"
         },
-        "rain": {
-          "name": "Light rain",
-          "type": "drops on leaves"
+        "trickle": {
+          "name": "Trickle",
+          "type": "lapping close by"
         },
-        "wind": {
-          "name": "Light wind",
-          "type": "a breeze in the leaves"
+        "drops": {
+          "name": "Drops and shower",
+          "type": "drops on leaves, then a passing shower"
+        },
+        "forest-rain": {
+          "name": "Rain in the forest",
+          "type": "drops and a few birds"
+        },
+        "drizzle": {
+          "name": "Fine rain",
+          "type": "in the countryside"
+        },
+        "grass": {
+          "name": "Wind in the grass",
+          "type": "rising and falling"
+        },
+        "savanna": {
+          "name": "Wind in the savanna",
+          "type": "with distant birds"
+        },
+        "evening": {
+          "name": "Evening wind",
+          "type": "in an ash tree, with long calm moments"
         },
         "forest": {
           "name": "Forest",
@@ -64,7 +99,6 @@
           "type": "deeper, like a rumble"
         }
       },
-      "gulls": "Add gulls in the distance",
       "duration": "Listening time",
       "minutes": "{n} min",
       "start": "Listen",

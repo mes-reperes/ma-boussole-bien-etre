@@ -36,19 +36,26 @@
       <!-- Choix du son, aussi pendant l'écoute -->
       <div role="group" aria-labelledby="nature-sound">
         <h2 id="nature-sound" class="mb-3 text-lg font-semibold text-gray-800 dark:text-slate-100">{{ $t(state === 'running' ? 'natureSounds.tool.change' : 'natureSounds.tool.sound') }}</h2>
-        <template v-for="g in GROUPS" :key="g">
-          <h3 :id="`nature-${g}`" class="mb-2 mt-4 font-medium text-gray-700 dark:text-slate-200">{{ $t(`natureSounds.tool.groups.${g}`) }}</h3>
-          <div class="grid grid-cols-2 gap-2 sm:gap-3" role="group" :aria-labelledby="`nature-${g}`">
-            <button v-for="s in SOUNDS.filter((x) => x.group === g)" :key="s.id" type="button" class="flex items-start gap-2 border-2 px-3 py-3 text-left" :aria-pressed="sound === s.id" :class="choice(sound === s.id)" @click="chooseSound(s.id)">
-              <Icon :name="sound === s.id ? 'ph:check-circle-fill' : s.icon" class="mt-0.5 shrink-0 text-xl" aria-hidden="true" />
-              <span class="min-w-0 flex-1"><span class="block font-semibold leading-snug">{{ $t(`natureSounds.tool.sounds.${s.id}.name`) }}</span><span class="block text-sm font-normal leading-snug">{{ $t(`natureSounds.tool.sounds.${s.id}.type`) }}</span></span>
-            </button>
+        <div class="space-y-2">
+          <div v-for="g in GROUPS" :key="g.id">
+            <h3>
+              <button type="button" class="flex w-full items-center gap-3 border border-gray-200 bg-white px-4 py-3 text-left text-gray-800 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100" :aria-expanded="open === g.id" :aria-controls="`nature-${g.id}`" @click="open = open === g.id ? null : g.id">
+                <Icon :name="g.icon" class="shrink-0 text-2xl text-teal-700 dark:text-teal-400" aria-hidden="true" />
+                <span class="min-w-0 flex-1">
+                  <span class="block font-semibold">{{ $t(`natureSounds.tool.groups.${g.id}`) }}</span>
+                  <span v-if="g === current" class="flex items-center gap-1 text-sm text-teal-800 dark:text-teal-300"><Icon name="ph:check-circle-fill" class="shrink-0" aria-hidden="true" /> {{ $t(`natureSounds.tool.sounds.${sound}.name`) }}</span>
+                </span>
+                <Icon :name="open === g.id ? 'ph:caret-up' : 'ph:caret-down'" class="shrink-0 text-xl" aria-hidden="true" />
+              </button>
+            </h3>
+            <div v-show="open === g.id" :id="`nature-${g.id}`" class="grid grid-cols-2 gap-2 py-2">
+              <button v-for="id in g.sounds" :key="id" type="button" class="flex items-start gap-2 border-2 px-3 py-3 text-left" :aria-pressed="sound === id" :class="choice(sound === id)" @click="chooseSound(id)">
+                <span class="min-w-0 flex-1"><span class="block font-semibold leading-snug">{{ $t(`natureSounds.tool.sounds.${id}.name`) }}</span><span class="block text-sm font-normal leading-snug">{{ $t(`natureSounds.tool.sounds.${id}.type`) }}</span></span>
+                <Icon v-if="sound === id" name="ph:check-circle-fill" class="mt-0.5 shrink-0 text-xl" aria-hidden="true" />
+              </button>
+            </div>
           </div>
-          <label v-if="current.gulls && g === current.group" class="mt-3 flex cursor-pointer items-center gap-3 border border-gray-200 bg-white px-4 py-3 text-gray-800 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">
-            <input v-model="gulls" type="checkbox" class="h-5 w-5 shrink-0 accent-teal-700 dark:accent-teal-400" @change="state === 'running' && play()">
-            {{ $t('natureSounds.tool.gulls') }}
-          </label>
-        </template>
+        </div>
       </div>
 
       <template v-if="state === 'ready'">
@@ -84,12 +91,12 @@
 
 <script setup>
 import { silentBlob } from '~/data/joinAudio'
-import { GROUPS, MINUTES, SOUNDS, buildSound, fileName } from '~/data/natureSounds'
+import { GROUPS, MINUTES, buildSound } from '~/data/natureSounds'
 
 const root = ref(null)
 const state = ref('ready') // ready, running, done
-const sound = ref(SOUNDS[0].id)
-const gulls = ref(false) // mouettes et goélands, facultatifs
+const sound = ref(GROUPS[0].sounds[0])
+const open = ref(GROUPS[0].id) // catégorie dépliée
 const minutes = ref(MINUTES[1])
 const total = ref(0)
 const position = ref(0)
@@ -97,7 +104,7 @@ const loading = ref(false)
 const paused = ref(false)
 const failed = ref(false)
 
-const current = computed(() => SOUNDS.find((s) => s.id === sound.value))
+const current = computed(() => GROUPS.find((g) => g.sounds.includes(sound.value)))
 const clock = computed(() => {
   const s = Math.ceil(Math.max(0, total.value - position.value))
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
@@ -138,7 +145,7 @@ function playBlob(blob, from = 0) {
 }
 
 // Fichier entier (et non lu par morceaux) : le service worker le garde alors pour l'usage hors connexion
-const load = (name) => fetch(asset(`/audios/nature-sounds/${name}.mp3`), { signal: AbortSignal.timeout(LOADING) })
+const load = (id) => fetch(asset(`/audios/nature-sounds/${id}.mp3`), { signal: AbortSignal.timeout(LOADING) })
   .then((r) => (r.ok ? r.arrayBuffer() : null))
   .then((b) => b && new Uint8Array(b))
   .catch(() => null)
@@ -159,7 +166,7 @@ async function play() {
   loading.value = true
   // Pendant le chargement, un silence garde le lecteur actif
   playBlob(silentBlob(LOADING / 1000)).catch(() => {})
-  const bytes = await load(fileName(current.value, gulls.value))
+  const bytes = await load(sound.value)
   if (mine !== token) return
   const parts = bytes && buildSound(bytes, minutes.value, (loop) => new Blob([loop]))
   if (!parts) {
