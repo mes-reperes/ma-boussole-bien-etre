@@ -60,6 +60,12 @@
       "description": "Listening to soft, steady sounds can help you relax and quiet mental chatter. Choose the frequency and atmosphere that feel good to you. Use this therapy to create a calming environment that supports deep relaxation and stress relief.",
       "duration": "5-30 min"
     },
+    "natureSounds": {
+      "name": "White Noise and Nature Sounds",
+      "short_description": "Waves, river, rain, wind, forest, birds or white noise, for as long as you choose",
+      "description": "A background sound to take a breather, focus or fall asleep: waves, river, rain, wind, forest, birds or white noise. You choose the sound and the listening time, from 5 to 60 minutes.",
+      "duration": "5-60 min"
+    },
     "stressBall": {
       "name": "Stress Ball",
       "short_description": "Interactive stress ball to squeeze away tension and redirect anxious energy through tactile engagement",

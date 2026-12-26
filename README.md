@@ -12,7 +12,7 @@
 
 ## Ce que propose le site
 
-- **16 exercices** : scan corporel guidé (3 voix en français, 4 en anglais ; 5, 10 ou 15 minutes), respiration en 2 minutes, respiration guidée (dont la cohérence cardiaque), temps d’inquiétude, feuilles sur la rivière, pause d’autocompassion, fiche « Questionner une pensée » (TCC, export PDF), ancrage 5-4-3-2-1, relaxation musculaire
+- **17 exercices** : bruits blancs et sons de la nature (7 sons, de 5 à 60 minutes), scan corporel guidé (3 voix en français, 4 en anglais ; 5, 10 ou 15 minutes), respiration en 2 minutes, respiration guidée (dont la cohérence cardiaque), temps d’inquiétude, feuilles sur la rivière, pause d’autocompassion, fiche « Questionner une pensée » (TCC, export PDF), ancrage 5-4-3-2-1, relaxation musculaire
   progressive, visualisations apaisantes narrées en français, étiquetage des pensées, thérapie sonore, bulles,
   balle anti-stress, toupie.
 - **5 questionnaires d’auto-évaluation** en versions françaises validées : PHQ-9 (humeur), GAD-7 (anxiété),
@@ -79,6 +79,11 @@ d’origine sont distribués sous la même licence GPL-3.0.
 Les voix du scan corporel sont des voix de synthèse, créées avec
 [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) (Apache 2.0) sans imiter de personne réelle. Pour les refaire :
 `scripts/body-scan-audio/`.
+
+Les sons de la nature sont de vrais enregistrements du domaine public (CC0 1.0), déposés sur
+[Freesound](https://freesound.org) : vagues (558755, itinerantmonk108), rivière (337620, borralbi), pluie (614203, nyoz),
+vent (567105, TRP), forêt (275690, lorenzgillner, et 579250, Danjocross), oiseaux (521558, echobones). Le bruit blanc est
+calculé. Pour les refaire : `scripts/nature-sounds-audio/`.
 
 Les questionnaires restent la propriété de leurs auteurs ; leurs sources et conditions d’utilisation sont
 indiquées sur chaque page du site.

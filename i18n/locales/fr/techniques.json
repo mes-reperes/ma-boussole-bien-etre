@@ -60,6 +60,12 @@
       "description": "Écouter des sons doux et réguliers peut aider à se détendre et à apaiser le bavardage mental. Choisissez la fréquence et l'ambiance qui vous font du bien. Utilisez cette thérapie pour créer un environnement apaisant qui favorise la relaxation profonde et le soulagement du stress.",
       "duration": "5-30 min"
     },
+    "natureSounds": {
+      "name": "Bruits blancs et sons de la nature",
+      "short_description": "Vagues, rivière, pluie, vent, forêt, oiseaux ou bruit blanc, pendant le temps de votre choix",
+      "description": "Un fond sonore pour souffler, vous concentrer ou vous endormir : vagues, rivière, pluie, vent, forêt, oiseaux ou bruit blanc. Vous choisissez le son et le temps d'écoute, de 5 à 60 minutes.",
+      "duration": "5-60 min"
+    },
     "stressBall": {
       "name": "Balle anti-stress",
       "short_description": "Balle anti-stress interactive pour évacuer les tensions et rediriger l'énergie anxieuse par l'engagement tactile",

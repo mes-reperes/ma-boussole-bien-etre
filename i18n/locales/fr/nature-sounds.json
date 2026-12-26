@@ -1,0 +1,138 @@
+{
+  "natureSounds": {
+    "tool": {
+      "intro": "Choisissez un son et une durée, puis laissez-le vous accompagner : pour souffler, vous concentrer ou vous endormir.",
+      "freedom": "Il n'y a rien à faire de particulier. Vous pouvez changer de son ou arrêter à tout moment.",
+      "sound": "Son",
+      "change": "Changer de son",
+      "sounds": {
+        "waves": {
+          "name": "Vagues",
+          "type": "bord de mer"
+        },
+        "river": {
+          "name": "Rivière",
+          "type": "eau qui coule"
+        },
+        "rain": {
+          "name": "Pluie",
+          "type": "pluie régulière"
+        },
+        "wind": {
+          "name": "Vent",
+          "type": "rafales lentes dans un arbre"
+        },
+        "forest": {
+          "name": "Forêt",
+          "type": "oiseaux et feuillage"
+        },
+        "birds": {
+          "name": "Oiseaux",
+          "type": "un merle, le soir"
+        },
+        "white": {
+          "name": "Bruit blanc",
+          "type": "souffle continu, sans variation"
+        }
+      },
+      "duration": "Temps d'écoute",
+      "minutes": "{n} min",
+      "start": "Écouter",
+      "pause": "Pause",
+      "resume": "Reprendre",
+      "stop": "Arrêter",
+      "remaining": "restantes",
+      "preparing": "Préparation du son…",
+      "paused": "En pause",
+      "audioError": "Ce son n'a pas pu être chargé. Vérifiez la connexion, puis réessayez.",
+      "doneTitle": "L'écoute est terminée",
+      "done": "Le son s'est arrêté doucement. Vous pouvez le relancer si vous en avez envie.",
+      "again": "Écouter à nouveau"
+    },
+    "howItWorks": {
+      "title": "Comment agissent ces sons",
+      "description1": "Un bruit blanc contient toutes les hauteurs de son à la fois, comme un souffle régulier. Les vagues, la pluie ou une rivière s'en rapprochent, avec des variations plus naturelles.",
+      "description2": "Un fond sonore stable rend les autres bruits moins perceptibles : une porte, des voix, la circulation. Il donne aussi à l'attention un endroit où se poser quand les pensées tournent.",
+      "description3": "Les goûts comptent beaucoup : un son apaisant pour une personne peut en agacer une autre. Le bon son est celui qui vous convient.",
+      "cover": {
+        "title": "Couvrir",
+        "description": "Les bruits soudains ressortent moins sur un fond sonore régulier."
+      },
+      "anchor": {
+        "title": "Se poser",
+        "description": "Écouter un son donne un point d'appui quand l'esprit est agité."
+      },
+      "place": {
+        "title": "S'évader",
+        "description": "Un son de la nature peut évoquer un lieu que vous aimez."
+      }
+    },
+    "science": {
+      "title": "Ce que disent les études",
+      "description": "Les sons de la nature ont été étudiés pour le stress et l'humeur, avec des résultats encourageants. Pour le bruit blanc et le sommeil, les preuves sont faibles.",
+      "bottomLine": "écouter des sons de la nature peut aider à se sentir moins stressé·e sur le moment. Rien ne prouve que le bruit blanc améliore le sommeil : certaines personnes l'apprécient, d'autres dorment moins bien.",
+      "research": {
+        "nature": {
+          "title": "Les sons de la nature et la santé",
+          "type": "Synthèse de 36 publications",
+          "who": "Les participants de 36 publications, dont 18 réunies dans un calcul commun.",
+          "what": "L'effet des sons de la nature (eau, oiseaux, vent) sur le stress, l'humeur et la santé.",
+          "result": "Moins de stress et de gêne (effet moyen), et une humeur plus positive.",
+          "caution": "L'ampleur de l'effet sur l'humeur est très incertaine.",
+          "url": "https://doi.org/10.1073/pnas.2013097118"
+        },
+        "birds": {
+          "title": "Six minutes de chants d'oiseaux",
+          "type": "Essai avec tirage au sort",
+          "who": "295 adultes en bonne santé, en ligne.",
+          "what": "Six minutes de chants d'oiseaux ou de bruits de circulation.",
+          "result": "Après les chants d'oiseaux, l'anxiété et la méfiance avaient diminué (effet moyen).",
+          "caution": "Effet mesuré juste après l'écoute, sans groupe en silence.",
+          "url": "https://doi.org/10.1038/s41598-022-20841-0"
+        },
+        "sleep": {
+          "title": "Le bruit continu pour dormir",
+          "type": "Synthèse de 38 études",
+          "who": "Les participants de 38 études sur le sommeil.",
+          "what": "Un bruit blanc, ou un bruit proche, diffusé en continu.",
+          "result": "Des résultats opposés : selon les études, le sommeil s'améliore ou se dégrade.",
+          "caution": "Preuves de très faible qualité. Un bruit continu pourrait aussi gêner le sommeil et l'audition.",
+          "url": "https://doi.org/10.1016/j.smrv.2020.101385"
+        }
+      }
+    },
+    "whenToPractice": {
+      "title": "Quand écouter",
+      "items": [
+        "Quand les bruits autour de vous sont gênants",
+        "Quand les pensées tournent en boucle",
+        "Le soir, au moment de vous endormir",
+        "Pour lire, travailler ou faire une pause"
+      ]
+    },
+    "whatYoullNotice": {
+      "title": "Ce que vous pourriez remarquer",
+      "items": [
+        "Les bruits extérieurs qui passent au second plan",
+        "Un peu plus de calme, ou une respiration plus lente",
+        "Des images ou des souvenirs liés au lieu évoqué",
+        "De l'agacement avec certains sons : essayez-en un autre"
+      ]
+    },
+    "tips": {
+      "title": "Conseils",
+      "volume": {
+        "title": "Volume",
+        "description": "Réglez-le avec les boutons de votre appareil. Un volume doux suffit, surtout avec un casque ou pour une longue écoute."
+      },
+      "screen": {
+        "title": "Écran éteint",
+        "description": "Vous pouvez éteindre l'écran : le son continue, puis baisse doucement à la fin du temps choisi."
+      },
+      "choice": {
+        "title": "Choisir son son",
+        "description": "Essayez-en plusieurs. Si un son évoque un mauvais souvenir ou vous met mal à l'aise, changez-en ou arrêtez."
+      }
+    }
+  }
+}
