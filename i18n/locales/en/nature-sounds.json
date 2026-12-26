@@ -5,36 +5,66 @@
       "freedom": "There is nothing special to do. You can change the sound or stop at any time.",
       "sound": "Sound",
       "change": "Change the sound",
+      "groups": {
+        "water": "Water",
+        "land": "Wind, forest and birds",
+        "noise": "Continuous noise"
+      },
       "sounds": {
         "waves": {
           "name": "Waves",
-          "type": "by the sea"
+          "type": "coming and going"
         },
-        "river": {
-          "name": "River",
-          "type": "running water"
+        "ocean": {
+          "name": "Ocean",
+          "type": "a constant rumble"
+        },
+        "stream": {
+          "name": "Stream",
+          "type": "in a forest, gently lapping"
+        },
+        "brook": {
+          "name": "Trickle",
+          "type": "a tiny brook"
         },
         "rain": {
-          "name": "Rain",
-          "type": "steady rain"
+          "name": "Light rain",
+          "type": "drops on leaves"
         },
         "wind": {
-          "name": "Wind",
-          "type": "slow gusts in a tree"
+          "name": "Light wind",
+          "type": "a breeze in the leaves"
         },
         "forest": {
           "name": "Forest",
-          "type": "birds and leaves"
+          "type": "breeze and various birds"
         },
-        "birds": {
-          "name": "Birds",
-          "type": "a blackbird in the evening"
+        "woods": {
+          "name": "Woodland",
+          "type": "wind in the branches and birds"
+        },
+        "dawn": {
+          "name": "Morning birds",
+          "type": "at sunrise"
+        },
+        "dusk": {
+          "name": "Evening birds",
+          "type": "at sunset"
         },
         "white": {
           "name": "White noise",
-          "type": "a constant, even hiss"
+          "type": "a clear, even hiss"
+        },
+        "pink": {
+          "name": "Pink noise",
+          "type": "softer than white noise"
+        },
+        "brown": {
+          "name": "Brown noise",
+          "type": "deeper, like a rumble"
         }
       },
+      "gulls": "Add gulls in the distance",
       "duration": "Listening time",
       "minutes": "{n} min",
       "start": "Listen",
@@ -51,7 +81,7 @@
     },
     "howItWorks": {
       "title": "How these sounds work",
-      "description1": "White noise contains every pitch at once, like a steady hiss. Waves, rain or a river come close to it, with more natural variation.",
+      "description1": "White noise contains every pitch at once, like a steady hiss. Waves, rain or a river come close to it, with more natural variation. Pink and brown noise are deeper, so they often feel softer.",
       "description2": "A steady background sound makes other noises less noticeable: a door, voices, traffic. It also gives your attention somewhere to rest when thoughts keep going round.",
       "description3": "Taste matters a lot: a sound that soothes one person may annoy another. The right sound is the one that suits you.",
       "cover": {

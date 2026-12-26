@@ -5,36 +5,66 @@
       "freedom": "Il n'y a rien à faire de particulier. Vous pouvez changer de son ou arrêter à tout moment.",
       "sound": "Son",
       "change": "Changer de son",
+      "groups": {
+        "water": "Eau",
+        "land": "Vent, forêt et oiseaux",
+        "noise": "Bruits continus"
+      },
       "sounds": {
         "waves": {
           "name": "Vagues",
-          "type": "bord de mer"
+          "type": "elles vont et viennent"
         },
-        "river": {
-          "name": "Rivière",
-          "type": "eau qui coule"
+        "ocean": {
+          "name": "Océan",
+          "type": "un grondement continu"
+        },
+        "stream": {
+          "name": "Ruisseau",
+          "type": "en forêt, avec des clapotis"
+        },
+        "brook": {
+          "name": "Filet d'eau",
+          "type": "un tout petit ruisseau"
         },
         "rain": {
-          "name": "Pluie",
-          "type": "pluie régulière"
+          "name": "Pluie légère",
+          "type": "des gouttes sur des feuilles"
         },
         "wind": {
-          "name": "Vent",
-          "type": "rafales lentes dans un arbre"
+          "name": "Vent léger",
+          "type": "une brise dans les feuilles"
         },
         "forest": {
           "name": "Forêt",
-          "type": "oiseaux et feuillage"
+          "type": "brise et oiseaux variés"
         },
-        "birds": {
-          "name": "Oiseaux",
-          "type": "un merle, le soir"
+        "woods": {
+          "name": "Sous-bois",
+          "type": "vent dans les branches et oiseaux"
+        },
+        "dawn": {
+          "name": "Oiseaux du matin",
+          "type": "au lever du soleil"
+        },
+        "dusk": {
+          "name": "Oiseaux du soir",
+          "type": "au coucher du soleil"
         },
         "white": {
           "name": "Bruit blanc",
-          "type": "souffle continu, sans variation"
+          "type": "souffle clair et régulier"
+        },
+        "pink": {
+          "name": "Bruit rose",
+          "type": "plus doux que le bruit blanc"
+        },
+        "brown": {
+          "name": "Bruit brun",
+          "type": "plus grave, comme un grondement"
         }
       },
+      "gulls": "Ajouter des mouettes et des goélands, au loin",
       "duration": "Temps d'écoute",
       "minutes": "{n} min",
       "start": "Écouter",
@@ -51,7 +81,7 @@
     },
     "howItWorks": {
       "title": "Comment agissent ces sons",
-      "description1": "Un bruit blanc contient toutes les hauteurs de son à la fois, comme un souffle régulier. Les vagues, la pluie ou une rivière s'en rapprochent, avec des variations plus naturelles.",
+      "description1": "Un bruit blanc contient toutes les hauteurs de son à la fois, comme un souffle régulier. Les vagues, la pluie ou une rivière s'en rapprochent, avec des variations plus naturelles. Le bruit rose et le bruit brun sont plus graves, donc souvent plus doux à l'oreille.",
       "description2": "Un fond sonore stable rend les autres bruits moins perceptibles : une porte, des voix, la circulation. Il donne aussi à l'attention un endroit où se poser quand les pensées tournent.",
       "description3": "Les goûts comptent beaucoup : un son apaisant pour une personne peut en agacer une autre. Le bon son est celui qui vous convient.",
       "cover": {

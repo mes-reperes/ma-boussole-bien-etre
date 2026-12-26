@@ -12,7 +12,7 @@
 
 ## Ce que propose le site
 
-- **17 exercices** : bruits blancs et sons de la nature (7 sons, de 5 à 60 minutes), scan corporel guidé (3 voix en français, 4 en anglais ; 5, 10 ou 15 minutes), respiration en 2 minutes, respiration guidée (dont la cohérence cardiaque), temps d’inquiétude, feuilles sur la rivière, pause d’autocompassion, fiche « Questionner une pensée » (TCC, export PDF), ancrage 5-4-3-2-1, relaxation musculaire
+- **17 exercices** : bruits blancs et sons de la nature (13 sons, de 5 à 60 minutes), scan corporel guidé (3 voix en français, 4 en anglais ; 5, 10 ou 15 minutes), respiration en 2 minutes, respiration guidée (dont la cohérence cardiaque), temps d’inquiétude, feuilles sur la rivière, pause d’autocompassion, fiche « Questionner une pensée » (TCC, export PDF), ancrage 5-4-3-2-1, relaxation musculaire
   progressive, visualisations apaisantes narrées en français, étiquetage des pensées, thérapie sonore, bulles,
   balle anti-stress, toupie.
 - **5 questionnaires d’auto-évaluation** en versions françaises validées : PHQ-9 (humeur), GAD-7 (anxiété),
@@ -81,9 +81,15 @@ Les voix du scan corporel sont des voix de synthèse, créées avec
 `scripts/body-scan-audio/`.
 
 Les sons de la nature sont de vrais enregistrements du domaine public (CC0 1.0), déposés sur
-[Freesound](https://freesound.org) : vagues (558755, itinerantmonk108), rivière (337620, borralbi), pluie (614203, nyoz),
-vent (567105, TRP), forêt (275690, lorenzgillner, et 579250, Danjocross), oiseaux (521558, echobones). Le bruit blanc est
-calculé. Pour les refaire : `scripts/nature-sounds-audio/`.
+[Freesound](https://freesound.org) :
+
+- vagues (392643, corkob), océan (500642, zachrau), ruisseau (275627, hanneswannerberger), filet d’eau (381202, kaydinhamby) ;
+- pluie légère (452297, kyles, et 584268, SamsterBirdies), vent léger (575380, Cinetony) ;
+- forêt (575380, Cinetony, et 548234, bruno.auzet), sous-bois (523389, arpeggio1980), oiseaux du matin (474836, Kirschsaft), oiseaux du soir (383394, emanuele.caro) ;
+- oiseaux ajoutés dans la forêt et le sous-bois : pinson (332851, Travesia_Sonora, et 351666, FrancoisTJP), coucou (475049, SiliconeSound), mésange charbonnière (389404, BeeProductive), pic vert (554804, Tom Corax), rouge-gorge et pic épeiche (418425 et 428146, naturenotesuk), pigeon ramier (607224, D4XX), grive musicienne (517477, Artemis_R_Swann) ;
+- mouettes et goélands, facultatifs (537854, Ambientsoundapp ; 510204, se2001 ; 318092, Vurca ; 372213, achats57).
+
+Les bruits blanc, rose et brun sont calculés. Pour les refaire : `scripts/nature-sounds-audio/`.
 
 Les questionnaires restent la propriété de leurs auteurs ; leurs sources et conditions d’utilisation sont
 indiquées sur chaque page du site.

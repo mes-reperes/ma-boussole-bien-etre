@@ -7,14 +7,26 @@
  * une fin (le son descend) ; la boucle est répétée trame par trame, sans coupure audible.
  */
 export const SOUNDS = [
-  { id: 'waves', icon: 'ph:waves' },
-  { id: 'river', icon: 'ph:drop' },
-  { id: 'rain', icon: 'ph:cloud-rain' },
-  { id: 'wind', icon: 'ph:wind' },
-  { id: 'forest', icon: 'ph:tree' },
-  { id: 'birds', icon: 'ph:bird' },
-  { id: 'white', icon: 'ph:waveform' },
+  // gulls : existe aussi avec des mouettes et des goélands, dans <son>-gulls.mp3
+  { id: 'waves', group: 'water', icon: 'ph:waves', gulls: true },
+  { id: 'ocean', group: 'water', icon: 'ph:waves', gulls: true },
+  { id: 'stream', group: 'water', icon: 'ph:drop' },
+  { id: 'brook', group: 'water', icon: 'ph:drop-half' },
+  { id: 'rain', group: 'water', icon: 'ph:cloud-rain' },
+  { id: 'wind', group: 'land', icon: 'ph:wind' },
+  { id: 'forest', group: 'land', icon: 'ph:tree' },
+  { id: 'woods', group: 'land', icon: 'ph:tree-evergreen' },
+  { id: 'dawn', group: 'land', icon: 'ph:sun-horizon' },
+  { id: 'dusk', group: 'land', icon: 'ph:bird' },
+  { id: 'white', group: 'noise', icon: 'ph:waveform' },
+  { id: 'pink', group: 'noise', icon: 'ph:waveform' },
+  { id: 'brown', group: 'noise', icon: 'ph:waveform' },
 ]
+export const GROUPS = ['water', 'land', 'noise']
+
+/** Nom du fichier d'un son, avec ou sans les mouettes et les goélands */
+export const fileName = (sound, gulls) => (gulls && sound.gulls ? `${sound.id}-gulls` : sound.id)
+
 /** Multiples de 5 minutes : la fin des MP3 est préparée pour tomber juste */
 export const MINUTES = [5, 10, 15, 30, 45, 60]
 
