@@ -153,13 +153,13 @@ with sync_playwright() as p:
 
     # Carnet de bord : rien avant accord, fiche reprise, historique, note, code, Mon PCC, export et import
     for lang, w in (
-        ("", dict(start="Commencer mon carnet", add="Ajouter à mon carnet", edit="Modifier", save="Enregistrer", next="Suivant", aside="Mettre de côté dans mon carnet",
+        ("", dict(start="Commencer mon carnet", add="Ajouter à mon carnet", edit="Modifier", save="Enregistrer", next="Suivant", aside="Mettre de côté dans mon carnet", keep="Garder dans mon carnet", filled="Questionnaire rempli le",
                   kept="Gardé dans votre carnet", resume="Reprendre", changes="Garder les changements", finish="Voir le bilan", set="Mettre un code", gate="Votre carnet est protégé",
-                  open="Ouvrir", wrong="pas le bon", without="Continuer sans mon carnet", export="Exporter mon carnet", imp="Importer", done="Éléments ajoutés : 4",
+                  open="Ouvrir", wrong="pas le bon", without="Continuer sans mon carnet", export="Exporter mon carnet", imp="Importer", done="Éléments ajoutés : 5",
                   bad="pas un carnet", breath="Respiration en 2 minutes", delete="Supprimer", confirm="Confirmer", erase="Effacer tout mon carnet")),
-        ("en/", dict(start="Start my journal", add="Add to my journal", edit="Edit", save="Save", next="Next", aside="Set aside in my journal",
+        ("en/", dict(start="Start my journal", add="Add to my journal", edit="Edit", save="Save", next="Next", aside="Set aside in my journal", keep="Keep in my journal", filled="Questionnaire completed on",
                      kept="Kept in your journal", resume="Resume", changes="Keep the changes", finish="See summary", set="Set a code", gate="Your journal is protected",
-                     open="Open", wrong="not right", without="Continue without my journal", export="Export my journal", imp="Import", done="Items added: 4",
+                     open="Open", wrong="not right", without="Continue without my journal", export="Export my journal", imp="Import", done="Items added: 5",
                      bad="not a Ma boussole journal", breath="2-Minute Breathing", delete="Delete", confirm="Confirm", erase="Erase my whole journal")),
     ):
         name = f"carnet /{lang}"
@@ -249,6 +249,25 @@ with sync_playwright() as p:
 
         in_mon_pcc("carnet ouvert")
 
+        # Questionnaire : rien sans accord, gardé, puis rouvert avec sa date et le message d'aide
+        visit("self-tests/phq-9/")
+        button("Commencer").click()
+        for i in range(9):
+            page.get_by_text(f"Question {i + 1} sur 9").wait_for()
+            page.get_by_role("radio").nth(1).click()
+            page.clock.run_for(300)
+        page.locator("section .grid button").first.click()
+        page.get_by_text("Votre score").wait_for()
+        check("self-test" not in stored(), f"{name} : questionnaire non gardé sans accord")
+        button(w["keep"]).click()
+        page.get_by_text(w["kept"]).wait_for()
+        visit("notebook/")
+        test = page.locator("[data-type=self-test]")
+        check("9 / 27" in test.inner_text() and "Symptômes" not in test.inner_text(), f"{name} : questionnaire dans le carnet, score sans interprétation")
+        test.get_by_role("link", name=w["open"], exact=True).click()
+        page.get_by_text("Votre score").wait_for()
+        check(page.get_by_text(w["filled"]).count() == 1 and page.locator("main a[href='tel:3114']").count() > 0 and page.get_by_text("Pas du tout difficile(s)").count() == 1, f"{name} : questionnaire rouvert, avec le message d'aide")
+
         # Code : carnet chiffré, demandé à l'ouverture
         visit("settings/")
         button(w["set"]).click()
@@ -309,7 +328,7 @@ with sync_playwright() as p:
             button(w["imp"]).click()
             page.get_by_text(answer).wait_for()
         visit("notebook/")
-        check(page.locator("[data-type=note]", has_text="modifiée").count() == 1 and page.locator("[data-type]").count() == 4, f"{name} : carnet retrouvé sur un autre téléphone")
+        check(page.locator("[data-type=note]", has_text="modifiée").count() == 1 and page.locator("[data-type]").count() == 5, f"{name} : carnet retrouvé sur un autre téléphone")
 
         # Suppression d'une entrée, puis de tout : le plan de Mon PCC n'est pas touché
         page.evaluate("localStorage.setItem('monpcc.v1', 'plan')")

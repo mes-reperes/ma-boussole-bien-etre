@@ -4,7 +4,7 @@ Ce fichier s'adresse à toute personne (ou assistant IA) qui modifie le dépôt.
 
 ## 1. Confidentialité
 
-- **Aucune donnée ne quitte l'appareil** : pas de compte, de cookie, de statistique de visite ni de ressource extérieure. Les réponses aux questionnaires ne sont jamais enregistrées. Celles des exercices ne le sont que dans le carnet de bord, si la personne le demande (section 1 bis).
+- **Aucune donnée ne quitte l'appareil** : pas de compte, de cookie, de statistique de visite ni de ressource extérieure. Les réponses aux questionnaires et aux exercices ne sont enregistrées que dans le carnet de bord, si la personne le demande (section 1 bis).
 - La politique de sécurité du contenu (`scripts/csp.mjs`) est propre à chaque page. Ne l'élargir qu'au strict nécessaire.
 - **La page Confidentialité doit rester exacte**, en français et en anglais (`i18n/locales/*/legal.json`), version tablette comprise. Si un délai d'effacement, un fichier gardé ou une option change dans le code, corriger cette page et sa date (`legalCommon.date`, commune aux trois pages légales).
 
@@ -14,7 +14,8 @@ Ce fichier s'adresse à toute personne (ou assistant IA) qui modifie le dépôt.
 - **Tablette partagée : aucun enregistrement**, pour le moment (choix du porteur du projet ; une protection adaptée sera étudiée plus tard).
 - **Mon PCC : le carnet ne doit jamais bloquer un exercice.** En mode intégré, ni code, ni bouton, ni enregistrement.
 - **Code facultatif**, demandé à l'ouverture ; le carnet est alors chiffré (PBKDF2 + AES-GCM). Les exercices et les numéros d'aide restent accessibles sans code (« Continuer sans mon carnet », `WITHOUT_CODE` dans `plugins/carnet.client.js`) ; « Mieux dormir » s'ouvre sans le demander, pour servir la nuit. Le carnet se referme après 5 minutes d'absence, sans interrompre l'exercice en cours.
-- **Pas de score, de série de jours ni de relance** : on garde une trace, on n'évalue pas.
+- **Questionnaires** (accord du porteur du projet, 26 décembre 2026) : gardés seulement par « Garder dans mon carnet ». On garde les réponses, pas le score, qui est recalculé. Le carnet n'affiche que le score brut ; l'interprétation et les messages d'aide (question 9 du PHQ-9) s'affichent en rouvrant le questionnaire.
+- **Pas de note donnée à la personne, de série de jours, de courbe ni de relance** : on garde une trace, on n'évalue pas.
 - **Garder les données d'un nouvel outil** : ajouter son type et son nettoyage dans `ENTRY_TYPES` (`utils/carnet.js`), afficher `<KeepInNotebook>`, le rouvrir avec `useNotebookEntry()`, et l'ajouter à `SHEETS` (`pages/notebook.vue`). L'outil doit fonctionner sans carnet. Mettre à jour la page Confidentialité.
 - **Fichier importé = fichier non fiable** : tout passe par `cleanEntry()`. L'import ajoute, il n'efface rien. Si le format change, augmenter `FORMAT` et continuer à lire l'ancien.
 

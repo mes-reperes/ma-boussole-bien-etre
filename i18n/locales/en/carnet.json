@@ -67,7 +67,8 @@
       "unknown": "Item kept by a newer version",
       "worries": "{n} worry noted | {n} worries noted",
       "deleteAsk": "Delete permanently?",
-      "historyOff": "Exercises are not being noted. You can change this in the settings."
+      "historyOff": "Exercises are not being noted. You can change this in the settings.",
+      "test": "Questionnaires"
     },
     "settings": {
       "title": "Settings",
@@ -137,6 +138,12 @@
       "title": "My journal",
       "text": "Keep track of your exercises, write a note, come back to a worksheet on another day. Optional, and only on this device.",
       "cta": "Open my journal"
+    },
+    "test": {
+      "name": "Questionnaire",
+      "score": "Score: {score}",
+      "filled": "Questionnaire completed on {date}, kept in your journal.",
+      "noCode": "Your journal has no code: someone using this device could read these answers. You can set one in the Settings."
     }
   }
 }

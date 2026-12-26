@@ -1,6 +1,6 @@
 /**
  * Reprendre une entrée du carnet dans son outil : adresse « /outil?carnet=identifiant ».
- * `load(data)` reçoit une copie des données dès que le carnet est ouvert. Renvoie l'identifiant de l'entrée
+ * `load(data, entry)` reçoit une copie des données dès que le carnet est ouvert. Renvoie l'identifiant de l'entrée
  * en cours, à donner à KeepInNotebook (v-model:entry-id).
  */
 export function useNotebookEntry(type, load) {
@@ -15,7 +15,7 @@ export function useNotebookEntry(type, load) {
       const entry = find(route.query.carnet)
       if (entry?.type !== type) return
       entryId.value = entry.id
-      load(JSON.parse(JSON.stringify(entry.data)))
+      load(JSON.parse(JSON.stringify(entry.data)), entry)
     }, { immediate: true })
   })
   return entryId

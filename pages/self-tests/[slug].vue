@@ -32,7 +32,7 @@
               <ul class="list-disc space-y-1 pl-5 text-sm text-gray-600 dark:text-slate-300">
                 <li>Répondez spontanément : il n’y a pas de bonne ou de mauvaise réponse.</li>
                 <li>Vous pouvez revenir à la question précédente à tout moment.</li>
-                <li>Rien n’est enregistré : vos réponses disparaissent quand vous quittez la page.</li>
+                <li>{{ tablette ? 'Rien n’est enregistré : vos réponses disparaissent quand vous quittez la page.' : 'Vos réponses disparaissent quand vous quittez la page, sauf si vous choisissez de les garder dans votre carnet, sur cet appareil.' }}</li>
                 <li>Ce questionnaire aide à faire le point ; il ne pose pas de diagnostic.</li>
               </ul>
             </div>
@@ -129,7 +129,7 @@
             <div v-if="support"><CrisisNotice strong /></div>
 
             <div class="border border-gray-200 bg-white p-6 dark:border-slate-600 dark:bg-slate-800">
-              <p class="print-only mb-3 text-sm text-gray-600">Rempli le {{ new Date().toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' }) }}<template v-if="reportName.trim()"> — {{ reportName.trim() }}</template></p>
+              <p class="print-only mb-3 text-sm text-gray-600">Rempli le {{ (keptOn || new Date()).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' }) }}<template v-if="reportName.trim()"> — {{ reportName.trim() }}</template></p>
               <p class="mb-1 text-sm uppercase tracking-wide text-gray-500 dark:text-slate-400">Votre score</p>
               <p class="mb-4 text-4xl font-bold text-gray-800 dark:text-slate-100">
                 {{ result.score }}<span class="text-xl font-normal text-gray-500"> / {{ def.score.max }}{{ def.score.unit ? ' ' + def.score.unit : '' }}</span>
@@ -167,6 +167,12 @@
                 </li>
               </ol>
             </details>
+
+            <p v-if="keptOn" class="text-gray-700 dark:text-slate-300">{{ $t('carnet.test.filled', { date: keptOn.toLocaleString(locale === 'en' ? 'en-GB' : 'fr-FR', { dateStyle: 'long', timeStyle: 'short' }) }) }}</p>
+            <div v-if="carnet.available">
+              <KeepInNotebook v-model:entry-id="entryId" type="self-test" :data="kept" />
+              <p v-if="!carnet.hasCode" class="no-print mt-2 text-sm text-gray-600 dark:text-slate-300">{{ $t('carnet.test.noCode') }}</p>
+            </div>
 
             <!-- Export -->
             <div v-if="!exports" class="border border-gray-200 bg-white p-6 dark:border-slate-600 dark:bg-slate-800">
@@ -232,7 +238,7 @@
 
 <script setup>
 import { getAssessment } from '~/data/assessments'
-import { optionsFor, nextIndex, askedPath, computeScore, needsSupport } from '~/utils/assessmentScoring'
+import { optionsFor, nextIndex, askedPath, computeScore, needsSupport, safeScore } from '~/utils/assessmentScoring'
 import { buildReport, downloadReportPdf } from '~/utils/assessmentExport'
 
 const route = useRoute()
@@ -271,6 +277,24 @@ const bandText = computed(
       'text-red-700 dark:text-red-400',
     ][level.value] || 'text-gray-800 dark:text-slate-100'
 )
+
+// Carnet : on garde les réponses aux questions posées ; un questionnaire gardé se rouvre sur son résultat
+const { state: carnet } = useCarnet()
+const keptOn = ref(null)
+const kept = computed(() => {
+  const asked = new Set(askedPath(def, answers.value))
+  return { slug: def.slug, answers: def.items.map((_, i) => (asked.has(i) ? answers.value[i] : null)), extra: extraAnswer.value?.value }
+})
+const entryId = useNotebookEntry('self-test', (data, entry) => {
+  if (data.slug !== def.slug || !safeScore(def, data.answers)) {
+    entryId.value = ''
+    return
+  }
+  answers.value = data.answers
+  extraAnswer.value = def.extra?.options.find((o) => o.value === data.extra) || null
+  keptOn.value = new Date(entry.created)
+  step.value = 'result'
+})
 
 function start() {
   answers.value = []
@@ -316,6 +340,8 @@ function restart() {
   history.value = []
   extraAnswer.value = null
   reportName.value = ''
+  entryId.value = ''
+  keptOn.value = null
   window.scrollTo({ top: 0 })
 }
 
@@ -332,7 +358,7 @@ async function exportPdf() {
   exporting.value = true
   exportError.value = ''
   try {
-    const report = buildReport(def, answers.value, { extraAnswer: extraAnswer.value, name: reportName.value })
+    const report = buildReport(def, answers.value, { extraAnswer: extraAnswer.value, name: reportName.value, date: keptOn.value || new Date() })
     await downloadReportPdf(report, def.shortName)
   } catch (e) {
     console.error(e)

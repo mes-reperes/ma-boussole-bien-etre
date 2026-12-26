@@ -43,6 +43,12 @@ export const ENTRY_TYPES = {
     beliefAlternative: number(d.beliefAlternative, 0, 100, 50),
     intensityAfter: d.intensityAfter === null ? null : number(d.intensityAfter, 0, 100, null),
   }),
+  // Questionnaire rempli : les réponses seules. Le score est recalculé à l'affichage (utils/assessmentScoring.js)
+  'self-test': (d) => ({
+    slug: text(d.slug, 40),
+    answers: list(d.answers, 60).map((a) => (Number.isInteger(a) ? a : null)),
+    extra: Number.isInteger(d.extra) ? d.extra : null,
+  }),
   'worry-time': (d) => ({
     appointment: /^([01]\d|2[0-3]):[0-5]\d$/.test(d.appointment) ? d.appointment : '',
     done: d.done === true,

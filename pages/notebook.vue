@@ -82,7 +82,7 @@
                     </div>
                     <div class="mt-3 flex flex-wrap items-center justify-end gap-3">
                       <button v-if="e.type === 'note'" type="button" class="px-2 py-1 text-sm text-blue-700 underline dark:text-blue-300" @click="editing = e.id; draft = e.data.text">{{ $t('carnet.edit') }}</button>
-                      <NuxtLink v-if="SHEETS[e.type]" :to="sheetLink(e)" class="px-2 py-1 text-sm text-blue-700 underline dark:text-blue-300">{{ $t('carnet.list.open') }}</NuxtLink>
+                      <NuxtLink v-if="look(e).link" :to="look(e).link" class="px-2 py-1 text-sm text-blue-700 underline dark:text-blue-300">{{ $t('carnet.list.open') }}</NuxtLink>
                       <ConfirmButton compact :label="$t('carnet.delete')" :question="$t('carnet.list.deleteAsk')" @confirm="attempt(() => remove(e.id))" />
                     </div>
                   </template>
@@ -102,10 +102,12 @@
 </template>
 
 <script setup>
+import { getAssessment } from '~/data/assessments'
+import { safeScore } from '~/utils/assessmentScoring'
 import { isUnfinished } from '~/utils/carnet'
 
 const PAGE = 50
-const FILTERS = ['all', 'activity', 'note', 'sheet']
+const FILTERS = ['all', 'activity', 'note', 'sheet', 'test']
 // Outils dont les fiches se rouvrent depuis le carnet : type d'entrée → page et nom
 const SHEETS = {
   'thought-record': { path: '/thought-record', name: 'techniques.thoughtRecord.name' },
@@ -133,7 +135,7 @@ const heading = 'mb-3 text-xl font-semibold text-gray-800 dark:text-slate-100'
 const field = 'w-full border border-gray-400 bg-white px-3 py-2 text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-slate-500 dark:bg-slate-900 dark:text-slate-100'
 
 const unfinished = computed(() => state.value.entries.filter(isUnfinished))
-const kind = (e) => (e.type === 'activity' || e.type === 'note' ? e.type : 'sheet')
+const kind = (e) => (e.type === 'activity' || e.type === 'note' ? e.type : e.type === 'self-test' ? 'test' : 'sheet')
 const filtered = computed(() => state.value.entries.filter((e) => filter.value === 'all' || kind(e) === filter.value))
 const day = (iso) => new Date(iso).toLocaleDateString(locale.value === 'en' ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
 const hour = (iso) => new Date(iso).toLocaleTimeString(locale.value === 'en' ? 'en-GB' : 'fr-FR', { hour: '2-digit', minute: '2-digit' })
@@ -166,8 +168,16 @@ function look(e) {
     const name = tool && `techniques.${tool.id}.name`
     return { icon: tool?.icon || 'ph:check', name: name && te(name) ? t(name) : t('carnet.list.exercise') }
   }
+  if (e.type === 'self-test') {
+    // Le score seul, sans interprétation : elle s'affiche en rouvrant le questionnaire, avec les messages d'aide
+    const def = getAssessment(e.data.slug)
+    const result = safeScore(def, e.data.answers)
+    if (!result) return { icon: 'ph:clipboard-text', name: t('carnet.test.name') }
+    const score = `${result.score} / ${def.score.max}${def.score.unit ? ` ${def.score.unit}` : ''}`
+    return { icon: 'ph:clipboard-text', name: def.title, detail: t('carnet.test.score', { score }), link: { path: localePath(`/self-tests/${def.slug}`), query: { carnet: e.id } } }
+  }
   if (!SHEETS[e.type]) return { icon: 'ph:file', name: t('carnet.list.unknown') }
-  return { icon: 'ph:file-text', name: sheetName(e), detail: summary(e) }
+  return { icon: 'ph:file-text', name: sheetName(e), link: sheetLink(e), detail: summary(e) }
 }
 
 async function attempt(task) {
