@@ -365,6 +365,25 @@ with sync_playwright() as p:
         check(not seen, f"{device} : installation toujours possible depuis le menu {seen}")
         ctx.close()
 
+    # Le bandeau ne recouvre pas un exercice : il attend la sortie, sauf s'il est demandé depuis le menu
+    options = {k: v for k, v in p.devices["Pixel 7"].items() if k != "default_browser_type"}
+    for lang, menu, item, name in (("", "Ouvrir le menu", "Installer l'application", "français"), ("en/", "Open menu", "Install the app", "anglais")):
+        ctx = browser.new_context(**options, locale="fr-FR", service_workers="block")
+        page = ctx.new_page()
+        page.goto(f"{BASE}{lang}grounding/", wait_until="networkidle")
+        page.wait_for_timeout(4000)
+        check(not page.locator("#install-title").count(), f"bandeau absent pendant un exercice ({name})")
+        page.get_by_role("link", name=re.compile("Retour|Back")).first.evaluate("(a) => a.click()")
+        page.locator("#install-title").wait_for(timeout=5000)
+        page.go_back()
+        page.locator("#install-title").wait_for(state="detached", timeout=5000)
+        check(True, f"bandeau affiché à la sortie de l'exercice seulement ({name})")
+        page.get_by_role("button", name=menu).tap()
+        page.get_by_role("button", name=item).tap()
+        page.locator("#install-title").wait_for(timeout=3000)
+        check(True, f"bandeau ouvert depuis le menu, même sur un exercice ({name})")
+        ctx.close()
+
     # 6. Hors connexion
     raw_keys = re.compile(r"\b(?!www\.)[a-z][A-Za-z]+\.[a-zA-Z]+\.[a-zA-Z0-9.]+\b")  # texte manquant : « grounding.exercise.title »
     exercises = ["breathing", "guided-breathing", "grounding", "thought-record", "self-compassion", "body-scan", "nature-sounds"]

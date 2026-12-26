@@ -18,6 +18,7 @@ export function usePwaInstall() {
     isStandalone: false,
     isMobile: false,
     visible: false,
+    asked: false, // ouvert depuis le menu
   }))
 
   function dismissedRecently() {
@@ -74,7 +75,7 @@ export function usePwaInstall() {
   }
 
   function hide() {
-    state.value.visible = false
+    Object.assign(state.value, { visible: false, asked: false })
   }
 
   function remember(value) {
@@ -91,7 +92,7 @@ export function usePwaInstall() {
 
   function open() {
     syncPrompt()
-    state.value.visible = true
+    Object.assign(state.value, { visible: true, asked: true })
   }
 
   // Proposé sur tout smartphone ou tablette, tant que le site n'est pas déjà installé

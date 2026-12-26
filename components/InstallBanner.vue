@@ -1,7 +1,7 @@
 <template>
   <Transition name="slide-up">
     <div
-      v-if="state.visible && available"
+      v-if="state.visible && available && (state.asked || !onExercise)"
       class="no-print fixed inset-x-0 bottom-0 z-50 border-t border-gray-200 bg-white p-4 shadow-2xl dark:border-slate-600 dark:bg-slate-800"
       style="padding-bottom: calc(1rem + env(safe-area-inset-bottom))"
       role="dialog"
@@ -66,6 +66,13 @@
 const { tm, rt } = useI18n()
 const localePath = useLocalePath()
 const { state, detect, install, dismiss, hide, never, available } = usePwaInstall()
+
+// Sur la page d'un exercice, le bandeau recouvrirait ses boutons : il attend que la personne en sorte,
+// sauf si elle l'a demandé depuis le menu
+const route = useRoute()
+const { getTechnique } = useTechniques()
+const onExercise = computed(() => !!getTechnique(route.path.split('/').filter(Boolean).at(-1)))
+
 onMounted(detect)
 </script>
 
