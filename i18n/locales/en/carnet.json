@@ -1,0 +1,135 @@
+{
+  "carnet": {
+    "title": "My journal",
+    "nav": "My journal",
+    "back": "Back to my journal",
+    "intro": "To keep track of what you do and what you go through, at your own pace. Nothing is compulsory, and there is nothing to get right.",
+    "local": "Your journal stays on this device. It is not sent anywhere.",
+    "unsupported": "Your browser cannot keep a journal (private browsing or blocked storage). The exercises work as usual.",
+    "error": "Saving did not work. Storage may be full or blocked.",
+    "broken": "The journal on this device cannot be read: it is damaged, or it comes from a newer version. Nothing has been erased. Try reloading the page while online.",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": {
+      "title": "Start a journal",
+      "text": "Until you start a journal, nothing is saved. You can erase it whenever you like.",
+      "history": "Also note the exercises I do (name, date and time)",
+      "button": "Start my journal",
+      "import": "I already have a journal to import"
+    },
+    "unlock": {
+      "title": "Your journal is protected by a code",
+      "label": "My code",
+      "show": "Show the code",
+      "button": "Open",
+      "wrong": "That code is not right.",
+      "without": "Continue without my journal",
+      "withoutText": "The exercises and helplines remain available without a code.",
+      "forgot": "I forgot my code",
+      "forgotText": "The code cannot be recovered. To start afresh, the journal on this device has to be erased. If you exported it, the file asks for the code it had on that day.",
+      "forgotErase": "Erase the journal on this device",
+      "help": "Need help right now, in France: 3114, free, 24/7. In immediate danger, 15 or 112. Elsewhere, call your local emergency number."
+    },
+    "keep": {
+      "button": "Keep in my journal",
+      "aside": "Set aside in my journal",
+      "asideHelp": "To come back to it later, on another day if you like.",
+      "changes": "Keep the changes",
+      "done": "Kept in your journal.",
+      "see": "See my journal"
+    },
+    "note": {
+      "title": "Write a note",
+      "label": "My note",
+      "placeholder": "What I want to note today",
+      "add": "Add to my journal"
+    },
+    "resume": {
+      "title": "To come back to",
+      "button": "Resume",
+      "appointment": "Worry time planned at {time}",
+      "step": "Step {n} of 7"
+    },
+    "list": {
+      "title": "My history",
+      "empty": "Your journal is empty for now.",
+      "emptyFilter": "Nothing in this category.",
+      "all": "All",
+      "activity": "Exercises",
+      "note": "Notes",
+      "sheet": "Worksheets",
+      "open": "Open",
+      "more": "See more",
+      "exercise": "Exercise",
+      "unknown": "Item kept by a newer version",
+      "worries": "{n} worry noted | {n} worries noted",
+      "deleteAsk": "Delete permanently?",
+      "historyOff": "Exercises are not being noted. You can change this in the settings."
+    },
+    "settings": {
+      "title": "Settings",
+      "nav": "Settings",
+      "none": "You have no journal on this device: nothing is saved, so there is nothing to set. You can start one or import yours.",
+      "code": {
+        "title": "Code on opening",
+        "off": "No code: anyone using this device can read your journal.",
+        "on": "A code is asked for when Ma boussole opens, and the journal is encrypted. It also closes after 5 minutes away.",
+        "new": "New code (at least 4 characters)",
+        "again": "The same code once more",
+        "hint": "Digits or letters. The longer it is, the better it protects.",
+        "warning": "If you forget this code, no one can recover it or open your journal.",
+        "set": "Set a code",
+        "change": "Change the code",
+        "remove": "Remove the code",
+        "removeAsk": "The journal will be readable without a code on this device.",
+        "short": "The code must have at least 4 characters.",
+        "different": "The two codes are different.",
+        "done": "Done: the code will be asked for next time you open Ma boussole.",
+        "removed": "The code has been removed.",
+        "lock": "Close my journal now"
+      },
+      "history": {
+        "title": "Exercise history",
+        "label": "Note the exercises I do",
+        "text": "An exercise is noted 30 seconds after you start it: its name, the date and the time. Those you do from Mon PCC are not noted.",
+        "clear": "Erase the exercise history",
+        "clearAsk": "The exercises noted will be deleted. Your notes and worksheets stay.",
+        "cleared": "The exercise history has been erased."
+      },
+      "backup": {
+        "title": "Change phones, keep a copy",
+        "text": "Export your journal to a file, send it to the other phone, then import it here, in the settings.",
+        "export": "Export my journal",
+        "protected": "The file is encrypted: your code will be asked for when importing it.",
+        "fileCode": "Protect the file with a code (optional, recommended)",
+        "plain": "Without a code, anyone who has the file can read it. Delete it from messages and downloads once you no longer need it.",
+        "exported": "The file is ready. You will find it in your downloads.",
+        "import": "Import a journal",
+        "importText": "The contents of the file are added to your journal. Nothing is erased.",
+        "importCode": "Code of the file",
+        "importButton": "Import",
+        "imported": "Import complete. Items added: {added}. Items updated: {updated}.",
+        "noCode": "This device has no code. You can set one above.",
+        "invalid": "This file is not a Ma boussole journal, or it is damaged.",
+        "version": "This file comes from a newer version. Reload Ma boussole while online, then try again."
+      },
+      "ios": "On iPhone and iPad, Safari may erase your journal if you do not open Ma boussole for several days. Install it on the home screen to prevent this. The installed app has its own journal: export this one first, then import it into the app.",
+      "iosLink": "How to install it",
+      "erase": {
+        "title": "Erase my journal",
+        "text": "The whole journal, its history and the code are deleted from this device. Files you have exported are not affected.",
+        "button": "Erase my whole journal",
+        "ask": "This cannot be undone.",
+        "done": "Your journal has been erased."
+      }
+    },
+    "home": {
+      "title": "My journal",
+      "text": "Keep track of your exercises, write a note, come back to a worksheet on another day. Optional, and only on this device.",
+      "cta": "Open my journal"
+    }
+  }
+}

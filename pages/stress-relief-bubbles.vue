@@ -24,6 +24,7 @@
                     :key="bubble.id"
                     class="bubble"
                     :class="{ popped: bubble.isPopped }"
+                    data-exercice
                     @click="popBubble(bubble.id)"
                     @touchstart.prevent="popBubble(bubble.id)"
                   ></div>

@@ -74,7 +74,7 @@
     },
     "worryTime": {
       "title": "Worry Time - Postpone Your Worries",
-      "description": "Free tool to write down your worries and set them an appointment at a chosen time of day. Nothing is saved."
+      "description": "Free tool to write down your worries and set them an appointment at a chosen time of day. Nothing is sent."
     },
     "leavesOnStream": {
       "title": "Leaves on a Stream - Gaining Distance from Thoughts",
@@ -86,7 +86,7 @@
     },
     "thoughtRecord": {
       "title": "Questioning a Thought - Guided CBT Worksheet",
-      "description": "Free guided worksheet to examine an anxious thought: situation, emotions, thinking traps, facts, balanced thought. PDF export, nothing is saved."
+      "description": "Free guided worksheet to examine an anxious thought: situation, emotions, thinking traps, facts, balanced thought. PDF export, nothing is sent."
     }
   }
 }

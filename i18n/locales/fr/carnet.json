@@ -1,0 +1,135 @@
+{
+  "carnet": {
+    "title": "Mon carnet de bord",
+    "nav": "Mon carnet",
+    "back": "Retour à mon carnet",
+    "intro": "Pour garder une trace de ce que vous faites et de ce que vous vivez, à votre rythme. Rien d'obligatoire, rien à réussir.",
+    "local": "Votre carnet reste sur cet appareil. Il n'est envoyé nulle part.",
+    "unsupported": "Votre navigateur ne permet pas de garder un carnet (navigation privée ou stockage bloqué). Les exercices fonctionnent normalement.",
+    "error": "L'enregistrement n'a pas fonctionné. L'espace de stockage est peut-être plein ou bloqué.",
+    "broken": "Le carnet présent sur cet appareil ne peut pas être lu : il est abîmé, ou il vient d'une version plus récente. Rien n'a été effacé. Essayez de recharger la page avec une connexion.",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "save": "Enregistrer",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "create": {
+      "title": "Commencer un carnet",
+      "text": "Tant que vous ne commencez pas de carnet, rien n'est enregistré. Vous pourrez l'effacer quand vous voulez.",
+      "history": "Noter aussi les exercices que je fais (nom, date et heure)",
+      "button": "Commencer mon carnet",
+      "import": "J'ai déjà un carnet à importer"
+    },
+    "unlock": {
+      "title": "Votre carnet est protégé par un code",
+      "label": "Mon code",
+      "show": "Afficher le code",
+      "button": "Ouvrir",
+      "wrong": "Ce code n'est pas le bon.",
+      "without": "Continuer sans mon carnet",
+      "withoutText": "Les exercices et les numéros d'aide restent accessibles sans code.",
+      "forgot": "J'ai oublié mon code",
+      "forgotText": "Le code ne peut pas être retrouvé. Pour repartir de zéro, il faut effacer le carnet de cet appareil. Si vous l'avez exporté, le fichier demande le code qu'il avait ce jour-là.",
+      "forgotErase": "Effacer le carnet de cet appareil",
+      "help": "Besoin d'aide maintenant : 3114, gratuit, 24 h/24. En cas de danger immédiat, 15 ou 112."
+    },
+    "keep": {
+      "button": "Garder dans mon carnet",
+      "aside": "Mettre de côté dans mon carnet",
+      "asideHelp": "Pour reprendre plus tard, un autre jour si vous voulez.",
+      "changes": "Garder les changements",
+      "done": "Gardé dans votre carnet.",
+      "see": "Voir mon carnet"
+    },
+    "note": {
+      "title": "Écrire une note",
+      "label": "Ma note",
+      "placeholder": "Ce que je veux noter aujourd'hui",
+      "add": "Ajouter à mon carnet"
+    },
+    "resume": {
+      "title": "À reprendre",
+      "button": "Reprendre",
+      "appointment": "Moment d'inquiétude prévu à {time}",
+      "step": "Étape {n} sur 7"
+    },
+    "list": {
+      "title": "Mon historique",
+      "empty": "Votre carnet est vide pour l'instant.",
+      "emptyFilter": "Rien dans cette catégorie.",
+      "all": "Tout",
+      "activity": "Exercices",
+      "note": "Notes",
+      "sheet": "Fiches",
+      "open": "Ouvrir",
+      "more": "Voir plus",
+      "exercise": "Exercice",
+      "unknown": "Élément gardé par une version plus récente",
+      "worries": "{n} inquiétude notée | {n} inquiétudes notées",
+      "deleteAsk": "Supprimer définitivement ?",
+      "historyOff": "Les exercices ne sont pas notés. Vous pouvez changer cela dans les réglages."
+    },
+    "settings": {
+      "title": "Réglages",
+      "nav": "Réglages",
+      "none": "Vous n'avez pas de carnet sur cet appareil : rien n'est enregistré, il n'y a donc rien à régler. Vous pouvez en commencer un ou importer le vôtre.",
+      "code": {
+        "title": "Code à l'ouverture",
+        "off": "Aucun code : toute personne qui utilise cet appareil peut lire votre carnet.",
+        "on": "Un code est demandé à l'ouverture de Ma boussole, et le carnet est chiffré. Il se referme aussi après 5 minutes d'absence.",
+        "new": "Nouveau code (4 caractères au moins)",
+        "again": "Le même code, une deuxième fois",
+        "hint": "Chiffres ou lettres. Plus il est long, mieux il protège.",
+        "warning": "Si vous oubliez ce code, personne ne pourra le retrouver ni ouvrir votre carnet.",
+        "set": "Mettre un code",
+        "change": "Changer le code",
+        "remove": "Retirer le code",
+        "removeAsk": "Le carnet sera lisible sans code sur cet appareil.",
+        "short": "Le code doit avoir au moins 4 caractères.",
+        "different": "Les deux codes sont différents.",
+        "done": "C'est fait : le code sera demandé à la prochaine ouverture.",
+        "removed": "Le code est retiré.",
+        "lock": "Refermer mon carnet maintenant"
+      },
+      "history": {
+        "title": "Historique des exercices",
+        "label": "Noter les exercices que je fais",
+        "text": "Un exercice est noté 30 secondes après l'avoir commencé : son nom, la date et l'heure. Ceux que vous faites depuis Mon PCC ne sont pas notés.",
+        "clear": "Effacer l'historique des exercices",
+        "clearAsk": "Les exercices notés seront supprimés. Vos notes et vos fiches restent.",
+        "cleared": "L'historique des exercices est effacé."
+      },
+      "backup": {
+        "title": "Changer de téléphone, garder une copie",
+        "text": "Exportez votre carnet dans un fichier, envoyez-le sur l'autre téléphone, puis importez-le ici, dans les réglages.",
+        "export": "Exporter mon carnet",
+        "protected": "Le fichier est chiffré : votre code sera demandé pour l'importer.",
+        "fileCode": "Protéger le fichier par un code (facultatif, conseillé)",
+        "plain": "Sans code, toute personne qui a le fichier peut le lire. Supprimez-le des messageries et des téléchargements quand vous n'en avez plus besoin.",
+        "exported": "Le fichier est prêt. Retrouvez-le dans vos téléchargements.",
+        "import": "Importer un carnet",
+        "importText": "Le contenu du fichier s'ajoute à votre carnet. Rien n'est effacé.",
+        "importCode": "Code du fichier",
+        "importButton": "Importer",
+        "imported": "Importation terminée. Éléments ajoutés : {added}. Éléments mis à jour : {updated}.",
+        "noCode": "Cet appareil n'a pas de code. Vous pouvez en mettre un plus haut.",
+        "invalid": "Ce fichier n'est pas un carnet de Ma boussole, ou il est abîmé.",
+        "version": "Ce fichier vient d'une version plus récente. Rechargez Ma boussole avec une connexion, puis réessayez."
+      },
+      "ios": "Sur iPhone et iPad, Safari peut effacer votre carnet si vous n'ouvrez pas Ma boussole pendant plusieurs jours. Installez-la sur l'écran d'accueil pour l'éviter. L'application installée a son propre carnet : exportez celui-ci avant, puis importez-le dans l'application.",
+      "iosLink": "Comment l'installer",
+      "erase": {
+        "title": "Effacer mon carnet",
+        "text": "Tout le contenu du carnet, l'historique et le code sont supprimés de cet appareil. Les fichiers que vous avez exportés ne sont pas touchés.",
+        "button": "Effacer tout mon carnet",
+        "ask": "Cette suppression est définitive.",
+        "done": "Votre carnet est effacé."
+      }
+    },
+    "home": {
+      "title": "Mon carnet de bord",
+      "text": "Garder une trace de vos exercices, écrire une note, reprendre une fiche un autre jour. Facultatif, et uniquement sur cet appareil.",
+      "cta": "Ouvrir mon carnet"
+    }
+  }
+}

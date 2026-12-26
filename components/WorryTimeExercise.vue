@@ -132,6 +132,8 @@
         </div>
       </div>
 
+      <KeepInNotebook v-if="worries.length" v-model:entry-id="entryId" type="worry-time" :data="{ worries, appointment, done: finished }" />
+
       <div v-if="worries.length && exports" class="no-print text-center">
         <button type="button" class="inline-flex items-center gap-2 border border-gray-300 bg-white px-4 py-2 text-gray-800 hover:bg-gray-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100" @click="print">
           <Icon name="ph:printer" /> {{ $t('worryTime.tool.print') }}
@@ -142,7 +144,7 @@
 </template>
 
 <script setup>
-// Tout reste en mémoire dans la page : aucune inquiétude n'est enregistrée ni envoyée.
+// Les inquiétudes restent en mémoire dans la page, sauf si la personne les garde dans son carnet. Rien n'est envoyé.
 const localePath = useLocalePath()
 const { tablette, tabletteText, exports } = useTablette()
 
@@ -155,6 +157,12 @@ const finished = ref(false)
 const remainingMs = ref(0)
 let timer = null
 let nextId = 1
+
+const entryId = useNotebookEntry('worry-time', (data) => {
+  worries.value = data.worries.map((w) => ({ id: nextId++, ...w }))
+  appointment.value = data.appointment
+  finished.value = data.done
+})
 
 function addWorry() {
   const text = draft.value.trim()

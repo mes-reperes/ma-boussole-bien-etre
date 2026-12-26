@@ -164,6 +164,7 @@
           <Icon name="ph:arrow-left" /> {{ $t('thoughtRecord.tool.prev') }}
         </button>
       </div>
+      <KeepInNotebook v-if="started" v-model:entry-id="entryId" type="thought-record" :data="{ ...r, step }" class="mt-6" />
     </div>
   </section>
 </template>
@@ -171,7 +172,7 @@
 <script setup>
 import { buildThoughtRecord, downloadThoughtRecordPdf } from '~/utils/thoughtRecordExport'
 
-// Toutes les réponses restent en mémoire dans la page : rien n'est enregistré ni envoyé.
+// Les réponses restent en mémoire dans la page, sauf si la personne les garde dans son carnet. Rien n'est envoyé.
 const { tm, rt } = useI18n()
 const { tablette, tabletteText, exports } = useTablette()
 const TOTAL = 7
@@ -194,6 +195,11 @@ const blank = () => ({
   intensityAfter: null,
 })
 const r = reactive(blank())
+const started = computed(() => step.value > 1 || !!r.situation.trim())
+const entryId = useNotebookEntry('thought-record', ({ step: at, ...data }) => {
+  Object.assign(r, data)
+  step.value = at
+})
 
 const emotionList = computed(() => [...tm('thoughtRecord.tool.s2.emotions').map((e) => rt(e)), ...r.emotions.filter((e) => !tm('thoughtRecord.tool.s2.emotions').map((x) => rt(x)).includes(e))])
 const trapList = computed(() => tm('thoughtRecord.tool.s4.traps').map((t) => ({ name: rt(t.name), desc: rt(t.desc) })))
@@ -226,6 +232,7 @@ function next() {
 function restart() {
   Object.assign(r, blank())
   step.value = 1
+  entryId.value = ''
 }
 
 async function exportPdf() {

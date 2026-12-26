@@ -2,7 +2,7 @@
   "worryTime": {
     "tool": {
       "intro": "When a worry keeps coming back, you can choose not to push it away but to set it an appointment for later. Write down your worries, then come back to them at a chosen time of day.",
-      "privacy": "Nothing is saved: if you close the page, the list is erased. You can print it or use a notebook.",
+      "privacy": "If you close the page, the list is erased, unless you keep it in your journal, on this device. You can also print it.",
       "step1": "1. Write down my worries",
       "placeholder": "For example: 'What if I miss my appointment tomorrow?'",
       "add": "Add",

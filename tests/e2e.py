@@ -2,7 +2,7 @@
 
 Vérifie : pages sans erreur, politique de sécurité (CSP) présente et non enfreinte,
 aucun appel extérieur, export PDF des questionnaires et de la fiche pensée,
-mode intégré (Mon PCC) et fonctionnement hors connexion.
+mode intégré (Mon PCC), carnet de bord et fonctionnement hors connexion.
 
 Usage : npx nuxt generate (avec NUXT_APP_BASE_URL=/ma-boussole-bien-etre/), puis python tests/e2e.py
 """
@@ -150,6 +150,179 @@ with sync_playwright() as p:
     page.goto(f"{ORIGIN}/cadre", wait_until="networkidle")
     check(page.frames[1].evaluate("document.documentElement.hasAttribute('data-integre')"), "mode intégré à Mon PCC")
     ctx.close()
+
+    # Carnet de bord : rien avant accord, fiche reprise, historique, note, code, Mon PCC, export et import
+    for lang, w in (
+        ("", dict(start="Commencer mon carnet", add="Ajouter à mon carnet", edit="Modifier", save="Enregistrer", next="Suivant", aside="Mettre de côté dans mon carnet",
+                  kept="Gardé dans votre carnet", resume="Reprendre", changes="Garder les changements", finish="Voir le bilan", set="Mettre un code", gate="Votre carnet est protégé",
+                  open="Ouvrir", wrong="pas le bon", without="Continuer sans mon carnet", export="Exporter mon carnet", imp="Importer", done="Éléments ajoutés : 4",
+                  bad="pas un carnet", breath="Respiration en 2 minutes", delete="Supprimer", confirm="Confirmer", erase="Effacer tout mon carnet")),
+        ("en/", dict(start="Start my journal", add="Add to my journal", edit="Edit", save="Save", next="Next", aside="Set aside in my journal",
+                     kept="Kept in your journal", resume="Resume", changes="Keep the changes", finish="See summary", set="Set a code", gate="Your journal is protected",
+                     open="Open", wrong="not right", without="Continue without my journal", export="Export my journal", imp="Import", done="Items added: 4",
+                     bad="not a Ma boussole journal", breath="2-Minute Breathing", delete="Delete", confirm="Confirm", erase="Erase my whole journal")),
+    ):
+        name = f"carnet /{lang}"
+        ctx = browser.new_context(**phone, service_workers="block")
+        page = ctx.new_page()
+        seen = watch(page)
+
+        def stored():
+            return page.evaluate("localStorage.getItem('mbb-carnet')")
+
+        def button(label):
+            return page.get_by_role("button", name=label, exact=True)
+
+        def visit(path):
+            page.goto(f"{BASE}{lang}{path}", wait_until="networkidle")
+
+        # Mon PCC, même navigateur : ni code, ni bouton, ni enregistrement (délai de l'historique raccourci)
+        def in_mon_pcc(label):
+            before = stored()
+            same = browser.new_context(**phone, service_workers="block", storage_state=ctx.storage_state())
+            same.add_init_script("const later = window.setTimeout; window.setTimeout = (f, ms, ...a) => later(f, ms === 30000 ? 300 : ms, ...a);")
+            host = same.new_page()
+            host.route(f"{ORIGIN}/cadre", lambda r: r.fulfill(content_type="text/html", body=f'<iframe style="width:380px;height:700px" src="{BASE}{lang}breathing/"></iframe>'))
+            host.goto(f"{ORIGIN}/cadre", wait_until="networkidle")
+            frame = host.frames[1]
+            frame.locator("main button:visible").first.click()
+            host.wait_for_timeout(1500)
+            blocked = frame.evaluate("document.querySelectorAll('[data-carnet], [inert]').length")
+            after = host.evaluate("localStorage.getItem('mbb-carnet')")
+            check(blocked == 0 and after == before, f"{name} : dans Mon PCC, exercice libre et rien d'enregistré ({label})")
+            same.close()
+
+        # Sans carnet, un exercice n'enregistre rien
+        page.clock.install()
+        visit("breathing/")
+        page.locator("main button:visible").first.click()
+        page.clock.fast_forward(40000)
+        check(stored() is None, f"{name} : rien d'enregistré sans carnet")
+
+        # Une fiche commencée crée le carnet à la demande, puis se reprend
+        visit("thought-record/")
+        page.locator("#tr-situation").fill("Situation <b>essai</b>")
+        button(w["next"]).click()
+        button(w["aside"]).click()
+        check(stored() is None, f"{name} : accord demandé avant de garder")
+        button(w["start"]).click()
+        page.get_by_text(w["kept"]).wait_for()
+        visit("notebook/")
+        page.get_by_role("link", name=w["resume"], exact=True).click()
+        button(w["next"]).click()
+        page.locator("#tr-thought").fill("Pensée reprise")
+        for _ in range(3):
+            button(w["next"]).click()
+        button(w["finish"]).click()
+        check("Situation <b>essai</b>" in page.locator("details dl").inner_text(), f"{name} : fiche reprise là où elle en était")
+        button(w["changes"]).click()
+        page.get_by_text(w["kept"]).wait_for()
+
+        # Inquiétude notée maintenant, à reprendre au moment prévu
+        visit("worry-time/")
+        page.locator("#worry-input").fill("Une inquiétude")
+        page.locator("#worry-input").press("Enter")
+        button(w["aside"]).click()
+        page.get_by_text(w["kept"]).wait_for()
+
+        # Historique : un exercice quitté aussitôt n'est pas noté ; un exercice fait l'est une fois
+        visit("grounding/")
+        page.locator("main button:visible").first.click()
+        page.clock.fast_forward(5000)
+        visit("breathing/")
+        page.locator("main button:visible").first.click()
+        page.clock.fast_forward(40000)
+        page.wait_for_function("localStorage.getItem('mbb-carnet').includes('breathing')")
+        visit("notebook/")
+        activities = page.locator("[data-type=activity]").all_inner_texts()
+        check(len(activities) == 1 and w["breath"] in activities[0], f"{name} : exercice noté dans l'historique")
+        check(page.locator("[data-type=thought-record]").count() == 1 and page.get_by_role("link", name=w["resume"], exact=True).count() == 1, f"{name} : une seule entrée par fiche, inquiétude à reprendre")
+
+        # Note : ajout, modification, HTML affiché comme du texte
+        page.locator("#carnet-note").fill("Ma note")
+        button(w["add"]).click()
+        button(w["edit"]).click()
+        page.locator("[data-type=note] textarea").fill("Note <img src=x onerror=alert(1)> modifiée")
+        button(w["save"]).click()
+        page.locator("[data-type=note] p", has_text="modifiée").wait_for()
+        check(page.locator("[data-type=note] img").count() == 0, f"{name} : note modifiée, HTML sans effet")
+
+        in_mon_pcc("carnet ouvert")
+
+        # Code : carnet chiffré, demandé à l'ouverture
+        visit("settings/")
+        button(w["set"]).click()
+        page.locator("#new-code").fill("bleu42")
+        page.locator("#new-code-2").fill("bleu43")
+        button(w["save"]).click()
+        page.locator("form [role=alert]").wait_for()
+        check('"encrypted":false' in stored(), f"{name} : deux codes différents refusés")
+        page.locator("#new-code-2").fill("bleu42")
+        button(w["save"]).click()
+        page.get_by_role("status").wait_for()
+        check('"encrypted":true' in stored() and "modifiée" not in stored() and "breathing" not in stored(), f"{name} : contenu chiffré")
+        with page.expect_download() as dl:
+            button(w["export"]).click()
+        backup = pathlib.Path(tempfile.mkdtemp()) / "carnet.json"
+        dl.value.save_as(backup)
+        check('"encrypted":true' in backup.read_text(encoding="utf-8"), f"{name} : fichier exporté chiffré")
+
+        visit("breathing/")
+        gate = page.get_by_role("dialog", name=w["gate"])
+        gate.wait_for()
+        check(page.evaluate("document.querySelector('main').closest('[data-derriere]').inert") and gate.locator("a[href='tel:3114']").count() == 1, f"{name} : code demandé à l'ouverture, 3114 visible")
+        gate.locator("input[type=password]").fill("faux")
+        gate.get_by_role("button", name=w["open"], exact=True).click()
+        gate.get_by_text(w["wrong"]).wait_for()
+        gate.get_by_role("button", name=w["without"]).click()
+        page.locator("main button:visible").first.click()
+        check(gate.count() == 0, f"{name} : exercices accessibles sans code")
+        visit("resources/")
+        check(gate.count() == 0, f"{name} : page d'aide ouverte sans code")
+        visit("notebook/")
+        gate.locator("input[type=password]").fill("bleu42")
+        gate.get_by_role("button", name=w["open"], exact=True).click()
+        page.locator("[data-type=note]").wait_for()
+        check(gate.count() == 0, f"{name} : ouvert avec le bon code")
+
+        # Absence de plus de 5 minutes : le carnet se referme
+        away = "h => { Object.defineProperty(document, 'hidden', { value: h, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); }"
+        page.evaluate(away, True)
+        page.clock.fast_forward(6 * 60000)
+        page.evaluate(away, False)
+        page.locator("main input[type=password]").wait_for()
+        check("modifiée" not in page.content() and gate.count() == 0, f"{name} : refermé après une absence")
+
+        in_mon_pcc("carnet protégé")
+        ctx.close()
+
+        # Autre téléphone : mauvais fichier refusé, code du fichier demandé, contenu retrouvé
+        ctx = browser.new_context(**phone, service_workers="block")
+        page = ctx.new_page()
+        after = watch(page)
+        visit("settings/")
+        page.locator("input[type=file]").set_input_files({"name": "x.json", "mimeType": "application/json", "buffer": b'{"a":1}'})
+        page.get_by_text(w["bad"]).wait_for()
+        page.locator("input[type=file]").set_input_files(str(backup))
+        for code, answer in (("faux", w["wrong"]), ("bleu42", w["done"])):
+            page.locator("#import-code").fill(code)
+            button(w["imp"]).click()
+            page.get_by_text(answer).wait_for()
+        visit("notebook/")
+        check(page.locator("[data-type=note]", has_text="modifiée").count() == 1 and page.locator("[data-type]").count() == 4, f"{name} : carnet retrouvé sur un autre téléphone")
+
+        # Suppression d'une entrée, puis de tout : le plan de Mon PCC n'est pas touché
+        page.evaluate("localStorage.setItem('monpcc.v1', 'plan')")
+        page.locator("[data-type=note]").get_by_role("button", name=w["delete"]).click()
+        button(w["confirm"]).click()
+        page.locator("[data-type=note]").wait_for(state="detached")
+        visit("settings/")
+        button(w["erase"]).click()
+        button(w["confirm"]).click()
+        page.get_by_role("status").wait_for()
+        check(page.evaluate("[localStorage.getItem('mbb-carnet'), localStorage.getItem('monpcc.v1')]") == [None, "plan"], f"{name} : tout effacer, sans toucher à Mon PCC")
+        check(not seen and not after, f"{name} : sans erreur {seen + after}")
+        ctx.close()
 
     # Choix visibles au toucher : l'élément sélectionné est seul marqué, avec une coche et un contour
     options = {k: v for k, v in p.devices["Pixel 7"].items() if k != "default_browser_type"}
@@ -364,7 +537,7 @@ with sync_playwright() as p:
 
     # 6. Hors connexion
     raw_keys = re.compile(r"\b(?!www\.)[a-z][A-Za-z]+\.[a-zA-Z]+\.[a-zA-Z0-9.]+\b")  # texte manquant : « grounding.exercise.title »
-    exercises = ["breathing", "guided-breathing", "grounding", "thought-record", "self-compassion", "body-scan", "nature-sounds"]
+    exercises = ["breathing", "guided-breathing", "grounding", "thought-record", "self-compassion", "body-scan", "nature-sounds", "notebook"]
     ctx = browser.new_context(**phone)
     page = ctx.new_page()
     page.goto(BASE, wait_until="networkidle")

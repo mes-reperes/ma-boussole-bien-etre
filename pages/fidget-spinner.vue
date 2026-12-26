@@ -19,6 +19,7 @@
                 :style="spinnerStyle"
                 :aria-label="t('fidgetSpinner.aria.spinnerLabel')"
                 tabindex="0"
+                data-exercice
                 @pointerdown="onPointerDown"
                 @pointermove="onPointerMove"
                 @pointerup="onPointerUp"

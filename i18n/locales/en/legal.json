@@ -18,7 +18,8 @@
         "list": [
           "No account, no sign-up.",
           "No cookies, no visitor statistics, no advertising.",
-          "Your answers to questionnaires and exercises stay on your device: they are neither transmitted nor saved.",
+          "Your answers to questionnaires are never saved. Nothing you write is transmitted.",
+          "If you wish, you can keep a journal. It stays on your device and you can erase it at any time.",
           "The site loads no external resources (fonts, scripts, icons): everything is served by the site itself."
         ]
       },
@@ -32,7 +33,7 @@
       {
         "title": "Your answers to questionnaires and exercises",
         "paragraphs": [
-          "Answers to self-assessment questionnaires, thoughts written in exercises and completed worksheets are processed only in your browser, in memory. They never leave your device and disappear when you close or reload the page.",
+          "Answers to self-assessment questionnaires, thoughts written in exercises and completed worksheets are processed only in your browser, in memory. They are never transmitted and disappear when you close or reload the page. The only exception is the worksheets you choose to keep in your journal (see below).",
           "PDF documents you choose to download are created on your device, without going through the internet. Once downloaded, they are your sole responsibility: on a shared device, remember to delete them and close the browser tab."
         ]
       },
@@ -48,7 +49,24 @@
           "a copy of the site's pages, so it works without a connection."
         ],
         "after": [
-          "These items are only used for the site to work and to personalise the interface: under CNIL (French data protection authority) rules, they do not require your consent. You can delete them at any time from your browser settings ('Clear site data')."
+          "These items are only used for the site to work and to personalise the interface: under CNIL (French data protection authority) rules, they do not require your consent. You can delete them at any time from your browser settings ('Clear site data'). Please note: this also erases your journal and, if you use Mon PCC in the same browser, your plan. To erase only the journal, use the Settings of Ma boussole."
+        ]
+      },
+      {
+        "title": "Your journal (optional)",
+        "paragraphs": [
+          "Nothing is saved until you start a journal. If you start one, it contains only:"
+        ],
+        "list": [
+          "the notes you write;",
+          "the worksheets you choose to keep ('Questioning a Thought', 'Worry Time');",
+          "if you leave the history on, the names of the exercises you do, with the date and time."
+        ],
+        "after": [
+          "The journal is kept in your browser's storage, on your device. It is not sent anywhere, and the site's publisher has no access to it. It is kept until you erase it. Your browser may also erase it, for example if you clear its data or if space runs out.",
+          "These notes may be about your health. In the Settings, you can set a code: it is asked for on opening, and the journal is encrypted on the device. Without a code, anyone using your device can read the journal. A forgotten code cannot be recovered.",
+          "You can export the journal to a file, to import it on another device. This file is encrypted if the journal has a code, or if you choose one for the file. Once exported, it is your responsibility.",
+          "When the exercises open inside Mon PCC, nothing is added to the journal and no code is asked for."
         ]
       },
       {
@@ -65,7 +83,8 @@
         "after": [
           "Questionnaires, PDFs and printing are turned off by default. A member of the care team can turn them on with their code, for one session only.",
           "A PDF created during the session stays on the tablet after it ends, until a member of the care team collects or erases it. It contains your answers, and your name if you wrote it. Printing goes through the printer set up on the tablet. To collect a document or have it erased, ask the service that lends the tablet: the site's publisher has no access to it.",
-          "Apart from these PDFs, the app only keeps its own settings and a fingerprint of the care team's code, never the code itself. Screenshots are blocked."
+          "Apart from these PDFs, the app only keeps its own settings and a fingerprint of the care team's code, never the code itself. Screenshots are blocked.",
+          "The journal does not exist in this version: as the device is shared, nothing can be saved on it from one person to the next."
         ]
       },
       {
@@ -88,7 +107,7 @@
       {
         "title": "Your rights",
         "paragraphs": [
-          "The GDPR gives you rights over your data: access, rectification, erasure, restriction, objection and portability. As the publisher holds no data about you, there is no information to provide or erase. For connection logs kept by the host, contact GitHub.",
+          "The GDPR gives you rights over your data: access, rectification, erasure, restriction, objection and portability. As the publisher holds no data about you, there is no information to provide or erase. Your journal is in your hands: you can read, edit, export and erase it yourself. For connection logs kept by the host, contact GitHub.",
           "If you believe your rights are not being respected, you can lodge a complaint with the CNIL (www.cnil.fr) or your local data protection authority."
         ],
         "link": {
@@ -205,6 +224,7 @@
           "Worry time and the self-compassion break",
           "Sensory tools (bubbles, stress ball, fidget spinner) and sound therapy",
           "Self-assessment questionnaires (in French), with PDF export",
+          "An optional journal: notes, exercise history, worksheets to come back to on another day",
           "A page to understand anxiety and a page to get help in France"
         ]
       },
@@ -238,7 +258,11 @@
           },
           {
             "q": "Are my answers saved?",
-            "a": "No. They stay on your device, in memory, and disappear when you leave the page. Only a PDF you choose to download is kept, on your device. See the Privacy page."
+            "a": "Not without your agreement. Answers to questionnaires are never saved. For exercises, you can keep your worksheets in an optional journal, only on your device. See the Privacy page."
+          },
+          {
+            "q": "How do I get my journal on another phone?",
+            "a": "In the ☰ menu, open 'Settings', then 'Export my journal'. Send the file to the other phone, open Ma boussole there, then 'Settings' and 'Import a journal'."
           },
           {
             "q": "Does the site work offline?",
