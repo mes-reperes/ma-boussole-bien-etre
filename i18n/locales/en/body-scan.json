@@ -33,6 +33,7 @@
       "skip": "Skip this area",
       "stop": "Stop",
       "remaining": "left",
+      "preparing": "Getting the sound ready…",
       "silence": "A moment of silence, to notice.",
       "paused": "Paused",
       "audioError": "The sound is not available: the text will keep going.",

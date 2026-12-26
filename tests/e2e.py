@@ -170,7 +170,7 @@ with sync_playwright() as p:
 
     # Scan corporel : voix, extrait, durée, pause, zone passée, séance jusqu'au bout (sons accélérés 16 fois)
     fast = """const play = HTMLMediaElement.prototype.play;
-        HTMLMediaElement.prototype.play = function () { this.defaultPlaybackRate = this.playbackRate = window.__lent ? 1 : 16; return play.call(this); };"""
+        HTMLMediaElement.prototype.play = function () { (window.__sons ||= []).push(this.src); this.defaultPlaybackRate = this.playbackRate = window.__lent ? 1 : 16; return play.call(this); };"""
     for lang, texts in (("", ("Victor", "Écouter un extrait", "5 min", "Commencer", "Passer cette zone", "Pause", "Reprendre", "Le parcours est terminé")),
                         ("en/", ("Victor", "Play a sample", "5 min", "Start", "Skip this area", "Pause", "Resume", "The body scan is over"))):
         name, sample, length, begin, skip, pause, resume, done = texts
@@ -189,6 +189,7 @@ with sync_playwright() as p:
         page.wait_for_timeout(500)
         check(any("/elise/p01" in u for _, u in sounds), f"scan corporel /{lang} : extrait d'une voix")
         page.get_by_role("button", name=length, exact=True).tap()
+        page.evaluate("window.__avant = window.__sons.length")
         page.get_by_role("button", name=begin, exact=True).tap()
         title = page.locator("main h2").first
         page.evaluate("window.__lent = true")
@@ -204,6 +205,8 @@ with sync_playwright() as p:
         page.evaluate("window.__lent = false")
         page.get_by_role("button", name=resume, exact=True).tap()
         page.get_by_text(done).wait_for(timeout=60000)
+        # Écran éteint, Android refuse de lancer un nouveau son : la séance n'en a qu'un, après le silence du chargement
+        check(page.evaluate("new Set(window.__sons.slice(window.__avant)).size") == 2, f"scan corporel /{lang} : séance en un seul son")
         good = {u for status, u in sounds if status == 200}
         check(before and len([u for u in good if "/victor/" in u]) == 14 and len(good) == len({u for _, u in sounds}), f"scan corporel /{lang} : séance de 5 minutes jusqu'au bout")
         check(not seen, f"scan corporel /{lang} : sans erreur {seen}")
