@@ -48,6 +48,12 @@ export const useTechniques = () => {
       iconColor: 'text-indigo-600',
       tags: ['moderate-anxiety', 'medium-time', 'long-time']
     },
+    'nature-sounds': {
+      id: 'natureSounds',
+      icon: 'ph:waves',
+      iconColor: 'text-teal-600',
+      tags: ['moderate-anxiety', 'medium-time', 'long-time']
+    },
     'stress-relief-bubbles': {
       id: 'stressReliefBubbles',
       icon: 'ph:circles-four-fill',

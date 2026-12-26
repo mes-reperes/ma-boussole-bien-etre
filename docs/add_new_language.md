@@ -57,7 +57,7 @@ You need to create **13 JSON translation files**. Use `/i18n/locales/en/` as you
 10. **`thought-labeling.json`** - Cognitive thought categorization
 11. **`stress-relief-bubbles.json`** - Interactive stress relief activity
 12. **`fidget-spinner.json`** - Virtual fidget spinner controls
-13. **`sound-therapy.json`** - Sound frequencies and binaural beats
+13. **`sound-therapy.json`** - Sound frequencies and binaural beats (and **`nature-sounds.json`** - White noise and nature sounds)
 
 #### Legal File (Shared)
 14. **`legal.json`** - Privacy policy, terms, support (use English fallback - no translation needed)
@@ -154,6 +154,7 @@ Edit `/nuxt.config.ts` to add your language to the `i18n.locales` array:
     'de/peaceful-visualization.json',
     'de/progressive-muscle-relaxation.json',
     'de/sound-therapy.json',
+    'de/nature-sounds.json',
     'de/stress-relief-bubbles.json',
     'de/thought-labeling.json',
     'de/fidget-spinner.json'

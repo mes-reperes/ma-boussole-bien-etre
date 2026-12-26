@@ -1,0 +1,202 @@
+{
+  "natureSounds": {
+    "tool": {
+      "intro": "Choose a sound and a length, then let it keep you company: to take a breather, to focus or to fall asleep.",
+      "freedom": "There is nothing special to do. You can change the sound or stop at any time.",
+      "sound": "Sound",
+      "change": "Change the sound",
+      "groups": {
+        "sea": "Sea",
+        "streams": "Streams",
+        "rain": "Rain",
+        "wind": "Wind",
+        "forest": "Forest and birds",
+        "noise": "Continuous noise"
+      },
+      "sounds": {
+        "waves": {
+          "name": "Waves",
+          "type": "coming and going"
+        },
+        "ocean": {
+          "name": "Ocean",
+          "type": "a constant rumble"
+        },
+        "beach": {
+          "name": "Beach and gulls",
+          "type": "waves and calling gulls"
+        },
+        "coast": {
+          "name": "Brittany coast",
+          "type": "sea and gulls, on the Glénan islands"
+        },
+        "ripples": {
+          "name": "Small waves",
+          "type": "a few gulls in the distance"
+        },
+        "stream": {
+          "name": "Stream",
+          "type": "in a forest, gently lapping"
+        },
+        "brook": {
+          "name": "Small brook",
+          "type": "water running softly"
+        },
+        "trickle": {
+          "name": "Trickle",
+          "type": "lapping close by"
+        },
+        "drops": {
+          "name": "Drops and shower",
+          "type": "drops on leaves, then a passing shower"
+        },
+        "forest-rain": {
+          "name": "Rain in the forest",
+          "type": "drops and a few birds"
+        },
+        "drizzle": {
+          "name": "Fine rain",
+          "type": "in the countryside"
+        },
+        "grass": {
+          "name": "Wind in the grass",
+          "type": "rising and falling"
+        },
+        "savanna": {
+          "name": "Wind in the savanna",
+          "type": "with distant birds"
+        },
+        "evening": {
+          "name": "Evening wind",
+          "type": "in an ash tree, with long calm moments"
+        },
+        "forest": {
+          "name": "Forest",
+          "type": "breeze and various birds"
+        },
+        "woods": {
+          "name": "Woodland",
+          "type": "wind in the branches and birds"
+        },
+        "dawn": {
+          "name": "Morning birds",
+          "type": "at sunrise"
+        },
+        "dusk": {
+          "name": "Evening birds",
+          "type": "at sunset"
+        },
+        "white": {
+          "name": "White noise",
+          "type": "a clear, even hiss"
+        },
+        "pink": {
+          "name": "Pink noise",
+          "type": "softer than white noise"
+        },
+        "brown": {
+          "name": "Brown noise",
+          "type": "deeper, like a rumble"
+        }
+      },
+      "duration": "Listening time",
+      "minutes": "{n} min",
+      "start": "Listen",
+      "pause": "Pause",
+      "resume": "Resume",
+      "stop": "Stop",
+      "remaining": "left",
+      "preparing": "Getting the sound ready…",
+      "paused": "Paused",
+      "audioError": "This sound could not be loaded. Check your connection, then try again.",
+      "doneTitle": "Listening time is over",
+      "done": "The sound has faded out gently. You can play it again if you feel like it.",
+      "again": "Listen again"
+    },
+    "howItWorks": {
+      "title": "How these sounds work",
+      "description1": "White noise contains every pitch at once, like a steady hiss. Waves, rain or a river come close to it, with more natural variation. Pink and brown noise are deeper, so they often feel softer.",
+      "description2": "A steady background sound makes other noises less noticeable: a door, voices, traffic. It also gives your attention somewhere to rest when thoughts keep going round.",
+      "description3": "Taste matters a lot: a sound that soothes one person may annoy another. The right sound is the one that suits you.",
+      "cover": {
+        "title": "Cover",
+        "description": "Sudden noises stand out less against a steady background."
+      },
+      "anchor": {
+        "title": "Settle",
+        "description": "Listening to a sound gives you something to hold on to when your mind is restless."
+      },
+      "place": {
+        "title": "Get away",
+        "description": "A nature sound can bring to mind a place you love."
+      }
+    },
+    "science": {
+      "title": "What studies say",
+      "description": "Nature sounds have been studied for stress and mood, with encouraging results. For white noise and sleep, the evidence is weak.",
+      "bottomLine": "listening to nature sounds may help you feel less stressed in the moment. There is no proof that white noise improves sleep: some people like it, others sleep less well.",
+      "research": {
+        "nature": {
+          "title": "Nature sounds and health",
+          "type": "Review of 36 publications",
+          "who": "The participants of 36 publications, 18 of which were pooled in a joint analysis.",
+          "what": "The effect of natural sounds (water, birds, wind) on stress, mood and health.",
+          "result": "Less stress and annoyance (medium effect), and a more positive mood.",
+          "caution": "The size of the effect on mood is very uncertain.",
+          "url": "https://doi.org/10.1073/pnas.2013097118"
+        },
+        "birds": {
+          "title": "Six minutes of birdsong",
+          "type": "Randomised trial",
+          "who": "295 healthy adults, online.",
+          "what": "Six minutes of birdsong or traffic noise.",
+          "result": "After birdsong, anxiety and mistrust had decreased (medium effect).",
+          "caution": "Measured right after listening, with no silent group.",
+          "url": "https://doi.org/10.1038/s41598-022-20841-0"
+        },
+        "sleep": {
+          "title": "Continuous noise for sleep",
+          "type": "Review of 38 studies",
+          "who": "The participants of 38 sleep studies.",
+          "what": "White noise, or a similar noise, played continuously.",
+          "result": "Conflicting results: depending on the study, sleep gets better or worse.",
+          "caution": "Very low quality evidence. Continuous noise might also disturb sleep and hearing.",
+          "url": "https://doi.org/10.1016/j.smrv.2020.101385"
+        }
+      }
+    },
+    "whenToPractice": {
+      "title": "When to listen",
+      "items": [
+        "When the noises around you are bothering you",
+        "When thoughts keep going round",
+        "In the evening, as you fall asleep",
+        "To read, work or take a break"
+      ]
+    },
+    "whatYoullNotice": {
+      "title": "What you might notice",
+      "items": [
+        "Outside noises fading into the background",
+        "A little more calm, or slower breathing",
+        "Images or memories linked to the place",
+        "Irritation with some sounds: try another one"
+      ]
+    },
+    "tips": {
+      "title": "Tips",
+      "volume": {
+        "title": "Volume",
+        "description": "Set it with the buttons on your device. A low volume is enough, especially with headphones or for a long session."
+      },
+      "screen": {
+        "title": "Screen off",
+        "description": "You can turn the screen off: the sound continues, then fades gently at the end of the time you chose."
+      },
+      "choice": {
+        "title": "Finding your sound",
+        "description": "Try several. If a sound brings back a bad memory or makes you uneasy, change it or stop."
+      }
+    }
+  }
+}

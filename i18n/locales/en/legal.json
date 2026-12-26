@@ -1,7 +1,7 @@
 {
   "legalCommon": {
     "lastUpdated": "Last updated:",
-    "date": "25 December 2026",
+    "date": "26 December 2026",
     "toc": "Contents",
     "footerPrivacy": "Privacy",
     "footerTerms": "Legal notice",
@@ -151,7 +151,8 @@
         "paragraphs": [
           "The site's code is free software, distributed under the GNU GPL version 3: you may use, study, modify and redistribute it, provided you keep the same licence.",
           "The site is derived from the free project Anxiety Aid Tools (Alvin Unreal and contributors), from which it reuses illustrations and audio narrations, distributed under the same licence.",
-          "The body scan voices are computer-generated, made with Qwen3-TTS (Apache 2.0 licence). They do not imitate any real person. These recordings are distributed under the same licence as the site."
+          "The body scan voices are computer-generated, made with Qwen3-TTS (Apache 2.0 licence). They do not imitate any real person. These recordings are distributed under the same licence as the site.",
+          "The nature sounds are real recordings, placed in the public domain (CC0) on freesound.org by corkob, zachrau, suukadi, bruno.auzet, jackmichaelking, hanneswannerberger, Celtenator, kaydinhamby, TRP, kyles, jordir, felix.blume, 1ratatosk1, Cinetony, arpeggio1980, emanuele.caro, Kirschsaft, Travesia_Sonora, SiliconeSound, BeeProductive, Tom Corax, naturenotesuk, FrancoisTJP, D4XX and Artemis_R_Swann."
         ],
         "link": {
           "label": "Source code on GitHub",
@@ -241,7 +242,7 @@
           },
           {
             "q": "Does the site work offline?",
-            "a": "Yes, after a first visit, the French pages work offline. Audio narrations (visualizations, body scan) need a connection the first time."
+            "a": "Yes, after a first visit, the French pages work offline. Audio narrations (visualizations, body scan) and nature sounds need a connection the first time."
           },
           {
             "q": "How do I install it on my phone?",
