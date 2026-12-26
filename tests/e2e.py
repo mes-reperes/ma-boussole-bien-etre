@@ -380,8 +380,10 @@ with sync_playwright() as p:
         ctx.close()
 
     # Scan corporel : voix, extrait, durée, pause, zone passée, séance jusqu'au bout (sons accélérés 16 fois)
-    fast = """const play = HTMLMediaElement.prototype.play;
-        HTMLMediaElement.prototype.play = function () { (window.__sons ||= []).push(this.src); this.defaultPlaybackRate = this.playbackRate = window.__lent ? 1 : window.__vitesse || 16; return play.call(this); };"""
+    # Le bandeau d'installation, testé plus bas, est masqué : en apparaissant, il recevrait les touchers à la place des boutons
+    fast = """try { localStorage.setItem('mbb-install-dismissed-until', 'never'); } catch { /* page vide */ }
+        const play = HTMLMediaElement.prototype.play;
+        HTMLMediaElement.prototype.play = function () { (window.__sons ||= []).push(this.src); this.addEventListener('ended', () => { window.__duree = this.duration; }); this.defaultPlaybackRate = this.playbackRate = window.__lent ? 1 : 16; return play.call(this); };"""
     for lang, texts in (("", ("Victor", "Écouter un extrait", "5 min", "Commencer", "Passer cette zone", "Pause", "Reprendre", "Le parcours est terminé")),
                         ("en/", ("Victor", "Play a sample", "5 min", "Start", "Skip this area", "Pause", "Resume", "The body scan is over"))):
         name, sample, length, begin, skip, pause, resume, done = texts
@@ -497,7 +499,7 @@ with sync_playwright() as p:
             if missing:
                 page.route("**/peaceful-visualization/**/*.mp3", lambda r: r.abort())
             page.goto(f"{BASE}{lang}peaceful-visualization/", wait_until="networkidle")
-            page.evaluate("""() => { window.__lent = true; window.__vitesse = 8; window.__textes = new Set();
+            page.evaluate("""() => { window.__lent = true; window.__textes = new Set();
                 new MutationObserver(() => { const p = document.querySelector('canvas ~ div p'); if (p) __textes.add(p.innerText); })
                     .observe(document.body, { subtree: true, childList: true, characterData: true }); }""")
             page.locator("main").get_by_role("button", name=begin, exact=True).first.tap()
@@ -507,8 +509,9 @@ with sync_playwright() as p:
             page.evaluate("window.__lent = false")
             page.get_by_role("button", name=resume, exact=True).tap()
             page.get_by_text(done).wait_for(timeout=40000)
-            sons, textes = page.evaluate("[new Set(__sons).size, __textes.size]")
+            sons, textes, duree = page.evaluate("[new Set(__sons).size, __textes.size, Math.round(__duree)]")
             check(sons == 2 and textes == 7 and not seen, f"{label} : séance entière en un seul son ({sons}, {textes}) {seen}")
+            check(105 <= duree <= 130, f"{label} : séance d'environ 2 minutes ({duree} s)")
             ctx.close()
 
     # Installation sur téléphone : bandeau, guide de l'appareil utilisé en premier, « Ne plus proposer » respecté
@@ -533,6 +536,25 @@ with sync_playwright() as p:
         page.get_by_role("button", name="Installer l'application").click()
         page.locator("#install-title").wait_for(timeout=3000)
         check(not seen, f"{device} : installation toujours possible depuis le menu {seen}")
+        ctx.close()
+
+    # Le bandeau ne recouvre pas un exercice : il attend la sortie, sauf s'il est demandé depuis le menu
+    options = {k: v for k, v in p.devices["Pixel 7"].items() if k != "default_browser_type"}
+    for lang, menu, item, name in (("", "Ouvrir le menu", "Installer l'application", "français"), ("en/", "Open menu", "Install the app", "anglais")):
+        ctx = browser.new_context(**options, locale="fr-FR", service_workers="block")
+        page = ctx.new_page()
+        page.goto(f"{BASE}{lang}grounding/", wait_until="networkidle")
+        page.wait_for_timeout(4000)
+        check(not page.locator("#install-title").count(), f"bandeau absent pendant un exercice ({name})")
+        page.get_by_role("link", name=re.compile("Retour|Back")).first.evaluate("(a) => a.click()")
+        page.locator("#install-title").wait_for(timeout=5000)
+        page.go_back()
+        page.locator("#install-title").wait_for(state="detached", timeout=5000)
+        check(True, f"bandeau affiché à la sortie de l'exercice seulement ({name})")
+        page.get_by_role("button", name=menu).tap()
+        page.get_by_role("button", name=item).tap()
+        page.locator("#install-title").wait_for(timeout=3000)
+        check(True, f"bandeau ouvert depuis le menu, même sur un exercice ({name})")
         ctx.close()
 
     # 6. Hors connexion

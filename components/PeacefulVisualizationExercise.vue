@@ -159,7 +159,7 @@ const loading = ref(false);
 const paused = ref(false);
 const audioMissing = ref(false);
 
-const PAUSE_SECONDS = 1.5; // silence après chaque phrase
+const PAUSE_SECONDS = 8; // silence après chaque phrase, pour laisser le temps d'imaginer le lieu
 const TEXT_SECONDS = 8; // durée d'affichage d'une phrase dont le son manque
 const LOADING_SECONDS = 90; // connexion lente : environ 1 Mo à charger avant de commencer
 
