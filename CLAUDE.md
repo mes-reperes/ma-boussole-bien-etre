@@ -17,7 +17,7 @@ Ce fichier s'adresse à toute personne (ou assistant IA) qui modifie le dépôt.
 - **Choix visibles** : un élément sélectionné se voit sans dépendre de la couleur seule (contour épais, fond et coche) et l'indique aux lecteurs d'écran (`aria-pressed` ou `aria-checked`). Ne pas mettre de style `hover:` sur l'élément sélectionné.
 - **Installation sur téléphone** : comme dans Mon PCC, un bandeau (« Installer », « Plus tard », « Guide pas à pas », « Ne plus proposer »), le menu et la page `/install/`. « Ne plus proposer » ne masque que le bandeau. Rien de tout cela dans la version tablette ni dans le mode intégré.
 - **Scan corporel** : on invite à remarquer, jamais à se détendre ou à réussir ; la personne peut toujours passer une zone ou arrêter. Voix de synthèse au choix : Élise, Victor et Simon, plus Arthur en anglais (choix du porteur du projet), signalées comme telles, et trois durées. Le texte affiché est exactement celui qui est lu : si on change un passage, refaire son enregistrement pour toutes les voix de la langue (`scripts/body-scan-audio/`). Voix : seulement des modèles compatibles avec la GPL, jamais « non commercial ».
-- Les silences sont joués comme des sons, sans minuterie : sinon l'exercice s'arrêterait écran éteint.
+- La séance du scan corporel est **un seul son** : passages et silences mis bout à bout sur le téléphone (`joinSession`), sans minuterie ni changement de son. Écran éteint, Android met l'exercice en pause dès qu'un nouveau son commence (constaté par le porteur du projet). Les MP3 doivent donc garder le format de `finaliser.py` (mono, 24 kHz, 48 kbit/s constants).
 
 ## 3. Adresses
 

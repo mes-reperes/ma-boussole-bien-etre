@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { MINUTES, VOICES, buildSession, silentWav } from '../data/bodyScan.js'
+import { MINUTES, VOICES, FRAME_SECONDS, buildSession, joinSession, mp3Frames, silentMp3 } from '../data/bodyScan.js'
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'))
 const durations = read('data/bodyScanDurations.json')
@@ -30,8 +30,27 @@ for (const lang of ['fr', 'en']) {
   })
 }
 
-test('silence : son WAV valide de la bonne longueur', () => {
-  const wav = silentWav(2)
-  assert.equal(new TextDecoder().decode(wav.slice(0, 4)), 'RIFF')
-  assert.equal(wav.length, 44 + 16000)
+const mp3 = (lang, voice, id) => new Uint8Array(readFileSync(new URL(`../public/audios/body-scan/${lang}/${voice}/${id}.mp3`, import.meta.url)))
+
+test('chaque son a le format attendu et peut être mis bout à bout', () => {
+  for (const lang of ['fr', 'en']) for (const voice of VOICES[lang]) for (const id of Object.keys(durations[lang][voice])) {
+    const frames = mp3Frames(mp3(lang, voice, id))
+    assert.ok(frames, `${lang}/${voice}/${id}`)
+    assert.ok(Math.abs((frames.length / 144) * FRAME_SECONDS - durations[lang][voice][id]) < 0.2, `${lang}/${voice}/${id}`)
+  }
+})
+
+test('séance : un seul son, étapes dans l’ordre, son absent remplacé par un silence', () => {
+  const plan = buildSession('fr', 'elise', 5)
+  const sounds = Object.fromEntries(plan.map((s) => [s.id, mp3('fr', 'elise', s.id)]))
+  const whole = joinSession(plan, sounds)
+  const bytes = whole.parts.reduce((n, p) => n + p.length, 0)
+  assert.equal(whole.missing, false)
+  assert.ok(Math.abs((bytes / 144) * FRAME_SECONDS - whole.total) < 0.01)
+  assert.ok(Math.abs(whole.total - 300) < 10, `${whole.total} s`)
+  whole.steps.forEach((s, i) => assert.ok(s.quiet > s.start && (i === 0 || s.start > whole.steps[i - 1].quiet)))
+  const holed = joinSession(plan, { ...sounds, p05: null, p07: new Uint8Array(10) })
+  assert.equal(holed.missing, true)
+  assert.ok(Math.abs(holed.total - whole.total) < 1)
+  assert.equal(mp3Frames(silentMp3(1)).length, 42 * 144)
 })

@@ -56,7 +56,7 @@
         <h2 class="mb-4 text-xl font-semibold text-teal-800 dark:text-teal-300">{{ $t(`bodyScan.passages.${step.id}.title`) }}</h2>
         <p class="text-lg leading-relaxed text-gray-800 dark:text-slate-100">{{ $t(`bodyScan.passages.${step.id}.text`) }}</p>
         <p class="mt-auto pt-6 text-sm text-gray-600 dark:text-slate-300" role="status">
-          {{ paused ? $t('bodyScan.tool.paused') : silent ? $t('bodyScan.tool.silence') : '' }}&nbsp;
+          {{ loading ? $t('bodyScan.tool.preparing') : paused ? $t('bodyScan.tool.paused') : silent ? $t('bodyScan.tool.silence') : '' }}&nbsp;
         </p>
       </div>
       <div class="h-1.5 bg-gray-200 dark:bg-slate-700" aria-hidden="true">
@@ -65,10 +65,10 @@
       <p class="mt-3 text-center text-gray-700 dark:text-slate-200"><span class="font-mono">{{ clock }}</span> {{ $t('bodyScan.tool.remaining') }}</p>
       <p v-if="audioError" class="mt-2 text-center text-sm text-gray-700 dark:text-slate-200" role="alert">{{ $t('bodyScan.tool.audioError') }}</p>
       <div class="mt-5 flex flex-wrap justify-center gap-3">
-        <button type="button" class="inline-flex items-center gap-2 bg-teal-700 px-5 py-3 font-medium text-white hover:bg-teal-800" @click="togglePause">
+        <button v-if="!loading" type="button" class="inline-flex items-center gap-2 bg-teal-700 px-5 py-3 font-medium text-white hover:bg-teal-800" @click="togglePause">
           <Icon :name="paused ? 'ph:play-fill' : 'ph:pause-fill'" /> {{ $t(paused ? 'bodyScan.tool.resume' : 'bodyScan.tool.pause') }}
         </button>
-        <button v-if="index < session.length - 1" type="button" :class="secondary" @click="play(index + 1)">
+        <button v-if="!loading && index < session.length - 1" type="button" :class="secondary" @click="skip">
           <Icon name="ph:skip-forward-fill" /> {{ $t('bodyScan.tool.skip') }}
         </button>
         <button type="button" :class="secondary" @click="stop">
@@ -90,7 +90,7 @@
 </template>
 
 <script setup>
-import { MINUTES, VOICES, buildSession, silentWav } from '~/data/bodyScan'
+import { MINUTES, VOICES, buildSession, joinSession, silentMp3 } from '~/data/bodyScan'
 
 const { locale } = useI18n()
 
@@ -100,20 +100,17 @@ const voice = ref(VOICES[locale.value][0])
 const minutes = ref(MINUTES[1])
 const sample = ref(null)
 const session = ref([])
-const index = ref(0)
-const silent = ref(false)
+const total = ref(0)
+const loading = ref(false)
 const paused = ref(false)
 const audioError = ref(false)
 const position = ref(0)
 
+// L'étape et le silence se déduisent de la position dans le son de la séance
+const index = computed(() => Math.max(0, session.value.findLastIndex((s) => s.start <= position.value + 0.05)))
 const step = computed(() => session.value[index.value])
-const sum = (steps) => steps.reduce((s, x) => s + x.seconds + x.silence, 0)
-const total = computed(() => sum(session.value))
-const remaining = computed(() => {
-  if (!step.value) return 0
-  const done = position.value + (silent.value ? step.value.seconds : 0)
-  return Math.max(0, sum(session.value.slice(index.value)) - done)
-})
+const silent = computed(() => !loading.value && position.value >= step.value?.quiet)
+const remaining = computed(() => Math.max(0, total.value - position.value))
 const clock = computed(() => {
   const s = Math.ceil(remaining.value)
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
@@ -125,8 +122,8 @@ const choice = (on) =>
     : 'border-gray-200 bg-white text-gray-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200'
 const secondary = 'inline-flex items-center gap-2 border border-gray-300 bg-white px-5 py-3 text-gray-800 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100'
 
-// Un seul lecteur, lancé au toucher (exigé par iOS). Les passages et les silences s'y enchaînent :
-// aucune minuterie, que le téléphone suspendrait écran éteint.
+// Un seul lecteur, lancé au toucher (exigé par iOS), et un seul son pour toute la séance : ni minuterie
+// ni changement de son, que le téléphone suspendrait écran éteint.
 let audio = null
 let token = 0
 let onEnd = null
@@ -137,7 +134,7 @@ function player() {
   if (!audio) {
     audio = new Audio()
     audio.addEventListener('ended', () => onEnd?.())
-    audio.addEventListener('timeupdate', () => { if (state.value === 'running') position.value = audio.currentTime })
+    audio.addEventListener('timeupdate', () => { if (state.value === 'running' && !loading.value) position.value = audio.currentTime })
     // Pause demandée hors de la page : écran verrouillé, casque, appel
     audio.addEventListener('pause', () => { if (state.value === 'running' && !audio.ended && audio.dataset.on) paused.value = true })
     audio.addEventListener('play', () => { paused.value = false })
@@ -150,19 +147,20 @@ async function playBlob(blob, next) {
   delete a.dataset.on
   if (currentUrl) URL.revokeObjectURL(currentUrl)
   currentUrl = URL.createObjectURL(blob)
-  position.value = 0
   onEnd = next
   a.src = currentUrl
   await a.play()
   a.dataset.on = '1'
 }
-const silence = (seconds) => new Blob([silentWav(seconds)], { type: 'audio/wav' })
+const silence = (seconds) => new Blob([silentMp3(seconds)], { type: 'audio/mpeg' })
+
+const LOADING = 90000 // connexion lente : jusqu'à 2 Mo à charger avant de commencer
 
 // Fichier entier (et non lu par morceaux) : le service worker le garde alors pour l'usage hors connexion
 function load(v, id) {
   const path = asset(`/audios/body-scan/${locale.value}/${v}/${id}.mp3`)
   if (!files.has(path)) {
-    files.set(path, fetch(path, { signal: AbortSignal.timeout(15000) })
+    files.set(path, fetch(path, { signal: AbortSignal.timeout(LOADING) })
       .then((r) => (r.ok ? r.blob() : null))
       .catch(() => null)
       .then((blob) => { if (!blob) files.delete(path); return blob }))
@@ -170,42 +168,9 @@ function load(v, id) {
   return files.get(path)
 }
 
-const failed = (mine) => (e) => {
-  // Lecture interrompue par une autre : normal. Refusée par le navigateur : la personne peut reprendre.
-  if (mine === token && e?.name !== 'AbortError') paused.value = true
-}
-
-async function play(i) {
-  const mine = ++token
-  index.value = i
-  silent.value = false
-  paused.value = false // passer une zone pendant une pause relance la lecture
-  const { id, seconds, silence: gap } = session.value[i]
-  if (session.value[i + 1]) load(voice.value, session.value[i + 1].id)
-  const after = () => {
-    if (!gap) return finish()
-    silent.value = true
-    playBlob(silence(gap), () => play(i + 1)).catch(failed(mine))
-  }
-  // Pendant le chargement, un silence garde le lecteur actif
-  playBlob(silence(20), () => {}).catch(failed(mine))
-  const blob = await load(voice.value, id)
-  if (mine !== token) return
-  audioError.value = !blob
-  const wasPaused = paused.value
-  try {
-    await playBlob(blob || silence(seconds), after)
-  } catch (e) {
-    if (mine !== token || e?.name === 'AbortError') return
-    // Son illisible : le texte continue, pendant la même durée
-    audioError.value = true
-    await playBlob(silence(seconds), after).catch(failed(mine))
-  }
-  if (wasPaused && mine === token) audio.pause()
-}
-
 function halt() {
   token++
+  loading.value = false
   onEnd = null
   sample.value = null
   if (audio) {
@@ -226,21 +191,49 @@ async function toggleSample(v) {
   const mine = token
   sample.value = v
   const end = () => { if (mine === token) sample.value = null }
-  playBlob(silence(20), () => {}).catch(() => {})
+  playBlob(silence(LOADING / 1000), () => {}).catch(() => {})
   const blob = await load(v, 'p01')
   if (mine !== token) return
   if (!blob) return halt()
   playBlob(blob, end).catch(end)
 }
 
-function start() {
+async function start() {
   halt()
-  session.value = buildSession(locale.value, voice.value, minutes.value)
+  const mine = token
+  const v = voice.value
+  const plan = buildSession(locale.value, v, minutes.value)
+  session.value = plan.map((s) => ({ ...s, start: Infinity, quiet: Infinity }))
+  total.value = minutes.value * 60
+  position.value = 0
   paused.value = false
   audioError.value = false
+  loading.value = true
   state.value = 'running'
-  play(0)
   nextTick(() => root.value?.scrollIntoView({ block: 'start' }))
+  // Pendant le chargement, un silence garde le lecteur actif
+  playBlob(silence(LOADING / 1000), () => {}).catch(() => {})
+
+  const sounds = {}
+  await Promise.all([...new Set(plan.map((s) => s.id))].map(async (id) => {
+    const blob = await load(v, id)
+    sounds[id] = blob && new Uint8Array(await blob.arrayBuffer())
+  }))
+  if (mine !== token) return
+  const whole = joinSession(plan, sounds)
+  session.value = whole.steps
+  total.value = whole.total
+  audioError.value = whole.missing
+  loading.value = false
+  // Lecture refusée par le navigateur : la personne peut la lancer avec « Reprendre »
+  playBlob(new Blob(whole.parts, { type: 'audio/mpeg' }), finish).catch((e) => {
+    if (mine === token && e?.name !== 'AbortError') paused.value = true
+  })
+}
+function skip() {
+  position.value = audio.currentTime = session.value[index.value + 1].start
+  // Passer une zone pendant une pause relance la lecture
+  if (paused.value) audio.play().catch(() => {})
 }
 function togglePause() {
   if (paused.value) audio.play().catch(() => {})

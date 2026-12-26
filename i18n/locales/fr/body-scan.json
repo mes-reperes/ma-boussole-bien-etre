@@ -29,6 +29,7 @@
       "skip": "Passer cette zone",
       "stop": "Arrêter",
       "remaining": "restantes",
+      "preparing": "Préparation du son…",
       "silence": "Un temps de silence, pour remarquer.",
       "paused": "En pause",
       "audioError": "Le son n'est pas disponible : le texte continue de s'afficher.",
