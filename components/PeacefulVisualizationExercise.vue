@@ -81,10 +81,23 @@
             </p>
           </div>
         </div>
+        <p v-if="loading || paused" class="absolute inset-x-0 bottom-6 px-8 text-center text-white" role="status">
+          {{ $t(loading ? 'peacefulVisualization.interface.preparing' : 'peacefulVisualization.interface.paused') }}
+        </p>
       </div>
 
       <!-- Controls -->
-      <div class="mt-6 flex justify-center">
+      <p v-if="audioMissing" class="mt-4 text-center text-sm text-gray-700 dark:text-slate-200" role="alert">{{ $t('peacefulVisualization.interface.audioError') }}</p>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <button
+          v-if="!loading"
+          type="button"
+          @click="togglePause"
+          class="flex items-center gap-2 border border-gray-300 bg-white px-4 py-2 text-gray-800 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+        >
+          <Icon :name="paused ? 'ph:play-fill' : 'ph:pause-fill'" class="text-lg" />
+          <span>{{ $t(paused ? 'peacefulVisualization.interface.resume' : 'peacefulVisualization.interface.pause') }}</span>
+        </button>
         <button
           @click="stopExercise"
           class="flex items-center gap-2 bg-red-600 px-4 py-2 text-white transition-colors duration-200 hover:bg-red-700 dark:bg-red-700 dark:hover:bg-red-600"
@@ -132,6 +145,7 @@
 <script setup>
 import { vAutoAnimate } from '@formkit/auto-animate/vue'
 import * as THREE from "three";
+import { joinSession, silentBlob } from "~/data/joinAudio";
 
 const { t, tm, rt, locale } = useI18n();
 
@@ -141,19 +155,23 @@ const currentSceneIndex = ref(0);
 const currentGuidanceText = ref("");
 const isTransitioning = ref(false);
 const currentGuidanceIndex = ref(-1);
-const audioLoading = ref(false);
-const audioError = ref(null);
-const currentlyPlayingAudio = ref(null);
+const loading = ref(false);
+const paused = ref(false);
+const audioMissing = ref(false);
 
-const pauseBetweenGuidanceMs = 1500;
-const fallbackGuidanceDelayMs = 8000;
+const PAUSE_SECONDS = 1.5; // silence après chaque phrase
+const TEXT_SECONDS = 8; // durée d'affichage d'une phrase dont le son manque
+const LOADING_SECONDS = 90; // connexion lente : environ 1 Mo à charger avant de commencer
 
-// Single audio element for the entire exercise session
-let singleAudioElement = null;
-let currentAudioEndHandler = null;
-let currentAudioErrorHandler = null;
+// Un seul lecteur, lancé au toucher (exigé par iOS), et un seul son pour toute la séance : ni minuterie
+// ni changement de son, que le téléphone suspendrait écran éteint (voir data/joinAudio.js).
+let audio = null;
+let audioUrl = null;
+let session = [];
+let token = 0;
+let onEnd = null;
 
-let phaseTimer = null;
+let textTimer = null;
 let scene, camera, renderer, environmentMesh;
 let animationId = null;
 
@@ -267,352 +285,108 @@ const currentScene = computed(() => {
   return visualizationScenes.value[currentSceneIndex.value] ?? visualizationScenes.value[0];
 });
 
-const defaultAudioLocale = 'en';
-const sceneAudioBasePath = (targetLocale) => asset(`/audios/peaceful-visualization/${targetLocale}`);
-
-const buildSceneAudioPath = (sceneKey, index, targetLocale = locale.value) => {
-  return `${sceneAudioBasePath(targetLocale)}/${sceneKey}/${String(index + 1).padStart(2, '0')}.mp3`;
+const player = () => {
+  if (!audio) {
+    audio = new Audio();
+    audio.addEventListener("ended", () => onEnd?.());
+    audio.addEventListener("timeupdate", followAudio);
+    // Pause demandée hors de la page : écran verrouillé, casque, appel
+    audio.addEventListener("pause", () => {
+      if (exerciseStarted.value && !loading.value && !audio.ended) paused.value = true;
+    });
+    audio.addEventListener("play", () => { paused.value = false; });
+  }
+  return audio;
 };
 
-// Initialize the single audio element (called during user gesture)
-const initAudioElement = () => {
-  if (!import.meta.client) return null;
-
-  if (!singleAudioElement) {
-    singleAudioElement = new Audio();
-    singleAudioElement.preload = 'auto';
-    singleAudioElement.crossOrigin = 'anonymous';
-  }
-
-  return singleAudioElement;
+const playBlob = (blob, next) => {
+  const element = player();
+  if (audioUrl) URL.revokeObjectURL(audioUrl);
+  audioUrl = URL.createObjectURL(blob);
+  onEnd = next;
+  element.src = audioUrl;
+  return element.play();
 };
 
-// Check if audio file exists by attempting to load it
-const checkAudioExists = (audioPath) => {
-  if (!import.meta.client) {
-    return Promise.resolve(false);
+const haltAudio = () => {
+  token++;
+  onEnd = null;
+  session = [];
+  loading.value = false;
+  clearTimeout(textTimer);
+  audio?.pause();
+};
+
+// Son d'une phrase ; à défaut, la version anglaise
+const loadSound = async (sceneKey, index) => {
+  for (const code of new Set([locale.value, "en"])) {
+    const path = asset(`/audios/peaceful-visualization/${code}/${sceneKey}/${String(index + 1).padStart(2, "0")}.mp3`);
+    try {
+      const response = await fetch(path, { signal: AbortSignal.timeout(LOADING_SECONDS * 1000) });
+      if (response.ok) return new Uint8Array(await response.arrayBuffer());
+    } catch {
+      // Son indisponible : le texte s'affiche quand même
+    }
   }
+  return null;
+};
 
-  return new Promise((resolve) => {
-    const testAudio = new Audio();
-    const timeout = setTimeout(() => {
-      cleanup();
-      resolve(false);
-    }, 5000);
+const showGuidance = (index) => {
+  if (index === currentGuidanceIndex.value) return;
+  const first = currentGuidanceIndex.value < 0;
+  currentGuidanceIndex.value = index;
+  clearTimeout(textTimer);
+  if (first) {
+    currentGuidanceText.value = currentScene.value.guidance[index];
+    return;
+  }
+  // Fondu entre deux phrases
+  isTransitioning.value = true;
+  textTimer = setTimeout(() => {
+    currentGuidanceText.value = currentScene.value.guidance[index];
+    isTransitioning.value = false;
+  }, 500);
+};
 
-    const cleanup = () => {
-      clearTimeout(timeout);
-      testAudio.removeEventListener('canplaythrough', handleSuccess);
-      testAudio.removeEventListener('loadeddata', handleSuccess);
-      testAudio.removeEventListener('error', handleError);
-      testAudio.src = '';
-    };
+// La phrase affichée se déduit de la position dans le son
+function followAudio() {
+  if (!exerciseStarted.value || !session.length) return;
+  showGuidance(Math.max(0, session.findLastIndex((step) => step.start <= audio.currentTime + 0.05)));
+}
 
-    const handleSuccess = () => {
-      cleanup();
-      resolve(true);
-    };
+// À appeler pendant le toucher
+const startGuidance = async () => {
+  haltAudio();
+  const mine = token;
+  const { key, guidance } = currentScene.value;
+  currentGuidanceIndex.value = -1;
+  currentGuidanceText.value = "";
+  isTransitioning.value = false;
+  paused.value = false;
+  audioMissing.value = false;
+  if (!guidance.length) return completeExercise();
 
-    const handleError = () => {
-      cleanup();
-      resolve(false);
-    };
+  // Pendant le chargement, un silence garde le lecteur actif
+  loading.value = true;
+  playBlob(silentBlob(LOADING_SECONDS), null).catch(() => {});
+  const sounds = await Promise.all(guidance.map((_, index) => loadSound(key, index)));
+  if (mine !== token) return;
 
-    testAudio.addEventListener('canplaythrough', handleSuccess, { once: true });
-    testAudio.addEventListener('loadeddata', handleSuccess, { once: true });
-    testAudio.addEventListener('error', handleError, { once: true });
-    testAudio.src = audioPath;
-    testAudio.load();
+  const whole = joinSession(guidance.map((_, id) => ({ id, seconds: TEXT_SECONDS, silence: PAUSE_SECONDS })), sounds);
+  audioMissing.value = whole.missing;
+  showGuidance(0);
+  const playing = playBlob(new Blob(whole.parts, { type: "audio/mpeg" }), completeExercise);
+  session = whole.steps;
+  loading.value = false;
+  playing.catch((error) => {
+    // Lecture refusée par le navigateur : la personne peut la lancer avec « Reprendre »
+    if (mine === token && error?.name !== "AbortError") paused.value = true;
   });
 };
 
-// Get the audio path for a step with fallback logic
-const getAudioPathForStep = async (sceneKey, index, { allowFallback = true } = {}) => {
-  if (!import.meta.client) {
-    return null;
-  }
-
-  audioLoading.value = true;
-  audioError.value = null;
-
-  try {
-    // Try primary locale first
-    const primaryLocale = locale.value;
-    const primaryPath = buildSceneAudioPath(sceneKey, index, primaryLocale);
-    const primaryExists = await checkAudioExists(primaryPath);
-
-    if (primaryExists) {
-      return { path: primaryPath, locale: primaryLocale };
-    }
-
-    console.warn(`Peaceful visualization audio missing for ${sceneKey} step ${index + 1} (locale: ${primaryLocale})`);
-
-    // Try fallback locale if allowed
-    if (!allowFallback || primaryLocale === defaultAudioLocale) {
-      audioError.value = new Error(`Audio not found for ${sceneKey} step ${index + 1} in locale ${primaryLocale}`);
-      return null;
-    }
-
-    console.info(`Falling back to ${defaultAudioLocale} audio for ${sceneKey} step ${index + 1}`);
-    const fallbackPath = buildSceneAudioPath(sceneKey, index, defaultAudioLocale);
-    const fallbackExists = await checkAudioExists(fallbackPath);
-
-    if (fallbackExists) {
-      return { path: fallbackPath, locale: defaultAudioLocale };
-    }
-
-    audioError.value = new Error(`Audio not found for ${sceneKey} step ${index + 1} in locales ${primaryLocale} or ${defaultAudioLocale}`);
-    return null;
-  } finally {
-    audioLoading.value = false;
-  }
-};
-
-const stopCurrentAudio = () => {
-  if (!singleAudioElement) return;
-
-  if (currentAudioEndHandler) {
-    singleAudioElement.removeEventListener('ended', currentAudioEndHandler);
-    currentAudioEndHandler = null;
-  }
-
-  if (currentAudioErrorHandler) {
-    singleAudioElement.removeEventListener('error', currentAudioErrorHandler);
-    currentAudioErrorHandler = null;
-  }
-
-  try {
-    singleAudioElement.pause();
-  } catch (error) {
-    console.warn('Unable to pause current audio:', error);
-  }
-
-  try {
-    singleAudioElement.currentTime = 0;
-  } catch (error) {
-    // Ignore if resetting currentTime fails (Safari quirks)
-  }
-
-  currentlyPlayingAudio.value = null;
-};
-
-const cleanupAudioElement = () => {
-  // Dispose the single audio element
-  if (singleAudioElement) {
-    stopCurrentAudio();
-    try {
-      singleAudioElement.src = '';
-      singleAudioElement.load();
-    } catch (error) {
-      // Ignore errors during cleanup
-    }
-    singleAudioElement = null;
-  }
-};
-
-const scheduleNextGuidance = (nextIndex, delay = pauseBetweenGuidanceMs) => {
-  // Don't schedule if exercise is not running
-  if (!exerciseStarted.value) {
-    return;
-  }
-
-  if (phaseTimer) {
-    clearTimeout(phaseTimer);
-    phaseTimer = null;
-  }
-
-  phaseTimer = setTimeout(() => {
-    // Check again when timer fires
-    if (!exerciseStarted.value) {
-      return;
-    }
-    showGuidanceAtIndex(nextIndex);
-  }, delay);
-};
-
-const playAudioForStep = async (audioPath, index) => {
-  if (!audioPath) {
-    scheduleNextGuidance(index + 1, fallbackGuidanceDelayMs);
-    return;
-  }
-
-  const audio = initAudioElement();
-  if (!audio) {
-    scheduleNextGuidance(index + 1, fallbackGuidanceDelayMs);
-    return;
-  }
-
-  stopCurrentAudio();
-
-  // Set up fallback timer (will be cleared if audio plays successfully)
-  const fallbackDelay = fallbackGuidanceDelayMs + 3000;
-
-  if (phaseTimer) {
-    clearTimeout(phaseTimer);
-    phaseTimer = null;
-  }
-
-  phaseTimer = setTimeout(() => {
-    // Check if exercise is still running
-    if (!exerciseStarted.value) {
-      return;
-    }
-    console.warn('Audio playback fallback triggered, advancing to next guidance step.');
-    if (currentlyPlayingAudio.value) {
-      stopCurrentAudio();
-      showGuidanceAtIndex(index + 1, { immediate: true });
-    }
-  }, fallbackDelay);
-
-  const handleEnded = () => {
-    if (phaseTimer) {
-      clearTimeout(phaseTimer);
-      phaseTimer = null;
-    }
-    currentAudioEndHandler = null;
-    currentAudioErrorHandler = null;
-    currentlyPlayingAudio.value = null;
-    scheduleNextGuidance(index + 1, pauseBetweenGuidanceMs);
-  };
-
-  const handleError = (event) => {
-    console.warn('Audio playback error encountered:', event);
-    if (phaseTimer) {
-      clearTimeout(phaseTimer);
-      phaseTimer = null;
-    }
-    currentAudioEndHandler = null;
-    currentAudioErrorHandler = null;
-    currentlyPlayingAudio.value = null;
-    scheduleNextGuidance(index + 1, fallbackGuidanceDelayMs);
-  };
-
-  currentAudioEndHandler = handleEnded;
-  currentAudioErrorHandler = handleError;
-
-  audio.addEventListener('ended', handleEnded, { once: true });
-  audio.addEventListener('error', handleError, { once: true });
-
-  currentlyPlayingAudio.value = audio;
-
-  try {
-    // Change the source and load the new audio
-    audio.src = audioPath;
-    audio.load();
-
-    // Wait for audio to be ready
-    await new Promise((resolve, reject) => {
-      const handleCanPlay = () => {
-        audio.removeEventListener('canplaythrough', handleCanPlay);
-        audio.removeEventListener('loadeddata', handleCanPlay);
-        resolve();
-      };
-      const handleLoadError = () => {
-        audio.removeEventListener('error', handleLoadError);
-        reject(new Error('Failed to load audio'));
-      };
-
-      audio.addEventListener('canplaythrough', handleCanPlay, { once: true });
-      audio.addEventListener('loadeddata', handleCanPlay, { once: true });
-      audio.addEventListener('error', handleLoadError, { once: true });
-    });
-
-    audio.currentTime = 0;
-    await audio.play();
-
-    // Update fallback timer based on actual duration
-    if (Number.isFinite(audio.duration) && audio.duration > 0) {
-      const newFallbackDelay = Math.ceil(audio.duration * 1000) + pauseBetweenGuidanceMs + 1500;
-      if (phaseTimer) {
-        clearTimeout(phaseTimer);
-      }
-      phaseTimer = setTimeout(() => {
-        // Check if exercise is still running
-        if (!exerciseStarted.value) {
-          return;
-        }
-        console.warn('Audio playback fallback triggered, advancing to next guidance step.');
-        if (currentlyPlayingAudio.value) {
-          stopCurrentAudio();
-          showGuidanceAtIndex(index + 1, { immediate: true });
-        }
-      }, newFallbackDelay);
-    }
-  } catch (error) {
-    console.warn('Failed to play peaceful visualization audio:', error);
-    audio.removeEventListener('ended', handleEnded);
-    audio.removeEventListener('error', handleError);
-    currentAudioEndHandler = null;
-    currentAudioErrorHandler = null;
-    currentlyPlayingAudio.value = null;
-    scheduleNextGuidance(index + 1, fallbackGuidanceDelayMs);
-  }
-};
-
-const showGuidanceAtIndex = async (index, { immediate = false } = {}) => {
-  // Don't continue if exercise is not running
-  if (!exerciseStarted.value) {
-    return;
-  }
-
-  const guidance = currentScene.value.guidance || [];
-
-  if (!guidance.length) {
-    completeExercise();
-    return;
-  }
-
-  if (index >= guidance.length) {
-    completeExercise();
-    return;
-  }
-
-  if (phaseTimer) {
-    clearTimeout(phaseTimer);
-    phaseTimer = null;
-  }
-
-  stopCurrentAudio();
-  currentGuidanceIndex.value = index;
-
-  if (immediate) {
-    isTransitioning.value = false;
-    currentGuidanceText.value = guidance[index];
-  } else {
-    isTransitioning.value = true;
-    await new Promise((resolve) => {
-      setTimeout(() => {
-        currentGuidanceText.value = guidance[index];
-        isTransitioning.value = false;
-        resolve();
-      }, 500);
-    });
-  }
-
-  // Check again after async transition
-  if (!exerciseStarted.value) {
-    return;
-  }
-
-  if (!import.meta.client) {
-    scheduleNextGuidance(index + 1, fallbackGuidanceDelayMs);
-    return;
-  }
-
-  const sceneKey = currentScene.value.key;
-  if (!sceneKey) {
-    scheduleNextGuidance(index + 1, fallbackGuidanceDelayMs);
-    return;
-  }
-
-  const audioInfo = await getAudioPathForStep(sceneKey, index);
-
-  if (!audioInfo || !audioInfo.path) {
-    scheduleNextGuidance(index + 1, fallbackGuidanceDelayMs);
-    return;
-  }
-
-  await playAudioForStep(audioInfo.path, index);
+const togglePause = () => {
+  if (paused.value) audio.play().catch(() => {});
+  else audio.pause();
 };
 
 const init3DScene = () => {
@@ -728,17 +502,6 @@ const animate3D = () => {
   renderer.render(scene, camera);
 };
 
-const startGuidanceSequence = async ({ immediate = true } = {}) => {
-  const guidance = currentScene.value.guidance || [];
-
-  if (!guidance.length) {
-    completeExercise();
-    return;
-  }
-
-  await showGuidanceAtIndex(0, { immediate });
-};
-
 const startSceneExercise = (sceneIndex) => {
   currentSceneIndex.value = sceneIndex;
   startExercise();
@@ -747,14 +510,9 @@ const startSceneExercise = (sceneIndex) => {
 const startExercise = () => {
   exerciseStarted.value = true;
   exerciseCompleted.value = false;
-  currentGuidanceText.value = "";
-  currentGuidanceIndex.value = -1;
-  audioError.value = null;
+  startGuidance();
 
-  // Initialize audio element during user gesture (critical for iOS)
-  initAudioElement();
-
-  nextTick(async () => {
+  nextTick(() => {
     exerciseSection.value?.scrollIntoView({
       behavior: 'smooth',
       block: 'start',
@@ -777,8 +535,6 @@ const startExercise = () => {
 
       init3DScene();
     }
-
-    await startGuidanceSequence({ immediate: true });
   });
 };
 
@@ -787,14 +543,8 @@ const stopExercise = () => {
   exerciseCompleted.value = false;
   currentGuidanceText.value = "";
   currentGuidanceIndex.value = -1;
-  audioError.value = null;
 
-  if (phaseTimer) {
-    clearTimeout(phaseTimer);
-    phaseTimer = null;
-  }
-
-  stopCurrentAudio();
+  haltAudio();
 
   if (animationId) {
     cancelAnimationFrame(animationId);
@@ -814,12 +564,7 @@ const completeExercise = () => {
   currentGuidanceText.value = "";
   currentGuidanceIndex.value = -1;
 
-  if (phaseTimer) {
-    clearTimeout(phaseTimer);
-    phaseTimer = null;
-  }
-
-  stopCurrentAudio();
+  haltAudio();
 };
 
 // Handle window resize for 3D canvas
@@ -834,30 +579,21 @@ const handleResize = () => {
   renderer.setSize(width, height);
 };
 
-watch(locale, async () => {
-  if (!import.meta.client) return;
-
-  // Stop current audio but keep the element for reuse
-  stopCurrentAudio();
-
-  if (phaseTimer) {
-    clearTimeout(phaseTimer);
-    phaseTimer = null;
-  }
-
-  currentGuidanceText.value = "";
-  currentGuidanceIndex.value = -1;
-
-  if (exerciseStarted.value && !exerciseCompleted.value) {
-    await startGuidanceSequence({ immediate: true });
-  }
+watch(locale, () => {
+  if (exerciseStarted.value) startGuidance();
 });
+
+const disposeAudio = () => {
+  haltAudio();
+  if (audioUrl) URL.revokeObjectURL(audioUrl);
+  audioUrl = null;
+};
 
 const handlePageUnload = () => {
   // Stop exercise and all audio immediately on page unload
   exerciseStarted.value = false;
   exerciseCompleted.value = false;
-  cleanupAudioElement();
+  disposeAudio();
 };
 
 onMounted(() => {
@@ -876,9 +612,8 @@ onUnmounted(() => {
   window.removeEventListener("beforeunload", handlePageUnload);
   window.removeEventListener("pagehide", handlePageUnload);
 
-  if (phaseTimer) clearTimeout(phaseTimer);
   if (animationId) cancelAnimationFrame(animationId);
-  cleanupAudioElement();
+  disposeAudio();
 
   // Dispose 3D resources
   if (scene?.background?.dispose) {
