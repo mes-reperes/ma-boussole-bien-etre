@@ -198,7 +198,6 @@
           </a>
 
           <NuxtLink
-            v-if="!tablette"
             :to="localePath('/settings')"
             @click="isMenuOpen = false"
             class="flex items-center px-4 py-3 mb-2 rounded text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors duration-200"

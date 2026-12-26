@@ -90,6 +90,18 @@ export const useTechniques = () => {
       iconColor: 'text-sky-600',
       tags: ['moderate-anxiety', 'medium-time']
     },
+    'small-activities': {
+      id: 'smallActivities',
+      icon: 'ph:plant-fill',
+      iconColor: 'text-green-700',
+      tags: ['low-mood', 'medium-time']
+    },
+    'better-sleep': {
+      id: 'betterSleep',
+      icon: 'ph:moon-stars-fill',
+      iconColor: 'text-indigo-600',
+      tags: ['sleep', 'medium-time']
+    },
     'fidget-spinner': {
       id: 'fidgetSpinner',
       icon: 'ph:spinner-gap',

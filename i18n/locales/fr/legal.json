@@ -1,7 +1,7 @@
 {
   "legalCommon": {
     "lastUpdated": "Dernière mise à jour :",
-    "date": "26 décembre 2026",
+    "date": "27 décembre 2026",
     "toc": "Sommaire",
     "footerPrivacy": "Confidentialité",
     "footerTerms": "Mentions légales",
@@ -45,6 +45,7 @@
         "list": [
           "votre choix « Plus tard » (valable 30 jours) ou « Ne plus proposer » lorsque le site vous propose de l'installer ;",
           "le réglage du son de la toupie anti-stress ;",
+          "votre choix de la version « Ado » des textes, si vous l'avez choisie dans les Réglages ;",
           "votre préférence d'affichage (clair ou sombre), le cas échéant ;",
           "une copie des pages du site, pour qu'il fonctionne sans connexion."
         ],
@@ -59,7 +60,7 @@
         ],
         "list": [
           "les notes que vous écrivez ;",
-          "les fiches que vous choisissez de garder (« Questionner une pensée », « Le temps d'inquiétude ») ;",
+          "les fiches que vous choisissez de garder (« Questionner une pensée », « Le temps d'inquiétude », « Petites activités », « Mieux dormir »), et les notes du matin que vous y ajoutez ;",
           "si vous laissez l'historique activé, le nom des exercices que vous faites, avec la date et l'heure."
         ],
         "after": [
@@ -221,6 +222,7 @@
           "L'ancrage 5-4-3-2-1 et la relaxation musculaire progressive",
           "Des visualisations apaisantes narrées en français",
           "L'étiquetage des pensées, les feuilles sur la rivière et la fiche « Questionner une pensée »",
+          "Les petites activités et des repères pour mieux dormir",
           "Le temps d'inquiétude et la pause d'autocompassion",
           "Des outils sensoriels (bulles, balle anti-stress, toupie) et une thérapie sonore",
           "Des questionnaires d'auto-évaluation, avec export PDF",

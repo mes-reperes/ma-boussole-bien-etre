@@ -1,0 +1,195 @@
+{
+  "smallActivities": {
+    "adult": {
+      "intro": "When your mood is low, you often do less, and your mood drops further. This tool suggests starting again very small: a single activity, chosen by you. There is no need to wait until you feel like it: sometimes the wish comes after you have started.",
+      "privacy": "Your answers stay on this device, and only if you choose to keep them in your journal. Otherwise, they are erased when you leave the page.",
+      "privacyNoNotebook": "Nothing is saved: your answers are erased when you leave the page.",
+      "privacyTablet": "Nothing is saved on this tablet: your answers are erased when you leave the page.",
+      "version": "There is also a version for teens: you can choose it in the Settings.",
+      "now": "Now",
+      "later": "Later",
+      "modeQuestion": "When would you like to try?",
+      "mood": {
+        "title": "My mood",
+        "question": "How do you feel right now?",
+        "help": "There is no right answer. This is only a point of comparison for later. You can skip this step.",
+        "low": "0: very bad",
+        "high": "10: very good"
+      },
+      "activity": {
+        "title": "My activity",
+        "question": "What could I do?",
+        "help": "Think of something you enjoy, something you used to enjoy, or something that matters to you.",
+        "placeholder": "In my own words",
+        "examples": "Examples",
+        "hideExamples": "Hide the examples",
+        "again": "Activities I want to do again",
+        "families": [
+          { "name": "Something I enjoy", "items": ["I listen to a song I like", "I have a hot drink", "I watch an episode of a series", "I flick through a magazine"] },
+          { "name": "Moving", "items": ["I stretch", "I walk for a few minutes", "I dance to a song", "I walk around the garden"] },
+          { "name": "Being with someone", "items": ["I send a message to someone I like", "I sit next to someone", "I call someone close to me", "I suggest a game of cards"] },
+          { "name": "Taking care of myself", "items": ["I have a shower", "I put on something I like to wear", "I wash my hair", "I get some fresh air"] },
+          { "name": "Getting something done", "items": ["I tidy a corner of the table", "I open a letter", "I water a plant", "I get my things ready for tomorrow"] },
+          { "name": "In hospital or supported housing", "items": ["I go to the shared lounge", "I ask what is on today", "I go out for some air if I can", "I borrow a book or a game"] }
+        ]
+      },
+      "smaller": {
+        "title": "Even smaller",
+        "question": "Is it doable, even on a difficult day?",
+        "yes": "Yes, it is doable",
+        "tooMuch": "It is still too much",
+        "first": "What would the very first step be?",
+        "firstHelp": "For example: instead of “I go for a walk”, “I put my shoes on”. Stopping there counts too."
+      },
+      "plan": {
+        "title": "When and where",
+        "question": "At what time, and in what place?",
+        "placeholder": "For example: tomorrow, after breakfast, in the kitchen.",
+        "obstacle": "What could get in my way? And if it does, what do I do?",
+        "obstaclePlaceholder": "For example: if it rains, I stretch by the window.",
+        "support": "Could someone do it with me, or remind me?",
+        "optional": "(optional)"
+      },
+      "wait": {
+        "title": "It is planned",
+        "text": "Once you have tried, say here how it went.",
+        "back": "You had planned: “{activity}”. Where are you with it?",
+        "longTime": "Good to see you again. You can pick up where you left off, or start afresh.",
+        "keepLater": "I am keeping it for later",
+        "keptLater": "All right. You can change the time you had planned, or leave it as it is.",
+        "change": "I am changing activity"
+      },
+      "do": {
+        "title": "I start",
+        "text": "Now is the time to try. Leave this page open and come back whenever you like.",
+        "done": "Done",
+        "part": "I did part of it",
+        "no": "Not this time"
+      },
+      "notDone": {
+        "text": "This is not a failure: it happens to everyone. You can choose something smaller, another time, or stop here.",
+        "smaller": "Choose something smaller",
+        "later": "Another time",
+        "stop": "Stop here"
+      },
+      "notice": {
+        "title": "What I notice",
+        "did": "You did it. Take a moment to notice what has changed, or not.",
+        "question": "How do you feel now?",
+        "learned": "What do I take from this?",
+        "again": "To do again: keep this activity close at hand"
+      },
+      "end": {
+        "title": "My activity",
+        "up": "Something has shifted. This activity may be worth doing again.",
+        "same": "Mood does not always change straight away. The effect often comes with repetition.",
+        "down": "It happens. This activity may not have been the right one today. If things are really not going well, you can find help.",
+        "stopped": "You can try again another day, with this activity or another one.",
+        "help": "Find help"
+      },
+      "review": {
+        "title": "Read my journal again",
+        "text": "Here is what you noted, before and after each activity. What do you notice?",
+        "short": "After a few activities, it will be easier to see what does you good."
+      },
+      "nav": { "stepOf": "Step {n} of {total}", "prev": "Back", "next": "Next", "skip": "Skip", "finish": "See summary", "restart": "Choose another activity", "download": "Download as PDF", "print": "Print", "pdfError": "The PDF could not be created. Use “Print”, then “Save as PDF”." },
+      "pdf": {
+        "title": "Small activities",
+        "date": "Sheet filled in on",
+        "activity": "My activity",
+        "first": "My first step",
+        "plan": "When and where",
+        "obstacle": "If something gets in my way",
+        "support": "With whom, or who reminds me",
+        "before": "My mood before (0 to 10)",
+        "after": "My mood after (0 to 10)",
+        "learned": "What I take from this",
+        "outcome": "Where I am with it",
+        "footer": "Sheet filled in on Ma boussole bien-être; no data has been sent."
+      }
+    },
+    "teen": {
+      "intro": "When things are not going well, you often do less, and then you feel even worse. Here, you choose just one small thing to do. You don't have to feel like it first: sometimes that comes after you have started.",
+      "version": "This is the teen version. You can change it in the Settings.",
+      "mood": { "help": "There is no right answer. It is just to compare afterwards. You can skip this step." },
+      "activity": {
+        "help": "Think of something you like, something you used to like, or something that matters to you.",
+        "families": [
+          { "name": "Something I enjoy", "items": ["I listen to a track I like", "I play a game I like", "I watch a video that makes me laugh", "I draw"] },
+          { "name": "Moving", "items": ["I stretch", "I walk with my music on", "I dance in my room", "I kick a ball around"] },
+          { "name": "Being with someone", "items": ["I send a friend a meme", "I sit in the room where people are", "I ask someone to play a game", "I spend time with an animal"] },
+          { "name": "Taking care of myself", "items": ["I have a shower", "I put on my favourite jumper", "I do my hair", "I get some fresh air"] },
+          { "name": "Getting something done", "items": ["I tidy a corner of my desk", "I open an exercise book and read one page", "I answer a message that is waiting", "I get my things ready for tomorrow"] },
+          { "name": "In hospital or supported housing", "items": ["I go to the shared lounge", "I ask what is on today", "I go out for some air if I can", "I borrow a game or a book"] }
+        ]
+      },
+      "smaller": {
+        "question": "Is it doable, even on a harder day?",
+        "yes": "Yes, that's OK",
+        "first": "What is the very first step?"
+      },
+      "plan": {
+        "question": "When, and where?",
+        "placeholder": "For example: Wednesday, after lunch, in my room.",
+        "obstacle": "What could stop me? And if it does, what do I do?",
+        "obstaclePlaceholder": "For example: if my friend doesn't answer, I listen to a track I like."
+      },
+      "do": { "text": "Your turn to try. Leave the page open and come back whenever you like." },
+      "end": {
+        "up": "Something has shifted. Maybe it is something to do again.",
+        "same": "Mood doesn't always change straight away. It often comes from doing things again.",
+        "down": "It happens. Maybe it wasn't the right activity today. If things are really not OK, you can find help."
+      }
+    },
+    "howItWorks": {
+      "title": "How it works",
+      "description1": "When mood drops, people tend to withdraw. There are then fewer chances to feel enjoyment, connection or satisfaction. Taking up small activities again can loosen this circle. In therapy, this is called behavioural activation."
+    },
+    "when": {
+      "title": "When to use it",
+      "items": ["On days when everything takes effort", "When the days all look the same or feel empty", "After a difficult time, to start again gently", "To prepare for an appointment with a health professional"]
+    },
+    "note": {
+      "title": "Good to know",
+      "text": "With unusual energy, lots of projects and very little need for sleep, it is better to talk to a health professional before adding activities."
+    },
+    "tips": {
+      "title": "Tips",
+      "small": { "title": "Small and specific", "description": "“I walk for five minutes after my coffee” is easier to start than “I take up sport again”." },
+      "mixed": { "title": "Enjoyment, but not only", "description": "A useful or shared activity can do good too." },
+      "repeat": { "title": "Do it again", "description": "A single activity sometimes changes little; repetition is what counts." }
+    },
+    "science": {
+      "title": "What the studies say",
+      "description": "The studies look at behavioural activation, a fuller programme than this tool, often with support. This tool itself has not been evaluated.",
+      "bottomLine": "taking up small activities again can help when mood is low. The effect is clearer with support.",
+      "research": {
+        "synthesis": {
+          "title": "In people with depression",
+          "type": "Review of 105 trials, 2026",
+          "who": "13,933 people with depression.",
+          "what": "Behavioural activation, mostly compared with no programme.",
+          "result": "Depression decreases, with an effect still visible at 12 months. There is also an effect, though smaller, when people follow the programme on their own or in an institution.",
+          "caution": "Results vary from one trial to another.",
+          "url": "https://doi.org/10.1016/j.cpr.2026.102783"
+        },
+        "cochrane": {
+          "title": "Compared with usual care and CBT",
+          "type": "Cochrane review, 2020",
+          "who": "5,495 adults in 53 studies, not in hospital.",
+          "result": "More effective than usual care in the short term, with no clear difference from cognitive behavioural therapy (CBT).",
+          "caution": "Moderate certainty at best.",
+          "url": "https://doi.org/10.1002/14651858.CD013305.pub2"
+        },
+        "teens": {
+          "title": "In adolescents",
+          "type": "Review of 11 trials, 2026",
+          "who": "572 young people with depression or depressive symptoms.",
+          "result": "Depressive symptoms decrease, especially when they are mild.",
+          "caution": "Few participants, and a smaller effect when depression is severe.",
+          "url": "https://doi.org/10.1016/j.jaac.2025.12.019"
+        }
+      }
+    }
+  }
+}

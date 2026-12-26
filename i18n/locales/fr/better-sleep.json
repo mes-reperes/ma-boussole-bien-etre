@@ -1,0 +1,257 @@
+{
+  "betterSleep": {
+    "adult": {
+      "intro": "On ne peut pas se forcer à dormir, mais on peut aider le sommeil à venir. Choisissez ce qui vous serait utile maintenant.",
+      "privacy": "Vos réponses restent sur cet appareil, et seulement si vous choisissez de les garder dans votre carnet. Sinon, elles s'effacent quand vous quittez la page.",
+      "privacyNoNotebook": "Rien n'est enregistré : vos réponses s'effacent quand vous quittez la page.",
+      "privacyTablet": "Rien n'est enregistré sur cette tablette : vos réponses s'effacent quand vous quittez la page.",
+      "version": "Une version ado existe aussi : elle se choisit dans les Réglages.",
+      "entries": {
+        "night": "Je n'arrive pas à dormir, là, maintenant",
+        "evening": "Je prépare ma soirée",
+        "day": "Je change une chose dans mes journées"
+      },
+      "ongoing": "En cours : {change}",
+      "back": "Retour",
+      "night": {
+        "title": "Je n'arrive pas à dormir",
+        "opening": "Une mauvaise nuit est pénible, mais elle finit par passer. Se reposer sans dormir, c'est déjà se reposer un peu.",
+        "question": "Qu'est-ce qui vous garde éveillé·e ?",
+        "reasons": {
+          "thoughts": { "name": "Mes pensées tournent", "text": "Notez-les en quelques mots, sur papier ou ici. Elles n'ont pas besoin d'être réglées cette nuit. Ensuite, vous pouvez essayer les feuilles sur la rivière." },
+          "body": { "name": "Mon corps est tendu", "text": "Vous pouvez essayer le scan corporel, la relaxation musculaire ou la respiration guidée." },
+          "fear": { "name": "J'ai peur ou je me sens mal", "text": "Essayez l'ancrage 5-4-3-2-1. Vous pouvez aussi parler à quelqu'un, même la nuit." },
+          "noise": { "name": "Il y a du bruit, ou trop de silence", "text": "Vous pouvez écouter un son de la nature, à faible volume, avec un arrêt automatique." },
+          "awake": { "name": "Je suis juste bien réveillé·e", "text": "Si vous ne dormez pas depuis un bon moment (une vingtaine de minutes, sans regarder l'heure), levez-vous doucement. Faites quelque chose de calme, avec peu de lumière. Retournez au lit quand le sommeil revient." }
+        },
+        "notes": "Mes pensées, en quelques mots",
+        "notKept": "Ce que vous écrivez ici s'efface quand vous fermez cet écran.",
+        "keep": "Garder dans mon carnet",
+        "kept": "Gardé dans votre carnet.",
+        "ward": "À l'hôpital ou en foyer, vous pouvez aussi prévenir l'équipe de nuit que vous ne dormez pas.",
+        "phone": "Vous pouvez poser le téléphone maintenant.",
+        "goodNight": "Bonne nuit, quelle qu'elle soit.",
+        "help": "Trouver de l'aide",
+        "crisis": "Si vous pensez à mourir ou à vous faire du mal, appelez le 3114, gratuit, 24 h/24.",
+        "close": "Fermer"
+      },
+      "evening": {
+        "title": "Je prépare ma soirée",
+        "text": "Un petit rituel, toujours le même, aide le corps à comprendre que la journée se termine. Deux ou trois gestes suffisent.",
+        "question": "Qu'est-ce qui m'aide à ralentir le soir ?",
+        "placeholder": "Avec mes mots",
+        "add": "Ajouter",
+        "examples": "Exemples",
+        "hideExamples": "Masquer les exemples",
+        "items": ["Je baisse les lumières", "Je prends une douche tiède", "Je lis quelques pages", "J'écoute de la musique douce", "Je bois une tisane", "Je prépare mes affaires de demain", "Je fais un exercice de Ma boussole"],
+        "result": "Mon rituel du soir",
+        "up": "Monter : {item}",
+        "remove": "Retirer : {item}",
+        "todoTitle": "Vider sa tête",
+        "optional": "(facultatif)",
+        "todoText": "Prenez cinq minutes pour noter ce que vous avez à faire demain et les jours suivants, le plus précisément possible. C'est posé, vous n'avez plus à le retenir.",
+        "todoLabel": "Ce que j'ai à faire",
+        "todoNote": "Cette liste ne va pas dans le carnet. Vous pouvez la retrouver dans le PDF."
+      },
+      "day": {
+        "title": "Je change une chose dans mes journées",
+        "text": "Choisissez une seule chose à essayer pendant une à deux semaines.",
+        "cards": {
+          "wake": { "name": "Mon heure de lever", "text": "Se lever à peu près à la même heure chaque jour aide l'horloge du corps à se régler, même après une mauvaise nuit." },
+          "light": { "name": "La lumière du jour", "text": "Sortir ou se mettre près d'une fenêtre le matin aide le corps à distinguer le jour de la nuit." },
+          "bed": { "name": "Mon lit, pour dormir", "text": "Aller au lit quand le sommeil est là. Dans la journée, s'installer ailleurs si c'est possible." },
+          "caffeine": { "name": "Le café et les excitants", "text": "Le café, le thé, le cola et les boissons énergisantes agissent pendant des heures. Essayer sans, à partir du milieu d'après-midi, permet de voir la différence." },
+          "screens": { "name": "Les écrans le soir", "text": "La lumière et les contenus prenants tiennent éveillé·e. On peut baisser la luminosité, couper les notifications, ou poser l'écran un peu avant de dormir." },
+          "nap": { "name": "La sieste", "text": "Si une sieste fait du bien, une vingtaine de minutes en début d'après-midi gêne moins la nuit." },
+          "substances": { "name": "L'alcool et le cannabis", "text": "Ils peuvent aider à s'endormir, mais le sommeil est souvent moins réparateur. À terme, ils peuvent aggraver les troubles du sommeil et favoriser des symptômes dépressifs. En parler avec un·e soignant·e peut aider, sans jugement." }
+        },
+        "trying": "J'essaie : « {change} », pendant une à deux semaines.",
+        "since": "Commencé le {date}",
+        "track": "Pour noter vos matins et faire le bilan, gardez cet essai dans votre carnet.",
+        "other": "Choisir autre chose"
+      },
+      "morning": {
+        "title": "Ma note du matin",
+        "rest": "Comment vous sentez-vous ce matin ?",
+        "restOptions": { "rested": "Reposé·e", "between": "Entre les deux", "tired": "Fatigué·e" },
+        "tried": "Avez-vous essayé hier ?",
+        "triedOptions": { "yes": "Oui", "some": "Un peu", "no": "Pas hier" },
+        "note": "Quelque chose à retenir ?",
+        "add": "Ajouter ma note",
+        "skipDays": "Vous pouvez sauter des jours. Quelques notes suffisent.",
+        "today": "Votre note de ce matin est ajoutée.",
+        "list": "Mes matins"
+      },
+      "review": {
+        "title": "Le bilan",
+        "over": "Les deux semaines sont passées.",
+        "notes": "Voici vos notes.",
+        "question": "Est-ce que ce changement vous aide ?",
+        "keep": "Je le garde",
+        "other": "J'essaie autre chose",
+        "stop": "Je m'arrête là",
+        "difficult": "Si les nuits restent difficiles, ces notes peuvent servir à en parler à votre médecin ou à votre équipe."
+      },
+      "talk": {
+        "title": "En parler à un·e soignant·e",
+        "items": [
+          { "when": "Le sommeil est difficile depuis plusieurs semaines", "text": "Des traitements sans médicament existent et fonctionnent bien. Parlez-en à votre médecin ou à votre équipe." },
+          { "when": "Je dors très peu et je me sens plein·e d'énergie", "text": "C'est important à signaler rapidement à votre équipe ou à votre médecin." },
+          { "when": "Je fais souvent des cauchemars, ou je revis un événement", "text": "Cela se soigne. Vous pouvez en parler, à votre rythme." },
+          { "when": "On me dit que je ronfle fort ou que j'arrête de respirer", "text": "Un examen du sommeil peut être utile." },
+          { "when": "Je prends un traitement", "text": "Ne changez pas et n'arrêtez pas un traitement seul·e, même s'il semble gêner le sommeil : parlez-en d'abord." }
+        ]
+      },
+      "nav": { "download": "Télécharger en PDF", "print": "Imprimer", "pdfError": "Le PDF n'a pas pu être créé. Utilisez « Imprimer », puis « Enregistrer au format PDF »." },
+      "pdf": {
+        "title": "Mieux dormir",
+        "date": "Fiche remplie le",
+        "ritual": "Mon rituel du soir",
+        "todo": "Ce que j'ai à faire",
+        "change": "Ce que j'essaie, pendant une à deux semaines",
+        "mornings": "Mes matins",
+        "footer": "Fiche remplie sur Ma boussole bien-être ; aucune donnée n'a été transmise."
+      }
+    },
+    "teen": {
+      "intro": "On ne peut pas se forcer à dormir, mais on peut aider le sommeil à venir. Choisis ce qui t'aiderait maintenant.",
+      "privacy": "Tes réponses restent sur cet appareil, et seulement si tu choisis de les garder dans ton carnet. Sinon, elles s'effacent quand tu quittes la page.",
+      "privacyNoNotebook": "Rien n'est enregistré : tes réponses s'effacent quand tu quittes la page.",
+      "privacyTablet": "Rien n'est enregistré sur cette tablette : tes réponses s'effacent quand tu quittes la page.",
+      "version": "C'est la version ado. Tu peux changer dans les Réglages.",
+      "night": {
+        "opening": "Une mauvaise nuit, c'est pénible, mais ça finit par passer. Te reposer sans dormir, c'est déjà te reposer un peu.",
+        "question": "Qu'est-ce qui te garde éveillé·e ?",
+        "reasons": {
+          "thoughts": { "text": "Écris-les en quelques mots, sur papier ou ici. Tu n'as pas à les régler cette nuit. Ensuite, tu peux essayer les feuilles sur la rivière." },
+          "body": { "text": "Tu peux essayer le scan corporel, la relaxation musculaire ou la respiration guidée." },
+          "fear": { "text": "Essaie l'ancrage 5-4-3-2-1. Tu peux aussi parler à quelqu'un, même la nuit." },
+          "noise": { "text": "Tu peux écouter un son de la nature, pas trop fort, avec un arrêt automatique." },
+          "awake": { "text": "Si tu ne dors pas depuis un bon moment (une vingtaine de minutes, sans regarder l'heure), lève-toi doucement. Fais un truc calme, avec peu de lumière. Retourne au lit quand le sommeil revient." }
+        },
+        "notKept": "Ce que tu écris ici s'efface quand tu fermes cet écran.",
+        "kept": "Gardé dans ton carnet.",
+        "ward": "À l'hôpital ou en foyer, tu peux aussi dire à l'équipe de nuit que tu ne dors pas.",
+        "phone": "Tu peux poser ton téléphone maintenant.",
+        "goodNight": "Bonne nuit, même si elle n'est pas parfaite.",
+        "crisis": "Si tu penses à mourir ou à te faire du mal, appelle le 3114, gratuit, 24 h/24."
+      },
+      "evening": {
+        "text": "Un petit rituel, toujours le même, aide ton corps à comprendre que la journée se termine. Deux ou trois gestes suffisent.",
+        "items": ["Je baisse les lumières", "Je prends une douche", "Je lis un livre", "J'écoute une playlist calme", "Je dessine", "Je prépare mes affaires de demain", "Je mets mon téléphone à charger loin du lit"],
+        "todoText": "Prends cinq minutes pour noter ce que tu as à faire demain et les jours suivants, le plus précisément possible. C'est posé, tu n'as plus à le retenir.",
+        "todoNote": "Cette liste ne va pas dans le carnet. Tu peux la retrouver dans le PDF."
+      },
+      "day": {
+        "text": "Choisis une seule chose à essayer pendant une à deux semaines.",
+        "cards": {
+          "wake": { "text": "À l'adolescence, l'horloge du corps se décale : avoir sommeil plus tard est normal, ce n'est pas de la paresse. Le week-end, garder un lever pas trop éloigné de celui de la semaine (deux heures d'écart au plus) aide à ne pas la décaler davantage." },
+          "light": { "text": "Sortir ou te mettre près d'une fenêtre le matin aide ton corps à distinguer le jour de la nuit." },
+          "bed": { "text": "Aller au lit quand le sommeil est là. Si ta chambre sert à tout, tu peux garder un coin, une chaise ou un coussin pour le reste." },
+          "caffeine": { "text": "Les boissons énergisantes, le cola et le café agissent pendant des heures. Essayer sans, à partir du milieu d'après-midi, permet de voir la différence." },
+          "screens": { "text": "La lumière, les messages et les vidéos qui s'enchaînent tiennent éveillé·e. Tu peux couper les notifications, baisser la luminosité ou poser ton téléphone un peu avant de dormir." },
+          "nap": { "text": "Si une sieste te fait du bien, une vingtaine de minutes en début d'après-midi gêne moins la nuit." },
+          "substances": { "text": "Ils peuvent donner l'impression d'aider à s'endormir, mais le sommeil est souvent moins réparateur. À terme, ils peuvent aggraver les problèmes de sommeil et favoriser des symptômes dépressifs. Tu peux en parler avec un·e soignant·e, sans être jugé·e." }
+        },
+        "track": "Pour noter tes matins et faire le bilan, garde cet essai dans ton carnet."
+      },
+      "morning": {
+        "rest": "Comment tu te sens ce matin ?",
+        "tried": "Tu as essayé hier ?",
+        "note": "Un truc à retenir ?",
+        "skipDays": "Tu peux sauter des jours. Quelques notes suffisent.",
+        "today": "Ta note de ce matin est ajoutée."
+      },
+      "review": {
+        "notes": "Voici tes notes.",
+        "question": "Est-ce que ce changement t'aide ?",
+        "difficult": "Si les nuits restent difficiles, ces notes peuvent t'aider à en parler à un·e soignant·e ou à un adulte de confiance."
+      },
+      "talk": {
+        "items": [
+          { "when": "Le sommeil est difficile depuis plusieurs semaines", "text": "Il existe des solutions qui marchent bien, sans médicament. Parles-en à un·e médecin, à l'infirmier·ère scolaire ou à un adulte de confiance." },
+          { "when": "Je dors très peu et je me sens plein·e d'énergie", "text": "C'est important d'en parler vite à ton équipe, à un·e médecin ou à un adulte de confiance." },
+          { "when": "Je fais souvent des cauchemars, ou je revis un événement", "text": "Ça se soigne. Tu peux en parler, à ton rythme." },
+          { "when": "On me dit que je ronfle fort ou que j'arrête de respirer", "text": "Un examen du sommeil peut être utile." },
+          { "when": "Je prends un traitement", "text": "Ne change pas et n'arrête pas un traitement seul·e, même s'il semble gêner ton sommeil : parles-en d'abord." }
+        ]
+      }
+    },
+    "howItWorks": {
+      "title": "Comment ça marche",
+      "description1": "Après plusieurs mauvaises nuits, on se met souvent à redouter le coucher et à rester longtemps au lit sans dormir. Le lit devient alors un lieu d'attente et de tension. Les repères proposés ici viennent des thérapies cognitives et comportementales de l'insomnie : ils aident à associer de nouveau le lit au sommeil."
+    },
+    "note": {
+      "title": "Ce que cet outil ne fait pas",
+      "text": "Certaines thérapies réduisent aussi le temps passé au lit. Cette méthode n'est pas proposée ici : manquer de sommeil peut aggraver certains troubles, par exemple un trouble bipolaire. Elle se fait avec un·e soignant·e."
+    },
+    "tips": {
+      "title": "Conseils",
+      "one": { "title": "Une chose à la fois", "description": "Tout changer d'un coup est difficile, et on ne sait plus ce qui aide." },
+      "clock": { "title": "Sans regarder l'heure", "description": "Compter les heures qui restent tient éveillé·e." },
+      "time": { "title": "Laisser du temps", "description": "Les effets se voient souvent après une à deux semaines, pas après une nuit." }
+    },
+    "science": {
+      "title": "Ce que disent les études",
+      "description": "Les études portent sur des thérapies cognitives et comportementales (TCC) de l'insomnie, plus complètes que cet outil. Cet outil lui-même n'a pas été évalué.",
+      "bottomLine": "les méthodes sans médicament sont efficaces contre l'insomnie, aussi chez les personnes qui ont un trouble psychique. Elles sont plus complètes avec un·e soignant·e.",
+      "research": {
+        "guideline": {
+          "title": "Le premier traitement conseillé",
+          "type": "Recommandations européennes, 2023",
+          "who": "Adultes de tout âge ayant une insomnie chronique, y compris avec d'autres maladies.",
+          "result": "La TCC de l'insomnie est conseillée en premier, en personne ou en ligne.",
+          "url": "https://doi.org/10.1111/jsr.14035"
+        },
+        "disorders": {
+          "title": "Avec un trouble psychique",
+          "type": "Synthèse d'essais, 2022",
+          "who": "Des personnes ayant une insomnie et, par exemple, une dépression, un stress post-traumatique, une dépendance à l'alcool, une psychose ou un trouble bipolaire.",
+          "result": "Le sommeil s'améliore nettement.",
+          "caution": "L'effet sur les autres symptômes n'est pas démontré en cas de psychose ou de trouble bipolaire.",
+          "url": "https://doi.org/10.1016/j.smrv.2022.101597"
+        },
+        "young": {
+          "title": "Chez les 10-24 ans",
+          "type": "Synthèse de 18 essais, 2025",
+          "who": "13 296 jeunes, avec des programmes numériques.",
+          "result": "Les TCC numériques réduisent l'insomnie et améliorent un peu la qualité du sommeil.",
+          "caution": "Les programmes de simples conseils ont des effets inégaux.",
+          "url": "https://doi.org/10.1038/s41746-025-02152-6"
+        },
+        "writing": {
+          "title": "Écrire avant de dormir",
+          "type": "Essai, 2018",
+          "who": "57 jeunes adultes en bonne santé.",
+          "what": "Noter pendant 5 minutes ses tâches à venir, ou celles déjà faites.",
+          "result": "Les personnes qui notaient leurs tâches à venir s'endormaient plus vite.",
+          "caution": "Une seule nuit, en laboratoire.",
+          "url": "https://doi.org/10.1037/xge0000374"
+        },
+        "substances": {
+          "title": "Alcool, cannabis et sommeil",
+          "type": "Revue, 2016",
+          "who": "Des études sur la consommation ponctuelle et régulière.",
+          "result": "L'alcool et le cannabis sont associés à des anomalies du sommeil, pendant la consommation et à l'arrêt.",
+          "url": "https://doi.org/10.1186/s13722-016-0056-7"
+        },
+        "depression": {
+          "title": "Cannabis et dépression",
+          "type": "Synthèse de 11 études, 2019",
+          "who": "23 317 personnes suivies de l'adolescence à l'âge adulte.",
+          "result": "Le risque de dépression est un peu plus élevé chez les jeunes qui ont consommé du cannabis.",
+          "caution": "Pour une personne donnée, le risque reste faible à modéré.",
+          "url": "https://doi.org/10.1001/jamapsychiatry.2018.4500"
+        },
+        "alcohol": {
+          "title": "Alcool et dépression",
+          "type": "Synthèse, 2011",
+          "who": "Des études sur les problèmes d'alcool et la dépression.",
+          "result": "Les deux vont souvent ensemble. Pour les auteurs, les problèmes d'alcool augmentent probablement le risque de dépression.",
+          "caution": "Il s'agit de problèmes d'alcool, pas d'une consommation occasionnelle.",
+          "url": "https://doi.org/10.1111/j.1360-0443.2010.03351.x"
+        }
+      }
+    }
+  }
+}

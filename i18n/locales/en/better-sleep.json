@@ -1,0 +1,225 @@
+{
+  "betterSleep": {
+    "adult": {
+      "intro": "You cannot force yourself to sleep, but you can help sleep to come. Choose what would be useful to you now.",
+      "privacy": "Your answers stay on this device, and only if you choose to keep them in your journal. Otherwise, they are erased when you leave the page.",
+      "privacyNoNotebook": "Nothing is saved: your answers are erased when you leave the page.",
+      "privacyTablet": "Nothing is saved on this tablet: your answers are erased when you leave the page.",
+      "version": "There is also a version for teens: you can choose it in the Settings.",
+      "entries": {
+        "night": "I can't sleep, right now",
+        "evening": "I prepare my evening",
+        "day": "I change one thing in my days"
+      },
+      "ongoing": "In progress: {change}",
+      "back": "Back",
+      "night": {
+        "title": "I can't sleep",
+        "opening": "A bad night is hard, but it does pass. Resting without sleeping is already some rest.",
+        "question": "What is keeping you awake?",
+        "reasons": {
+          "thoughts": { "name": "My thoughts are racing", "text": "Write them down in a few words, on paper or here. They don't have to be solved tonight. Then you can try Leaves on a Stream." },
+          "body": { "name": "My body is tense", "text": "You can try the body scan, muscle relaxation or guided breathing." },
+          "fear": { "name": "I am scared or I feel unwell", "text": "Try 5-4-3-2-1 grounding. You can also talk to someone, even at night." },
+          "noise": { "name": "It is noisy, or too quiet", "text": "You can listen to a nature sound, at low volume, which stops by itself." },
+          "awake": { "name": "I am simply wide awake", "text": "If you have been awake for a good while (about twenty minutes, without checking the time), get up slowly. Do something calm, in low light. Go back to bed when you feel sleepy again." }
+        },
+        "notes": "My thoughts, in a few words",
+        "notKept": "What you write here is erased when you close this screen.",
+        "keep": "Keep in my journal",
+        "kept": "Kept in your journal.",
+        "ward": "In hospital or supported housing, you can also tell the night staff that you are not sleeping.",
+        "phone": "You can put your phone down now.",
+        "goodNight": "Good night, however it goes.",
+        "help": "Find help",
+        "crisis": "If you are thinking about dying or hurting yourself, call 3114 in France, free, 24/7. Elsewhere, call your local emergency number.",
+        "close": "Close"
+      },
+      "evening": {
+        "title": "I prepare my evening",
+        "text": "A small ritual, always the same, helps the body understand that the day is ending. Two or three things are enough.",
+        "question": "What helps me slow down in the evening?",
+        "placeholder": "In my own words",
+        "add": "Add",
+        "examples": "Examples",
+        "hideExamples": "Hide the examples",
+        "items": ["I dim the lights", "I have a warm shower", "I read a few pages", "I listen to soft music", "I have a herbal tea", "I get my things ready for tomorrow", "I do a Ma boussole exercise"],
+        "result": "My evening ritual",
+        "up": "Move up: {item}",
+        "remove": "Remove: {item}",
+        "todoTitle": "Clearing my head",
+        "optional": "(optional)",
+        "todoText": "Take five minutes to write down what you have to do tomorrow and over the next few days, as precisely as you can. It is written down, so you no longer have to hold it in mind.",
+        "todoLabel": "What I have to do",
+        "todoNote": "This list does not go into the journal. You can find it in the PDF."
+      },
+      "day": {
+        "title": "I change one thing in my days",
+        "text": "Choose just one thing to try for one to two weeks.",
+        "cards": {
+          "wake": { "name": "My wake-up time", "text": "Getting up at about the same time every day helps the body clock to settle, even after a bad night." },
+          "light": { "name": "Daylight", "text": "Going out or sitting by a window in the morning helps the body tell day from night." },
+          "bed": { "name": "My bed, for sleeping", "text": "Going to bed when sleep is there. During the day, settling somewhere else if possible." },
+          "caffeine": { "name": "Coffee and stimulants", "text": "Coffee, tea, cola and energy drinks act for hours. Trying without them from mid-afternoon shows whether it makes a difference." },
+          "screens": { "name": "Screens in the evening", "text": "Light and absorbing content keep you awake. You can lower the brightness, turn off notifications, or put the screen down a little before sleeping." },
+          "nap": { "name": "Naps", "text": "If a nap does you good, about twenty minutes in the early afternoon disturbs the night less." },
+          "substances": { "name": "Alcohol and cannabis", "text": "They can help you fall asleep, but sleep is often less restful. Over time, they can make sleep problems worse and contribute to depressive symptoms. Talking about it with a health professional can help, without judgement." }
+        },
+        "trying": "I am trying: “{change}”, for one to two weeks.",
+        "since": "Started on {date}",
+        "track": "To note your mornings and look back on them, keep this trial in your journal.",
+        "other": "Choose something else"
+      },
+      "morning": {
+        "title": "My morning note",
+        "rest": "How do you feel this morning?",
+        "restOptions": { "rested": "Rested", "between": "In between", "tired": "Tired" },
+        "tried": "Did you try yesterday?",
+        "triedOptions": { "yes": "Yes", "some": "A little", "no": "Not yesterday" },
+        "note": "Anything to remember?",
+        "add": "Add my note",
+        "skipDays": "You can skip days. A few notes are enough.",
+        "today": "Your note for this morning has been added.",
+        "list": "My mornings"
+      },
+      "review": {
+        "title": "Looking back",
+        "over": "The two weeks are over.",
+        "notes": "Here are your notes.",
+        "question": "Is this change helping you?",
+        "keep": "I am keeping it",
+        "other": "I am trying something else",
+        "stop": "I am stopping here",
+        "difficult": "If nights are still difficult, these notes can help you talk about it with your doctor or care team."
+      },
+      "talk": {
+        "title": "Talking to a health professional",
+        "items": [
+          { "when": "Sleep has been difficult for several weeks", "text": "There are treatments without medication, and they work well. Talk to your doctor or care team." },
+          { "when": "I sleep very little and feel full of energy", "text": "It is important to tell your care team or doctor quickly." },
+          { "when": "I often have nightmares, or I relive an event", "text": "This can be treated. You can talk about it, at your own pace." },
+          { "when": "I am told that I snore loudly or stop breathing", "text": "A sleep test may be useful." },
+          { "when": "I take medication", "text": "Do not change or stop a treatment on your own, even if it seems to disturb your sleep: talk about it first." }
+        ]
+      },
+      "nav": { "download": "Download as PDF", "print": "Print", "pdfError": "The PDF could not be created. Use “Print”, then “Save as PDF”." },
+      "pdf": {
+        "title": "Sleeping better",
+        "date": "Sheet filled in on",
+        "ritual": "My evening ritual",
+        "todo": "What I have to do",
+        "change": "What I am trying, for one to two weeks",
+        "mornings": "My mornings",
+        "footer": "Sheet filled in on Ma boussole bien-être; no data has been sent."
+      }
+    },
+    "teen": {
+      "intro": "You can't force yourself to sleep, but you can help sleep to come. Choose what would help you now.",
+      "version": "This is the teen version. You can change it in the Settings.",
+      "night": {
+        "opening": "A bad night is rough, but it does pass. Resting without sleeping is already some rest.",
+        "goodNight": "Good night, even if it isn't a perfect one."
+      },
+      "evening": {
+        "text": "A small ritual, always the same, helps your body understand that the day is ending. Two or three things are enough.",
+        "items": ["I dim the lights", "I have a shower", "I read a book", "I listen to a calm playlist", "I draw", "I get my things ready for tomorrow", "I charge my phone away from my bed"]
+      },
+      "day": {
+        "cards": {
+          "wake": { "text": "In your teens, the body clock shifts: feeling sleepy later is normal, it isn't laziness. At weekends, getting up not too far from your weekday time (two hours at most) helps stop it shifting further." },
+          "light": { "text": "Going out or sitting by a window in the morning helps your body tell day from night." },
+          "bed": { "text": "Going to bed when sleep is there. If you use your room for everything, you can keep a corner, a chair or a cushion for the rest." },
+          "caffeine": { "text": "Energy drinks, cola and coffee act for hours. Trying without them from mid-afternoon shows whether it makes a difference." },
+          "screens": { "text": "Light, messages and videos that keep playing hold you awake. You can turn off notifications, lower the brightness or put your phone down a little before sleeping." },
+          "substances": { "text": "They can seem to help you fall asleep, but sleep is often less restful. Over time, they can make sleep problems worse and contribute to depressive symptoms. You can talk about it with a health professional, without being judged." }
+        }
+      },
+      "review": { "difficult": "If nights are still difficult, these notes can help you talk about it with a health professional or an adult you trust." },
+      "talk": {
+        "items": [
+          { "when": "Sleep has been difficult for several weeks", "text": "There are things that work well, without medication. Talk to a doctor, the school nurse or an adult you trust." },
+          { "when": "I sleep very little and feel full of energy", "text": "It is important to tell your care team, a doctor or an adult you trust quickly." },
+          { "when": "I often have nightmares, or I relive an event", "text": "This can be treated. You can talk about it, at your own pace." },
+          { "when": "I am told that I snore loudly or stop breathing", "text": "A sleep test may be useful." },
+          { "when": "I take medication", "text": "Don't change or stop a treatment on your own, even if it seems to disturb your sleep: talk about it first." }
+        ]
+      }
+    },
+    "howItWorks": {
+      "title": "How it works",
+      "description1": "After several bad nights, people often start to dread bedtime and spend a long time in bed without sleeping. The bed then becomes a place of waiting and tension. The pointers given here come from cognitive behavioural therapy for insomnia: they help to link the bed with sleep again."
+    },
+    "note": {
+      "title": "What this tool does not do",
+      "text": "Some therapies also reduce the time spent in bed. That method is not offered here: lack of sleep can make some conditions worse, such as bipolar disorder. It is done with a health professional."
+    },
+    "tips": {
+      "title": "Tips",
+      "one": { "title": "One thing at a time", "description": "Changing everything at once is hard, and it is then unclear what helps." },
+      "clock": { "title": "Without checking the time", "description": "Counting the hours left keeps you awake." },
+      "time": { "title": "Give it time", "description": "Effects often show after one to two weeks, not after one night." }
+    },
+    "science": {
+      "title": "What the studies say",
+      "description": "The studies look at cognitive behavioural therapy (CBT) for insomnia, which is fuller than this tool. This tool itself has not been evaluated.",
+      "bottomLine": "methods without medication work for insomnia, including for people with a mental health condition. They are more complete with a health professional.",
+      "research": {
+        "guideline": {
+          "title": "The first treatment recommended",
+          "type": "European guideline, 2023",
+          "who": "Adults of any age with chronic insomnia, including those with other conditions.",
+          "result": "CBT for insomnia is recommended first, in person or online.",
+          "url": "https://doi.org/10.1111/jsr.14035"
+        },
+        "disorders": {
+          "title": "With a mental health condition",
+          "type": "Review of trials, 2022",
+          "who": "People with insomnia and, for example, depression, post-traumatic stress, alcohol dependence, psychosis or bipolar disorder.",
+          "result": "Sleep clearly improves.",
+          "caution": "The effect on other symptoms is not proven for psychosis or bipolar disorder.",
+          "url": "https://doi.org/10.1016/j.smrv.2022.101597"
+        },
+        "young": {
+          "title": "In people aged 10 to 24",
+          "type": "Review of 18 trials, 2025",
+          "who": "13,296 young people, with digital programmes.",
+          "result": "Digital CBT reduces insomnia and slightly improves sleep quality.",
+          "caution": "Programmes that only give advice have mixed effects.",
+          "url": "https://doi.org/10.1038/s41746-025-02152-6"
+        },
+        "writing": {
+          "title": "Writing before sleep",
+          "type": "Trial, 2018",
+          "who": "57 healthy young adults.",
+          "what": "Writing for 5 minutes about upcoming tasks, or about tasks already done.",
+          "result": "People who wrote about upcoming tasks fell asleep faster.",
+          "caution": "A single night, in a laboratory.",
+          "url": "https://doi.org/10.1037/xge0000374"
+        },
+        "substances": {
+          "title": "Alcohol, cannabis and sleep",
+          "type": "Review, 2016",
+          "who": "Studies on occasional and regular use.",
+          "result": "Alcohol and cannabis are associated with sleep abnormalities, during use and when stopping.",
+          "url": "https://doi.org/10.1186/s13722-016-0056-7"
+        },
+        "depression": {
+          "title": "Cannabis and depression",
+          "type": "Review of 11 studies, 2019",
+          "who": "23,317 people followed from adolescence to adulthood.",
+          "result": "The risk of depression is slightly higher in young people who have used cannabis.",
+          "caution": "For any one person, the risk remains low to moderate.",
+          "url": "https://doi.org/10.1001/jamapsychiatry.2018.4500"
+        },
+        "alcohol": {
+          "title": "Alcohol and depression",
+          "type": "Review, 2011",
+          "who": "Studies on alcohol problems and depression.",
+          "result": "The two often go together. According to the authors, alcohol problems probably increase the risk of depression.",
+          "caution": "This is about alcohol problems, not occasional drinking.",
+          "url": "https://doi.org/10.1111/j.1360-0443.2010.03351.x"
+        }
+      }
+    }
+  }
+}

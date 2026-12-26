@@ -24,7 +24,7 @@
               <li v-for="e in unfinished" :key="e.id" class="flex flex-wrap items-center justify-between gap-3 border-l-4 border-amber-500 pl-3">
                 <div class="min-w-0">
                   <p class="font-medium text-gray-800 dark:text-slate-100">{{ sheetName(e) }}</p>
-                  <p class="break-words text-sm text-gray-600 dark:text-slate-300">{{ day(e.created) }} · {{ e.type === 'worry-time' ? worrySummary(e) : $t('carnet.resume.step', { n: e.data.step }) }}</p>
+                  <p class="break-words text-sm text-gray-600 dark:text-slate-300">{{ day(e.created) }} · {{ e.type === 'thought-record' ? $t('carnet.resume.step', { n: e.data.step }) : summary(e) }}</p>
                 </div>
                 <NuxtLink :to="sheetLink(e)" class="bg-blue-700 px-4 py-2 font-medium text-white hover:bg-blue-800">{{ $t('carnet.resume.button') }}</NuxtLink>
               </li>
@@ -110,6 +110,8 @@ const FILTERS = ['all', 'activity', 'note', 'sheet']
 const SHEETS = {
   'thought-record': { path: '/thought-record', name: 'techniques.thoughtRecord.name' },
   'worry-time': { path: '/worry-time', name: 'techniques.worryTime.name' },
+  'small-activities': { path: '/small-activities', name: 'techniques.smallActivities.name' },
+  'better-sleep': { path: '/better-sleep', name: 'techniques.betterSleep.name' },
 }
 
 const { t, te, locale } = useI18n()
@@ -149,6 +151,13 @@ const sheetName = (e) => t(SHEETS[e.type].name)
 const sheetLink = (e) => ({ path: localePath(SHEETS[e.type].path), query: { carnet: e.id } })
 const worrySummary = (e) =>
   [t('carnet.list.worries', { n: e.data.worries.length }, e.data.worries.length), !e.data.done && e.data.appointment && t('carnet.resume.appointment', { time: e.data.appointment })].filter(Boolean).join(' · ')
+/** Ce qui permet de reconnaître une fiche dans la liste. */
+function summary({ type, data }) {
+  if (type === 'thought-record') return data.thought || data.situation
+  if (type === 'worry-time') return worrySummary({ data })
+  if (type === 'small-activities') return [data.activity, !data.outcome && data.plan].filter(Boolean).join(' · ')
+  return data.kind === 'evening' ? t('betterSleep.adult.evening.result') : data.change && t(`betterSleep.adult.day.cards.${data.change}.name`)
+}
 
 function look(e) {
   if (e.type === 'note') return { icon: 'ph:note-pencil' }
@@ -158,7 +167,7 @@ function look(e) {
     return { icon: tool?.icon || 'ph:check', name: name && te(name) ? t(name) : t('carnet.list.exercise') }
   }
   if (!SHEETS[e.type]) return { icon: 'ph:file', name: t('carnet.list.unknown') }
-  return { icon: 'ph:file-text', name: sheetName(e), detail: e.type === 'worry-time' ? worrySummary(e) : e.data.thought || e.data.situation }
+  return { icon: 'ph:file-text', name: sheetName(e), detail: summary(e) }
 }
 
 async function attempt(task) {

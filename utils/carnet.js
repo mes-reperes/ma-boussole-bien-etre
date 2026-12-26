@@ -16,6 +16,14 @@ const text = (v, max) => (typeof v === 'string' ? v.slice(0, max) : '')
 const list = (v, max) => (Array.isArray(v) ? v.slice(0, max) : [])
 const number = (v, min, max, fallback) => (Number.isFinite(v) ? Math.min(max, Math.max(min, v)) : fallback)
 
+const oneOf = (v, values) => (values.includes(v) ? v : values[0])
+const isDay = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && Number.isFinite(Date.parse(v))
+
+/** Écrans de « Petites activités », et changements proposés dans « Mieux dormir ». */
+export const ACTIVITY_SCREENS = ['activity', 'smaller', 'plan', 'do', 'wait', 'notDone', 'notice', 'end']
+export const SLEEP_CHANGES = ['wake', 'light', 'bed', 'caffeine', 'screens', 'nap', 'substances']
+const mood = (v) => (Number.isInteger(v) && v >= 0 && v <= 10 ? v : null)
+
 /** Nettoyage des données de chaque type d'entrée (un fichier importé n'est pas fiable). */
 export const ENTRY_TYPES = {
   // Exercice fait, noté automatiquement si la personne a laissé l'historique activé
@@ -43,11 +51,37 @@ export const ENTRY_TYPES = {
       .map((w) => ({ text: text(w.text, 200), resolved: w.resolved === true, act: w.act === true, step: text(w.step, 200) }))
       .filter((w) => w.text),
   }),
+  'small-activities': (d) => ({
+    screen: oneOf(d.screen, ACTIVITY_SCREENS),
+    later: d.later === true,
+    activity: text(d.activity, 200),
+    first: text(d.first, 200),
+    plan: text(d.plan, 300),
+    obstacle: text(d.obstacle, 500),
+    support: text(d.support, 200),
+    moodBefore: mood(d.moodBefore),
+    moodAfter: mood(d.moodAfter),
+    outcome: oneOf(d.outcome, ['', 'done', 'partial', 'stopped']), // '' : prévue, pas encore essayée
+    learned: text(d.learned, 800),
+    again: d.again === true,
+  }),
+  // `kind` : rituel du soir, ou changement essayé une à deux semaines avec des notes du matin
+  'better-sleep': (d) => ({
+    kind: oneOf(d.kind, ['evening', 'day']),
+    ritual: list(d.ritual, 20).map((r) => text(r, 200)).filter(Boolean),
+    change: oneOf(d.change, ['', ...SLEEP_CHANGES]),
+    start: isDay(d.start) ? d.start : '',
+    mornings: list(d.mornings, 31)
+      .filter((m) => m && typeof m === 'object' && isDay(m.day))
+      .map((m) => ({ day: m.day, rest: oneOf(m.rest, ['', 'rested', 'between', 'tired']), tried: oneOf(m.tried, ['', 'yes', 'some', 'no']), note: text(m.note, 300) })),
+    review: oneOf(d.review, ['', 'keep', 'other', 'stop']),
+  }),
 }
 
 /** Entrée à reprendre : l'outil n'a pas été mené jusqu'au bout. */
 export const isUnfinished = (e) =>
-  (e.type === 'thought-record' && e.data.step < 7) || (e.type === 'worry-time' && !e.data.done)
+  (e.type === 'thought-record' && e.data.step < 7) || (e.type === 'worry-time' && !e.data.done) ||
+  (e.type === 'small-activities' && !e.data.outcome) || (e.type === 'better-sleep' && !!e.data.change && !e.data.review)
 
 const isoDate = (v) => {
   const time = typeof v === 'string' ? Date.parse(v) : NaN

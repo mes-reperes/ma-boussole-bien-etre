@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { cleanCarnet, cleanEntry, emptyCarnet, isUnfinished, keyFor, mergeCarnets, newEntry, newKey, open, parseEnvelope, seal } from '../utils/carnet.js'
+import { trialToday } from '../utils/sleepTrial.js'
 
 const carnetWith = (...entries) => ({ ...emptyCarnet({ history: true }), entries })
 
@@ -57,4 +58,31 @@ test('à reprendre : fiche en cours, moment d\'inquiétude à venir', () => {
   assert.ok(isUnfinished(newEntry('worry-time', { worries: [{ text: 'a' }] })))
   assert.ok(!isUnfinished(newEntry('worry-time', { worries: [{ text: 'a' }], done: true })))
   assert.ok(!isUnfinished(newEntry('note', { text: 'a' })))
+})
+
+test('petites activités et sommeil : données nettoyées, essai à reprendre jusqu\'au bilan', () => {
+  const activity = (d) => newEntry('small-activities', { activity: 'Je dessine', ...d })
+  assert.deepEqual([activity({ moodBefore: 11 }).data.moodBefore, activity({ moodBefore: 0 }).data.moodBefore, activity({ screen: '<b>' }).data.screen], [null, 0, 'activity'])
+  assert.ok(isUnfinished(activity({ screen: 'wait' })))
+  for (const outcome of ['done', 'partial', 'stopped']) assert.ok(!isUnfinished(activity({ outcome })))
+
+  const sleep = (d) => newEntry('better-sleep', d)
+  const trial = sleep({ kind: 'day', change: 'nap', start: '2026-12-01', mornings: [{ day: '2026-12-02', rest: 'x', note: 'a' }, { day: 'hier' }, null] })
+  assert.deepEqual(trial.data.mornings, [{ day: '2026-12-02', rest: '', tried: '', note: 'a' }])
+  assert.equal(sleep({ kind: 'day', change: 'constructor' }).data.change, '')
+  assert.ok(isUnfinished(trial))
+  assert.ok(!isUnfinished(sleep({ ...trial.data, review: 'keep' })))
+  assert.ok(!isUnfinished(sleep({ kind: 'evening', ritual: ['Je lis'] })))
+})
+
+test('essai de sommeil : une note par matin dès le lendemain, bilan après une semaine, deux semaines au plus', () => {
+  const trial = { start: '2026-12-25', mornings: [{ day: '2026-12-27' }], review: '' }
+  const on = (day) => { const { morning, noted, review, over } = trialToday(trial, day); return [morning, noted, review, over] }
+  assert.deepEqual(on('2026-12-25'), [false, false, false, false])
+  assert.deepEqual(on('2026-12-26'), [true, false, false, false])
+  assert.deepEqual(on('2026-12-27'), [false, true, false, false])
+  assert.deepEqual(on('2027-01-01'), [true, false, true, false])
+  assert.deepEqual(on('2027-01-08'), [true, false, true, false])
+  assert.deepEqual(on('2027-01-09'), [false, false, true, true])
+  assert.equal(trialToday({ ...trial, review: 'keep' }, '2027-01-02').morning, false)
 })
