@@ -25,7 +25,8 @@ SR = 48000
 FRAME = 1152  # échantillons par trame MP3
 FRAME_BYTES = 336  # 112 kbit/s à 48 kHz
 BEGIN, LOOP, END = 200, 2500, 500  # en trames de 24 ms ; mêmes valeurs dans data/natureSounds.js
-LEVEL = -20  # LUFS, le même pour tous les sons
+LEVEL = -20  # LUFS, le même pour tous les sons, sauf ceux de BREEZE
+BREEZE = {"forest": -23}  # vent léger et variable : un peu moins fort, et sans copie décalée (voir breeze)
 DEST = pathlib.Path(__file__).resolve().parents[2] / "public" / "audios" / "nature-sounds"
 
 # nom : [(numéro freesound, auteur·e, niveau, passe-haut en Hz, puis au besoin début et fin en secondes)], et fondu de la boucle en secondes
@@ -63,6 +64,15 @@ def source(folder, number, highpass, start=0, stop=None):
     return x / np.sqrt(np.mean(x**2))
 
 
+def breeze(mono):
+    """Stéréo sans second passage décalé, qui remplirait les moments calmes : un vent léger doit rester variable."""
+    n = int(0.03 * SR)
+    echo = np.random.default_rng(1).standard_normal(n) * np.exp(-np.linspace(0, 5, n))
+    echo /= np.sqrt(np.sum(echo**2))
+    side = 0.5 * np.fft.irfft(np.fft.rfft(mono) * np.fft.rfft(echo, len(mono)), len(mono))
+    return np.stack([mono + side, mono - side], axis=1)
+
+
 def loudness(y):
     with tempfile.NamedTemporaryFile(suffix=".wav") as f:
         sf.write(f.name, y, SR, subtype="FLOAT")
@@ -89,8 +99,8 @@ def build(name, folder):
         # Sources mono : un second passage, décalé de 23 s, donne de l'espace au casque.
         # Pas d'une demi-minute : la boucle semblerait alors deux fois plus courte.
         other = np.roll(mono, 23 * SR)
-        y = np.stack([mono + 0.5 * other, 0.5 * mono + other], axis=1)
-    y *= 10 ** ((LEVEL - loudness(y)) / 20)
+        y = breeze(mono) if name in BREEZE else np.stack([mono + 0.5 * other, 0.5 * mono + other], axis=1)
+    y *= 10 ** ((BREEZE.get(name, LEVEL) - loudness(y)) / 20)
     # Pointes adoucies au-dessus de 0,6, jamais plus de 0,9
     over = np.abs(y) > 0.6
     y[over] = np.sign(y[over]) * (0.6 + 0.3 * np.tanh((np.abs(y[over]) - 0.6) / 0.3))
