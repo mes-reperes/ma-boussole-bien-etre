@@ -1,0 +1,11 @@
+{
+  "stressBall": {
+    "help": "Drag the ball, then throw it.",
+    "bounce": "Bounce strength",
+    "levels": {
+      "soft": "Soft",
+      "medium": "Medium",
+      "strong": "Strong"
+    }
+  }
+}

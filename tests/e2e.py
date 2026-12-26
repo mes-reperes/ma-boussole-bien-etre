@@ -168,6 +168,44 @@ with sync_playwright() as p:
         check(">" not in [t.strip() for t in page.locator("button").all_inner_texts()], "aucun caractère parasite")
         ctx.close()
 
+    # Balle anti-stress : visible sur le fond (3:1 au moins) et force du rebond réglable
+    def luminance(rgb):
+        r, g, b = (v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4 for v in (c / 255 for c in rgb))
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+    for scheme, lang, soft, strong in (("light", "", "Doux", "Fort"), ("dark", "en/", "Soft", "Strong")):
+        ctx = browser.new_context(**phone, service_workers="block", color_scheme=scheme)
+        page = ctx.new_page()
+        seen = watch(page)
+        distances = []
+        for level in (soft, strong):
+            page.goto(f"{BASE}{lang}stress-ball/", wait_until="networkidle")
+            button = page.get_by_role("button", name=level)
+            button.click()
+            check(button.get_attribute("aria-pressed") == "true" and page.locator("main [aria-pressed=true]").count() == 1, f"balle ({scheme}) : rebond « {level} » choisi")
+            page.evaluate("""() => { const b = document.querySelector('.ball'); let last; window.__distance = 0;
+                const step = () => { const m = new DOMMatrix(getComputedStyle(b).transform);
+                    if (last) window.__distance += Math.hypot(m.e - last.e, m.f - last.f);
+                    last = m; requestAnimationFrame(step); }; step(); }""")
+            box = page.locator(".ball").bounding_box()
+            x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+            page.mouse.move(x, y)
+            page.mouse.down()
+            for i in range(1, 9):
+                page.mouse.move(x + 8 * i, y + 3 * i)
+                page.wait_for_timeout(12)
+            page.mouse.up()
+            page.wait_for_timeout(4000)
+            distances.append(round(page.evaluate("window.__distance")))
+        check(distances[1] > 1.5 * distances[0] > 0, f"balle ({scheme}) : le rebond fort va plus loin que le doux {distances}")
+        colors = page.evaluate("""() => { const css = (q) => getComputedStyle(document.querySelector(q));
+            return [css('.ball').backgroundColor, css('main').backgroundColor, css('.stress-ball-container').backgroundImage]; }""")
+        ball, main, image = ([tuple(map(int, c)) for c in re.findall(r"rgb\((\d+), (\d+), (\d+)\)", v)] for v in colors)
+        ratios = [(max(a, b) + 0.05) / (min(a, b) + 0.05) for a in map(luminance, ball) for b in map(luminance, image or main)]
+        check(ratios and min(ratios) >= 3, f"balle ({scheme}) : visible sur le fond {[round(r, 1) for r in ratios]}")
+        check(not seen, f"balle ({scheme}) : sans erreur {seen}")
+        ctx.close()
+
     # Scan corporel : voix, extrait, durée, pause, zone passée, séance jusqu'au bout (sons accélérés 16 fois)
     fast = """const play = HTMLMediaElement.prototype.play;
         HTMLMediaElement.prototype.play = function () { (window.__sons ||= []).push(this.src); this.defaultPlaybackRate = this.playbackRate = window.__lent ? 1 : window.__vitesse || 16; return play.call(this); };"""

@@ -1,0 +1,11 @@
+{
+  "stressBall": {
+    "help": "Faites glisser la balle, puis lancez-la.",
+    "bounce": "Force du rebond",
+    "levels": {
+      "soft": "Doux",
+      "medium": "Moyen",
+      "strong": "Fort"
+    }
+  }
+}
