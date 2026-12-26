@@ -90,7 +90,8 @@
 </template>
 
 <script setup>
-import { MINUTES, VOICES, buildSession, joinSession, silentMp3 } from '~/data/bodyScan'
+import { MINUTES, VOICES, buildSession } from '~/data/bodyScan'
+import { joinSession, silentBlob } from '~/data/joinAudio'
 
 const { locale } = useI18n()
 
@@ -152,7 +153,6 @@ async function playBlob(blob, next) {
   await a.play()
   a.dataset.on = '1'
 }
-const silence = (seconds) => new Blob([silentMp3(seconds)], { type: 'audio/mpeg' })
 
 const LOADING = 90000 // connexion lente : jusqu'à 2 Mo à charger avant de commencer
 
@@ -191,7 +191,7 @@ async function toggleSample(v) {
   const mine = token
   sample.value = v
   const end = () => { if (mine === token) sample.value = null }
-  playBlob(silence(LOADING / 1000), () => {}).catch(() => {})
+  playBlob(silentBlob(LOADING / 1000), () => {}).catch(() => {})
   const blob = await load(v, 'p01')
   if (mine !== token) return
   if (!blob) return halt()
@@ -212,7 +212,7 @@ async function start() {
   state.value = 'running'
   nextTick(() => root.value?.scrollIntoView({ block: 'start' }))
   // Pendant le chargement, un silence garde le lecteur actif
-  playBlob(silence(LOADING / 1000), () => {}).catch(() => {})
+  playBlob(silentBlob(LOADING / 1000), () => {}).catch(() => {})
 
   const sounds = {}
   await Promise.all([...new Set(plan.map((s) => s.id))].map(async (id) => {
