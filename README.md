@@ -83,7 +83,7 @@ Les voix du scan corporel sont des voix de synthèse, créées avec
 Les sons de la nature sont de vrais enregistrements du domaine public (CC0 1.0), déposés sur
 [Freesound](https://freesound.org) :
 
-- vagues (392643, corkob), océan (500642, zachrau), ruisseau (275627, hanneswannerberger), filet d’eau (381202, kaydinhamby) ;
+- vagues (392643, corkob), océan (500642, zachrau), ruisseau (275627, hanneswannerberger), petit ruisseau (437319, Celtenator) ;
 - pluie légère (452297, kyles, et 584268, SamsterBirdies), vent léger (575380, Cinetony) ;
 - forêt (575380, Cinetony, et 548234, bruno.auzet), sous-bois (523389, arpeggio1980), oiseaux du matin (474836, Kirschsaft), oiseaux du soir (383394, emanuele.caro) ;
 - oiseaux ajoutés dans la forêt et le sous-bois : pinson (332851, Travesia_Sonora, et 351666, FrancoisTJP), coucou (475049, SiliconeSound), mésange charbonnière (389404, BeeProductive), pic vert (554804, Tom Corax), rouge-gorge et pic épeiche (418425 et 428146, naturenotesuk), pigeon ramier (607224, D4XX), grive musicienne (517477, Artemis_R_Swann) ;

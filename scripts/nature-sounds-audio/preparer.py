@@ -63,7 +63,7 @@ SOUNDS = {
     "ocean": OCEAN,
     "ocean-gulls": OCEAN | dict(birds=(GULLS, 2)),
     "stream": dict(parts=[(275627, "hanneswannerberger", 1, 80)], fade=3, level=-20, stereo="passages"),
-    "brook": dict(parts=[(381202, "kaydinhamby", 1, 250)], fade=3, level=-22),
+    "brook": dict(parts=[(437319, "Celtenator", 1, 200)], fade=3, level=-22, stereo="passages"),
     "rain": dict(parts=[(452297, "kyles", 1, 300, 0, 80), (584268, "SamsterBirdies", 0.3, 300)], fade=3, level=-24),
     "wind": dict(parts=[LEAVES], fade=5, level=-24),
     "forest": dict(parts=[LEAVES, (548234, "bruno.auzet", 0.2, 4000, 45, 118)], fade=5, level=-23, birds=(BIRDS, 4)),
@@ -77,11 +77,11 @@ SOUNDS = {
 # Bruits calculés : pente du spectre, et fréquence la plus basse en Hz
 NOISES = {"pink": (0.5, 40), "brown": (1, 60)}
 # Enregistrement prolongé par un autre passage de lui-même : début et fin de chaque morceau, en secondes
-JOINED = {381202: [(1, 59.5), (20, 35)]}
+JOINED = {437319: [(0.5, 30.5), (11, 31), (1, 22)]}
 # Moments forts adoucis (rafales, grosses vagues) : 0 = inchangé, 1 = niveau constant
 SOFTENED = {523389: 0.55, 392643: 0.4}
 # Gouttes et clapotis isolés trop forts, ramenés près du niveau moyen
-LIMITED = {275627, 381202, 452297, 584268}
+LIMITED = {275627, 437319, 452297, 584268}
 
 
 def looped(x, fade):
