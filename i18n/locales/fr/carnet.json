@@ -67,7 +67,8 @@
       "unknown": "Élément gardé par une version plus récente",
       "worries": "{n} inquiétude notée | {n} inquiétudes notées",
       "deleteAsk": "Supprimer définitivement ?",
-      "historyOff": "Les exercices ne sont pas notés. Vous pouvez changer cela dans les réglages."
+      "historyOff": "Les exercices ne sont pas notés. Vous pouvez changer cela dans les réglages.",
+      "test": "Questionnaires"
     },
     "settings": {
       "title": "Réglages",
@@ -130,6 +131,12 @@
       "title": "Mon carnet de bord",
       "text": "Garder une trace de vos exercices, écrire une note, reprendre une fiche un autre jour. Facultatif, et uniquement sur cet appareil.",
       "cta": "Ouvrir mon carnet"
+    },
+    "test": {
+      "name": "Questionnaire",
+      "score": "Score : {score}",
+      "filled": "Questionnaire rempli le {date}, gardé dans votre carnet.",
+      "noCode": "Votre carnet n'a pas de code : une personne qui utilise cet appareil pourrait lire ces réponses. Vous pouvez en mettre un dans les Réglages."
     }
   }
 }

@@ -6,8 +6,8 @@
           <h1 class="ptitle">Questionnaires d’auto-évaluation</h1>
           <p class="mx-auto mb-8 max-w-3xl text-center text-lg text-gray-600 dark:text-slate-300">
             Des échelles reconnues et validées scientifiquement en français, pour faire le point sur votre humeur,
-            votre anxiété, votre bien-être ou votre consommation d’alcool. Vos réponses ne sont ni enregistrées ni
-            envoyées : elles s’effacent dès que vous quittez la page.
+            votre anxiété, votre bien-être ou votre consommation d’alcool. Vos réponses ne sont jamais envoyées.
+            Elles s’effacent dès que vous quittez la page{{ tablette ? '' : ', sauf si vous choisissez de les garder dans votre carnet, sur cet appareil' }}.
           </p>
 
           <div
@@ -67,6 +67,7 @@
 import { assessments } from '~/data/assessments'
 
 const { locale } = useI18n()
+const { tablette } = useTablette()
 const localePath = useLocalePath()
 
 const colors = {

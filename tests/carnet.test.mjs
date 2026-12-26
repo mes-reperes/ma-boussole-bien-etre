@@ -1,5 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { getAssessment } from '../data/assessments.js'
+import { safeScore } from '../utils/assessmentScoring.js'
 import { cleanCarnet, cleanEntry, emptyCarnet, isUnfinished, keyFor, mergeCarnets, newEntry, newKey, open, parseEnvelope, seal } from '../utils/carnet.js'
 
 const carnetWith = (...entries) => ({ ...emptyCarnet({ history: true }), entries })
@@ -49,6 +51,17 @@ test('fusion : rien ne se perd, la version la plus récente gagne', () => {
   assert.deepEqual([added, updated, carnet.settings.history], [1, 1, true])
   assert.deepEqual(carnet.entries.map((e) => e.data.text).sort(), ['ajout', 'nouveau', 'récent', 'à moi'].sort())
   assert.deepEqual(mergeCarnets(carnet, theirs).added, 0)
+})
+
+test('questionnaire : réponses gardées, score recalculé, réponses inutilisables signalées', () => {
+  const answers = [1, 1, 1, 1, 1, 1, 1, 1, 0]
+  const entry = newEntry('self-test', { slug: 'phq-9', answers: [...answers], extra: 'x', score: 27 })
+  assert.deepEqual(entry.data, { slug: 'phq-9', answers, extra: null })
+  assert.equal(safeScore(getAssessment('phq-9'), entry.data.answers).score, 8)
+  assert.equal(safeScore(getAssessment('phq-9'), [99, 1]), null)
+  assert.equal(safeScore(getAssessment('inconnu'), answers), null)
+  // AUDIT : les questions sautées sont gardées vides
+  assert.equal(safeScore(getAssessment('audit'), newEntry('self-test', { slug: 'audit', answers: [0, undefined, null, null, null, null, null, null, 0, 0] }).data.answers).score, 0)
 })
 
 test('à reprendre : fiche en cours, moment d\'inquiétude à venir', () => {

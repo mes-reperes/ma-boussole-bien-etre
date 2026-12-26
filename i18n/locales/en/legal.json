@@ -18,7 +18,7 @@
         "list": [
           "No account, no sign-up.",
           "No cookies, no visitor statistics, no advertising.",
-          "Your answers to questionnaires are never saved. Nothing you write is transmitted.",
+          "Your answers to questionnaires and exercises are never transmitted. They are saved only if you ask for it.",
           "If you wish, you can keep a journal. It stays on your device and you can erase it at any time.",
           "The site loads no external resources (fonts, scripts, icons): everything is served by the site itself."
         ]
@@ -33,7 +33,7 @@
       {
         "title": "Your answers to questionnaires and exercises",
         "paragraphs": [
-          "Answers to self-assessment questionnaires, thoughts written in exercises and completed worksheets are processed only in your browser, in memory. They are never transmitted and disappear when you close or reload the page. The only exception is the worksheets you choose to keep in your journal (see below).",
+          "Answers to self-assessment questionnaires, thoughts written in exercises and completed worksheets are processed only in your browser, in memory. They are never transmitted and disappear when you close or reload the page. The only exception is the questionnaires and worksheets you choose to keep in your journal (see below).",
           "PDF documents you choose to download are created on your device, without going through the internet. Once downloaded, they are your sole responsibility: on a shared device, remember to delete them and close the browser tab."
         ]
       },
@@ -60,11 +60,12 @@
         "list": [
           "the notes you write;",
           "the worksheets you choose to keep ('Questioning a Thought', 'Worry Time');",
+          "the questionnaires you choose to keep: your answers and the date;",
           "if you leave the history on, the names of the exercises you do, with the date and time."
         ],
         "after": [
           "The journal is kept in your browser's storage, on your device. It is not sent anywhere, and the site's publisher has no access to it. It is kept until you erase it. Your browser may also erase it, for example if you clear its data or if space runs out.",
-          "These notes may be about your health. In the Settings, you can set a code: it is asked for on opening, and the journal is encrypted on the device. Without a code, anyone using your device can read the journal. A forgotten code cannot be recovered.",
+          "This content may be about your health, especially answers to questionnaires. In the Settings, you can set a code: it is asked for on opening, and the journal is encrypted on the device. Without a code, anyone using your device can read the journal. A forgotten code cannot be recovered.",
           "You can export the journal to a file, to import it on another device. This file is encrypted if the journal has a code, or if you choose one for the file. Once exported, it is your responsibility.",
           "When the exercises open inside Mon PCC, nothing is added to the journal and no code is asked for."
         ]
@@ -224,7 +225,7 @@
           "Worry time and the self-compassion break",
           "Sensory tools (bubbles, stress ball, fidget spinner) and sound therapy",
           "Self-assessment questionnaires (in French), with PDF export",
-          "An optional journal: notes, exercise history, worksheets to come back to on another day",
+          "An optional journal: notes, exercise history, questionnaires, worksheets to come back to on another day",
           "A page to understand anxiety and a page to get help in France"
         ]
       },
@@ -258,7 +259,7 @@
           },
           {
             "q": "Are my answers saved?",
-            "a": "Not without your agreement. Answers to questionnaires are never saved. For exercises, you can keep your worksheets in an optional journal, only on your device. See the Privacy page."
+            "a": "Not without your agreement. They disappear when you leave the page, unless you choose to keep a questionnaire or a worksheet in an optional journal, only on your device. See the Privacy page."
           },
           {
             "q": "How do I get my journal on another phone?",
