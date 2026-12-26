@@ -6,7 +6,12 @@
       "visitAnotherPlace": "Visit Another Place",
       "peacefulMoments": "peaceful moments",
       "immersiveJourney": "Immersive visualization journey",
-      "closeEyesAndBreathe": "Close your eyes and breathe"
+      "closeEyesAndBreathe": "Close your eyes and breathe",
+      "pause": "Pause",
+      "resume": "Resume",
+      "paused": "Paused",
+      "preparing": "Getting the sound ready…",
+      "audioError": "Some of the sound is not available: the text will keep going."
     },
     "completion": {
       "title": "Visualization Complete",

@@ -170,7 +170,7 @@ with sync_playwright() as p:
 
     # Scan corporel : voix, extrait, durée, pause, zone passée, séance jusqu'au bout (sons accélérés 16 fois)
     fast = """const play = HTMLMediaElement.prototype.play;
-        HTMLMediaElement.prototype.play = function () { (window.__sons ||= []).push(this.src); this.defaultPlaybackRate = this.playbackRate = window.__lent ? 1 : 16; return play.call(this); };"""
+        HTMLMediaElement.prototype.play = function () { (window.__sons ||= []).push(this.src); this.defaultPlaybackRate = this.playbackRate = window.__lent ? 1 : window.__vitesse || 16; return play.call(this); };"""
     for lang, texts in (("", ("Victor", "Écouter un extrait", "5 min", "Commencer", "Passer cette zone", "Pause", "Reprendre", "Le parcours est terminé")),
                         ("en/", ("Victor", "Play a sample", "5 min", "Start", "Skip this area", "Pause", "Resume", "The body scan is over"))):
         name, sample, length, begin, skip, pause, resume, done = texts
@@ -270,6 +270,32 @@ with sync_playwright() as p:
         page.get_by_role("alert").wait_for(timeout=5000)
         check(page.get_by_role("button", name=begin, exact=True).count() == 1, f"sons de la nature /{lang} : son absent signalé")
         ctx.close()
+
+    # Visualisation apaisante : un seul son pour la séance (écran éteint), pause, texte qui suit, son absent
+    for lang, (begin, pause, resume, done) in (("", ("Jouer", "Pause", "Reprendre", "Visualisation Terminée")),
+                                               ("en/", ("Play", "Pause", "Resume", "Visualization Complete"))):
+        for missing in (False, True):
+            label = f"visualisation /{lang}{' sans le son' if missing else ''}"
+            ctx = browser.new_context(**options, locale="fr-FR", service_workers="block")
+            ctx.add_init_script(fast)
+            page = ctx.new_page()
+            seen = watch(page)
+            if missing:
+                page.route("**/peaceful-visualization/**/*.mp3", lambda r: r.abort())
+            page.goto(f"{BASE}{lang}peaceful-visualization/", wait_until="networkidle")
+            page.evaluate("""() => { window.__lent = true; window.__vitesse = 8; window.__textes = new Set();
+                new MutationObserver(() => { const p = document.querySelector('canvas ~ div p'); if (p) __textes.add(p.innerText); })
+                    .observe(document.body, { subtree: true, childList: true, characterData: true }); }""")
+            page.locator("main").get_by_role("button", name=begin, exact=True).first.tap()
+            page.get_by_role("button", name=pause, exact=True).tap()
+            page.get_by_role("button", name=resume, exact=True).wait_for(timeout=3000)
+            check(page.get_by_role("alert").count() == (1 if missing else 0), f"{label} : pause, message sur le son")
+            page.evaluate("window.__lent = false")
+            page.get_by_role("button", name=resume, exact=True).tap()
+            page.get_by_text(done).wait_for(timeout=40000)
+            sons, textes = page.evaluate("[new Set(__sons).size, __textes.size]")
+            check(sons == 2 and textes == 7 and not seen, f"{label} : séance entière en un seul son ({sons}, {textes}) {seen}")
+            ctx.close()
 
     # Installation sur téléphone : bandeau, guide de l'appareil utilisé en premier, « Ne plus proposer » respecté
     for device, first in (("iPhone 14", "Sur iPhone ou iPad"), ("Pixel 7", "Sur Android")):

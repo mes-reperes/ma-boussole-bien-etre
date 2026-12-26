@@ -77,7 +77,7 @@
 </template>
 
 <script setup>
-import { silentMp3 } from '~/data/bodyScan'
+import { silentBlob } from '~/data/joinAudio'
 import { MINUTES, SOUNDS, buildSound } from '~/data/natureSounds'
 
 const root = ref(null)
@@ -151,7 +151,7 @@ async function play() {
   paused.value = false
   loading.value = true
   // Pendant le chargement, un silence garde le lecteur actif
-  playBlob(new Blob([silentMp3(LOADING / 1000)], { type: 'audio/mpeg' })).catch(() => {})
+  playBlob(silentBlob(LOADING / 1000)).catch(() => {})
   const bytes = await load(sound.value)
   if (mine !== token) return
   const parts = bytes && buildSound(bytes, minutes.value, (loop) => new Blob([loop]))
