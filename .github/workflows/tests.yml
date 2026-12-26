@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: npm ci
-      - name: Calculs des questionnaires
+      - name: Calculs des questionnaires et du scan corporel
         run: npm test
       - name: Construire le site
         run: npx nuxt generate

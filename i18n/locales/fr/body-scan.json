@@ -1,0 +1,197 @@
+{
+  "bodyScan": {
+    "tool": {
+      "intro": "Une voix vous accompagne pour porter votre attention sur chaque zone du corps, des pieds à la tête. Il s'agit de remarquer ce qui est là, sans chercher à se détendre ni à réussir quoi que ce soit.",
+      "freedom": "Vous pouvez ouvrir les yeux, bouger, passer une zone ou arrêter à tout moment.",
+      "voice": "Voix",
+      "voices": {
+        "elise": {
+          "name": "Élise",
+          "type": "voix féminine feutrée"
+        },
+        "victor": {
+          "name": "Victor",
+          "type": "voix masculine grave"
+        },
+        "simon": {
+          "name": "Simon",
+          "type": "voix masculine plus claire"
+        }
+      },
+      "listen": "Écouter un extrait",
+      "stopListening": "Arrêter l'extrait",
+      "synthetic": "Ce sont des voix de synthèse.",
+      "duration": "Durée",
+      "minutes": "{n} min",
+      "start": "Commencer",
+      "pause": "Pause",
+      "resume": "Reprendre",
+      "skip": "Passer cette zone",
+      "stop": "Arrêter",
+      "remaining": "restantes",
+      "silence": "Un temps de silence, pour remarquer.",
+      "paused": "En pause",
+      "audioError": "Le son n'est pas disponible : le texte continue de s'afficher.",
+      "doneTitle": "Le parcours est terminé",
+      "done": "Prenez le temps qu'il vous faut avant de reprendre vos activités.",
+      "again": "Recommencer"
+    },
+    "passages": {
+      "p01": {
+        "title": "Accueil",
+        "text": "Bienvenue. Pendant les prochaines minutes, je vous propose de parcourir votre corps avec attention, une zone après l'autre. Il n'y a rien à réussir, et aucune sensation particulière à rechercher. Simplement remarquer ce qui est là."
+      },
+      "p02": {
+        "title": "Installation",
+        "text": "Prenez une position confortable, assise ou allongée. Laissez votre corps être soutenu par la chaise, le lit ou le sol. Vous pouvez fermer les yeux, ou poser votre regard sur un point devant vous, vers le bas."
+      },
+      "p03": {
+        "title": "À votre façon",
+        "text": "Tout au long de l'exercice, vous restez libre. Vous pouvez ouvrir les yeux, bouger, changer de position, passer une zone du corps, ou vous arrêter à tout moment. Faites ce qui est juste pour vous aujourd'hui."
+      },
+      "p04": {
+        "title": "La respiration",
+        "text": "Commencez par remarquer votre respiration, telle qu'elle est. L'air qui entre, l'air qui sort. Inutile de la modifier ou de la ralentir : laissez-la faire son travail toute seule."
+      },
+      "p05": {
+        "title": "Les pieds",
+        "text": "Portez maintenant votre attention sur vos pieds. Les orteils, la plante, les talons. Remarquez les sensations présentes : le contact avec le sol ou avec vos chaussettes, la chaleur ou la fraîcheur, peut-être des picotements. Et si vous ne sentez rien de particulier, c'est aussi une observation."
+      },
+      "p06": {
+        "title": "Chevilles, mollets et genoux",
+        "text": "Laissez votre attention remonter doucement vers les chevilles. Puis les mollets, et les genoux. Remarquez le poids des jambes, les zones de contact, les zones où il n'y a pas de contact. Simplement observer, sans rien changer."
+      },
+      "p07": {
+        "title": "Les jambes",
+        "text": "Laissez maintenant votre attention s'élargir à vos jambes entières, jusqu'aux cuisses. Peut-être une lourdeur, une tension, une sensation de chaleur. Peut-être rien de net. Tout ce que vous remarquez a sa place."
+      },
+      "p08": {
+        "title": "Le bassin et les hanches",
+        "text": "Portez votre attention sur le bassin et les hanches. Remarquez les points d'appui, là où votre corps repose sur la chaise ou sur le sol. Sentez comme ce support vous porte, sans effort de votre part."
+      },
+      "p09": {
+        "title": "Le ventre",
+        "text": "Venez maintenant au ventre. Remarquez comme il se soulève un peu à l'inspiration, et redescend à l'expiration. Si vous sentez une tension ou un nœud, vous pouvez simplement le remarquer, et le laisser là, tel qu'il est."
+      },
+      "p10": {
+        "title": "Le dos",
+        "text": "Portez votre attention sur le bas du dos, puis remontez lentement le long du dos, jusqu'entre les omoplates. Remarquez les zones en contact, les zones plus tendues, les zones plus relâchées. Rien à corriger : juste faire connaissance avec ce qui est là."
+      },
+      "p11": {
+        "title": "La poitrine",
+        "text": "Venez maintenant à la poitrine. Remarquez le mouvement de la respiration à cet endroit, la cage thoracique qui s'ouvre et se referme. Si porter l'attention ici est désagréable, vous pouvez revenir à vos pieds, ou au contact avec le sol, le temps qu'il faut."
+      },
+      "p12": {
+        "title": "Les mains",
+        "text": "Portez votre attention sur vos mains. Les doigts, les paumes, le dos des mains. Remarquez leur température, ce qu'elles touchent, les petites sensations au bout des doigts."
+      },
+      "p13": {
+        "title": "Les bras",
+        "text": "Laissez votre attention remonter le long des bras : les poignets, les avant-bras, les coudes, le haut des bras. Remarquez leur poids, là où ils reposent. Peut-être que certaines zones sont plus faciles à sentir que d'autres. C'est normal."
+      },
+      "p14": {
+        "title": "Les épaules",
+        "text": "Venez maintenant aux épaules. C'est souvent un endroit où les tensions s'installent. Remarquez simplement leur position, leur poids, ce que vous y sentez. Si elles ont envie de descendre un peu d'elles-mêmes, laissez faire. Sinon, laissez-les telles qu'elles sont."
+      },
+      "p15": {
+        "title": "La nuque et la gorge",
+        "text": "Portez votre attention sur la nuque, à l'arrière du cou, puis sur la gorge. Remarquez les sensations, le passage de l'air, peut-être la déglutition. Avec curiosité, et avec douceur."
+      },
+      "p16": {
+        "title": "Le visage",
+        "text": "Venez maintenant au visage. La mâchoire, les dents, la langue dans la bouche. Remarquez si la mâchoire est serrée ou relâchée, sans chercher à la changer. Puis les joues, et le nez, où l'air entre et sort."
+      },
+      "p17": {
+        "title": "Les yeux, le front et le haut de la tête",
+        "text": "Portez votre attention sur les yeux et les paupières. Puis le front, les tempes, et le haut de la tête. Remarquez ce qui est présent, tension ou détente, chaleur ou fraîcheur, et laissez-le simplement être là."
+      },
+      "p18": {
+        "title": "Le corps entier",
+        "text": "Laissez maintenant votre attention s'élargir à tout le corps, des pieds jusqu'à la tête. Un corps qui respire, qui est là, en ce moment. Accueillez l'ensemble des sensations, telles qu'elles sont, sans avoir besoin de les changer."
+      },
+      "p19": {
+        "title": "Si l'esprit s'éloigne",
+        "text": "Si votre esprit est parti ailleurs, dans une pensée, un souvenir ou un projet, c'est tout à fait normal. Remarquez-le, puis ramenez doucement votre attention vers le corps, sans vous juger."
+      },
+      "p20": {
+        "title": "Si l'esprit s'éloigne",
+        "text": "Les pensées vont et viennent, c'est ce que fait l'esprit. Chaque fois que vous remarquez qu'il s'est éloigné, vous pouvez revenir, simplement, à la zone du corps où nous en sommes."
+      },
+      "p21": {
+        "title": "Une sensation désagréable",
+        "text": "Si une zone est douloureuse ou désagréable, vous n'avez pas à y rester. Vous pouvez l'observer de loin, comme on regarde un paysage, ou porter votre attention ailleurs, sur un endroit plus neutre, comme les mains ou les pieds."
+      },
+      "p22": {
+        "title": "Retour",
+        "text": "Nous arrivons à la fin de ce parcours. Reprenez contact avec les bruits autour de vous, avec la pièce où vous êtes. Vous pouvez bouger doucement les doigts et les orteils, vous étirer si vous en avez envie. Quand vous le souhaitez, à votre rythme, ouvrez les yeux. Merci d'avoir pris ce temps pour vous."
+      }
+    },
+    "howItWorks": {
+      "title": "Comment fonctionne le scan corporel",
+      "description1": "Le scan corporel vient des programmes de pleine conscience. On porte son attention sur une zone du corps après l'autre, et on remarque les sensations présentes : contact, chaleur, tension, ou rien de particulier.",
+      "description2": "Quand on est anxieux, l'attention est souvent prise par les pensées. Revenir aux sensations du corps lui donne un autre point d'appui.",
+      "description3": "Ce n'est pas un exercice pour se détendre à tout prix. La détente vient parfois, parfois non : les deux vont bien.",
+      "notice": {
+        "title": "Remarquer",
+        "description": "Observer ce qui est là, agréable ou non, sans chercher à le changer."
+      },
+      "wander": {
+        "title": "Revenir",
+        "description": "L'esprit s'éloigne, c'est normal. On le remarque et on revient au corps."
+      },
+      "choose": {
+        "title": "Choisir",
+        "description": "Rester sur une zone, la passer ou s'arrêter : c'est vous qui décidez."
+      }
+    },
+    "science": {
+      "title": "Ce que disent les études",
+      "description": "Le scan corporel fait partie de programmes de pleine conscience plus longs. Pratiqué seul, il a été moins étudié, et ses effets sont modestes.",
+      "bottomLine": "le scan corporel seul peut aider un peu à porter attention au moment présent. Les études n'ont pas montré qu'il suffise à améliorer la santé.",
+      "research": {
+        "meta": {
+          "title": "Ce que montrent les essais sur le scan corporel seul",
+          "type": "Synthèse de 14 essais",
+          "who": "Des participants très divers, sans restriction de population.",
+          "what": "Le scan corporel pratiqué seul, sans le reste du programme de pleine conscience, comparé à d'autres groupes.",
+          "result": "Un petit effet sur la pleine conscience, par rapport à des groupes sans activité. Pas d'effet suffisant sur la santé.",
+          "caution": "Essais de faible qualité et très différents les uns des autres.",
+          "url": "https://doi.org/10.1111/aphw.12366"
+        }
+      }
+    },
+    "whenToPractice": {
+      "title": "Quand pratiquer",
+      "items": [
+        "Quand les pensées tournent en boucle",
+        "Au moment d'une pause dans la journée",
+        "Le soir, avant de dormir",
+        "Après un moment tendu, une fois au calme"
+      ]
+    },
+    "whatYoullNotice": {
+      "title": "Ce que vous pourriez remarquer",
+      "items": [
+        "Des zones faciles à sentir, d'autres beaucoup moins",
+        "L'esprit qui part ailleurs, plusieurs fois",
+        "Des tensions que vous n'aviez pas remarquées",
+        "De la détente, de l'ennui, de l'agacement ou rien de spécial"
+      ]
+    },
+    "tips": {
+      "title": "Conseils",
+      "position": {
+        "title": "Position",
+        "description": "Assis·e ou allongé·e, comme vous préférez. L'exercice continue si vous éteignez l'écran de votre téléphone."
+      },
+      "eyes": {
+        "title": "Les yeux",
+        "description": "Fermés ou ouverts. Si fermer les yeux vous met mal à l'aise, posez votre regard sur un point fixe."
+      },
+      "unpleasant": {
+        "title": "Si c'est désagréable",
+        "description": "Porter attention au corps peut réveiller un malaise ou des souvenirs difficiles. Vous pouvez passer la zone ou arrêter, et essayer plutôt l'ancrage 5-4-3-2-1, tourné vers l'extérieur."
+      }
+    }
+  }
+}

@@ -24,6 +24,12 @@
       "description": "L'anxiété provoque souvent des tensions physiques dont vous n'êtes même pas conscient. Cette technique vous apprend à contracter puis relâcher systématiquement différents groupes musculaires, vous aidant à prendre conscience du stress physique et à le laisser partir. Le contraste entre tension et détente aide votre corps à atteindre un état de calme plus profond.",
       "duration": "8-12 min"
     },
+    "bodyScan": {
+      "name": "Scan corporel",
+      "short_description": "Porter attention à chaque zone du corps, des pieds à la tête, guidé·e par une voix",
+      "description": "Une voix vous guide pour porter votre attention sur chaque zone du corps, des pieds à la tête, et remarquer ce qui est là. Trois voix et trois durées au choix.",
+      "duration": "5-15 min"
+    },
     "peacefulVisualization": {
       "name": "Visualisation apaisante",
       "short_description": "Imagerie mentale guidée et narrée, pour un moment de calme dans un lieu paisible",
