@@ -21,8 +21,8 @@
 - **Comprendre l’anxiété** : page d’explications (alarme normale, cercle vicieux, crise d’angoisse, évitement, ce qui aide).
 - **Trouver de l’aide** : page des numéros d’urgence et d’écoute en France (3114, SOS Amitié, Fil Santé Jeunes, Mon soutien psy, CMP…).
 - **Respect de la vie privée** : aucune inscription, aucune statistique de visite, aucune requête vers un
-  service extérieur ; les réponses aux questionnaires ne sont jamais enregistrées.
-- **Carnet de bord facultatif** (`/notebook/`, réglages dans `/settings/`) : notes, historique des exercices, fiches
+  service extérieur ; les réponses ne sont enregistrées que si la personne le demande, sur son appareil.
+- **Carnet de bord facultatif** (`/notebook/`, réglages dans `/settings/`) : notes, historique des exercices, questionnaires remplis, fiches
   « Questionner une pensée » et « Le temps d’inquiétude » à reprendre un autre jour. Gardé uniquement sur l’appareil, avec un code
   facultatif demandé à l’ouverture (carnet chiffré), et un export pour changer de téléphone. Absent de la version tablette ;
   sans effet sur les exercices ouverts dans Mon PCC.

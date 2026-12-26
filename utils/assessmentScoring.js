@@ -1,6 +1,6 @@
 /**
  * Calcul des scores des questionnaires (fonctions pures, testées dans tests/assessments.test.mjs).
- * Aucune réponse n'est enregistrée : tout reste en mémoire dans la page.
+ * Les réponses restent en mémoire dans la page, sauf si la personne les garde dans son carnet (utils/carnet.js).
  */
 
 /** Modalités de réponse d'un item (propres à l'item ou communes au questionnaire). */
@@ -53,6 +53,15 @@ export function computeScore(def, answers) {
   const score = raw * (def.score.multiplier || 1)
   const band = (def.bands || []).find((b) => score >= b.min && score <= b.max) || null
   return { raw, score, band }
+}
+
+/** Score, ou null si les réponses ne sont pas utilisables (carnet importé, questionnaire modifié). */
+export function safeScore(def, answers) {
+  try {
+    return def ? computeScore(def, answers) : null
+  } catch {
+    return null
+  }
 }
 
 /** Vrai si une réponse appelle le message d'aide immédiat (PHQ-9, question 9). */

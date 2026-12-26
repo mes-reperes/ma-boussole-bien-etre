@@ -18,7 +18,7 @@
         "list": [
           "Aucun compte, aucune inscription.",
           "Aucun cookie, aucune statistique de visite, aucune publicité.",
-          "Vos réponses aux questionnaires ne sont jamais enregistrées. Rien de ce que vous écrivez n'est transmis.",
+          "Vos réponses aux questionnaires et aux exercices ne sont jamais transmises. Elles ne sont enregistrées que si vous le demandez.",
           "Vous pouvez, si vous le voulez, tenir un carnet de bord. Il reste sur votre appareil et vous pouvez l'effacer à tout moment.",
           "Le site ne charge aucune ressource extérieure (polices, scripts, icônes) : tout est servi par le site lui-même."
         ]
@@ -33,7 +33,7 @@
       {
         "title": "Vos réponses aux questionnaires et aux exercices",
         "paragraphs": [
-          "Les réponses aux questionnaires d'auto-évaluation, les pensées notées dans les exercices et les fiches remplies sont traitées uniquement dans votre navigateur, en mémoire. Elles ne sont jamais transmises et disparaissent quand vous fermez ou rechargez la page. Seule exception : les fiches que vous choisissez de garder dans votre carnet de bord (voir plus bas).",
+          "Les réponses aux questionnaires d'auto-évaluation, les pensées notées dans les exercices et les fiches remplies sont traitées uniquement dans votre navigateur, en mémoire. Elles ne sont jamais transmises et disparaissent quand vous fermez ou rechargez la page. Seule exception : les questionnaires et les fiches que vous choisissez de garder dans votre carnet de bord (voir plus bas).",
           "Les documents PDF que vous choisissez de télécharger sont créés sur votre appareil, sans passer par internet. Une fois téléchargés, ils sont sous votre seule responsabilité : sur un appareil partagé, pensez à les supprimer et à fermer l'onglet du navigateur."
         ]
       },
@@ -60,11 +60,12 @@
         "list": [
           "les notes que vous écrivez ;",
           "les fiches que vous choisissez de garder (« Questionner une pensée », « Le temps d'inquiétude ») ;",
+          "les questionnaires que vous choisissez de garder : vos réponses et la date ;",
           "si vous laissez l'historique activé, le nom des exercices que vous faites, avec la date et l'heure."
         ],
         "after": [
           "Le carnet est gardé dans l'espace de stockage de votre navigateur, sur votre appareil. Il n'est envoyé nulle part, et l'éditeur du site n'y a pas accès. Il est gardé jusqu'à ce que vous l'effaciez. Votre navigateur peut aussi l'effacer, par exemple si vous effacez ses données ou si l'espace manque.",
-          "Ces notes peuvent parler de votre santé. Dans les Réglages, vous pouvez mettre un code : il est demandé à l'ouverture, et le carnet est chiffré sur l'appareil. Sans code, une personne qui utilise votre appareil peut lire le carnet. Un code oublié ne peut pas être retrouvé.",
+          "Ce contenu peut parler de votre santé, surtout les réponses aux questionnaires. Dans les Réglages, vous pouvez mettre un code : il est demandé à l'ouverture, et le carnet est chiffré sur l'appareil. Sans code, une personne qui utilise votre appareil peut lire le carnet. Un code oublié ne peut pas être retrouvé.",
           "Vous pouvez exporter le carnet dans un fichier, pour l'importer sur un autre appareil. Ce fichier est chiffré si le carnet a un code, ou si vous en choisissez un pour le fichier. Une fois exporté, il est sous votre responsabilité.",
           "Quand les exercices s'ouvrent dans Mon PCC, rien n'est ajouté au carnet et aucun code n'est demandé."
         ]
@@ -224,7 +225,7 @@
           "Le temps d'inquiétude et la pause d'autocompassion",
           "Des outils sensoriels (bulles, balle anti-stress, toupie) et une thérapie sonore",
           "Des questionnaires d'auto-évaluation, avec export PDF",
-          "Un carnet de bord facultatif : notes, historique des exercices, fiches à reprendre un autre jour",
+          "Un carnet de bord facultatif : notes, historique des exercices, questionnaires, fiches à reprendre un autre jour",
           "Une page pour comprendre l'anxiété et une page pour trouver de l'aide en France"
         ]
       },
@@ -258,7 +259,7 @@
           },
           {
             "q": "Mes réponses sont-elles enregistrées ?",
-            "a": "Pas sans votre accord. Les réponses aux questionnaires ne sont jamais enregistrées. Pour les exercices, vous pouvez garder vos fiches dans un carnet de bord facultatif, uniquement sur votre appareil. Voir la page Confidentialité."
+            "a": "Pas sans votre accord. Elles disparaissent quand vous quittez la page, sauf si vous choisissez de garder un questionnaire ou une fiche dans un carnet de bord facultatif, uniquement sur votre appareil. Voir la page Confidentialité."
           },
           {
             "q": "Comment retrouver mon carnet sur un autre téléphone ?",
