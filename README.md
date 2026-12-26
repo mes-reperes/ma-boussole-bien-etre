@@ -78,12 +78,11 @@ python tests/e2e.py      # tests dans un navigateur (pip install playwright pypd
 
 Ce projet est dérivé d’[Anxiety Aid Tools](https://github.com/alvinunreal/anxiety-aid-tools)
 (Alvin Unreal et contributeurs), dont il reprend la dernière version libre (v2.0, novembre 2025) sous licence
-GPL-3.0. Narrations des visualisations générées avec ElevenLabs par le projet d’origine. Les illustrations et sons du projet
-d’origine sont distribués sous la même licence GPL-3.0.
+GPL-3.0. Les illustrations du projet d’origine sont distribuées sous la même licence GPL-3.0.
 
-Les voix du scan corporel sont des voix de synthèse, créées avec
+Les voix du scan corporel et des visualisations sont des voix de synthèse, créées avec
 [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) (Apache 2.0) sans imiter de personne réelle. Pour les refaire :
-`scripts/body-scan-audio/`.
+`scripts/body-scan-audio/` et `scripts/visualization-audio/`.
 
 Les sons de la nature sont de vrais enregistrements du domaine public (CC0 1.0), déposés sur
 [Freesound](https://freesound.org) :

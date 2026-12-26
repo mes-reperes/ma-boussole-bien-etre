@@ -17,7 +17,6 @@
     "prettier:check": "prettier --check .",
     "prettier:fix": "prettier --write . --fix",
     "sync-locales": "node scripts/sync-locales.js",
-    "generate:peaceful-visualization": "node scripts/generate-peaceful-visualization-audio.mjs",
     "test": "node --test tests/assessments.test.mjs tests/bodyScan.test.mjs tests/natureSounds.test.mjs tests/carnet.test.mjs"
   },
   "devDependencies": {

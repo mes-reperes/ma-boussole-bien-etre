@@ -63,11 +63,12 @@ test('visualisation apaisante : les sons de chaque lieu se mettent bout à bout'
     const root = new URL(`../public/audios/peaceful-visualization/${lang}/`, import.meta.url)
     const { scenes } = read(`i18n/locales/${lang}/peaceful-visualization.json`).peacefulVisualization
     for (const place of Object.keys(scenes)) {
-      const plan = scenes[place].guidance.map((_, id) => ({ id, seconds: 8, silence: 1.5 }))
-      const sounds = plan.map(({ id }) => new Uint8Array(readFileSync(new URL(`${place}/0${id + 1}.mp3`, root))))
+      const plan = scenes[place].guidance.map((_, id) => ({ id, seconds: 8, silence: id < 2 ? 5 : 7.5 }))
+      const sounds = plan.map(({ id }) => new Uint8Array(readFileSync(new URL(`${place}/${String(id + 1).padStart(2, '0')}.mp3`, root))))
       const whole = joinSession(plan, sounds)
       assert.equal(whole.missing, false, `${lang}/${place}`)
       assert.ok(Math.abs(wholeSeconds(whole) - whole.total) < 0.01, `${lang}/${place}`)
+      assert.ok(whole.total > 255 && whole.total < 330, `${lang}/${place} : ${Math.round(whole.total)} s`)
     }
   }
 })

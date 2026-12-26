@@ -529,8 +529,8 @@ with sync_playwright() as p:
             page.get_by_role("button", name=resume, exact=True).tap()
             page.get_by_text(done).wait_for(timeout=40000)
             sons, textes, duree = page.evaluate("[new Set(__sons).size, __textes.size, Math.round(__duree)]")
-            check(sons == 2 and textes == 7 and not seen, f"{label} : séance entière en un seul son ({sons}, {textes}) {seen}")
-            check(105 <= duree <= 130, f"{label} : séance d'environ 2 minutes ({duree} s)")
+            check(sons == 2 and textes == 16 and not seen, f"{label} : séance entière en un seul son ({sons}, {textes}) {seen}")
+            check(255 <= duree <= 330, f"{label} : séance d'environ 5 minutes ({duree} s)")
             ctx.close()
 
     # Installation sur téléphone : bandeau, guide de l'appareil utilisé en premier, « Ne plus proposer » respecté

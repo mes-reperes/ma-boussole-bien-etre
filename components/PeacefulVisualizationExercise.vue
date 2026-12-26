@@ -159,8 +159,9 @@ const loading = ref(false);
 const paused = ref(false);
 const audioMissing = ref(false);
 
-const PAUSE_SECONDS = 8; // silence après chaque phrase, pour laisser le temps d'imaginer le lieu
-const TEXT_SECONDS = 8; // durée d'affichage d'une phrase dont le son manque
+const PAUSE_SECONDS = 7.5; // silence après chaque passage, pour laisser le temps d'imaginer le lieu
+const INTRO_PAUSE_SECONDS = 5; // après les deux premiers passages, avant d'entrer dans le lieu
+const TEXT_SECONDS = 11; // durée d'affichage d'un passage dont le son manque
 const LOADING_SECONDS = 90; // connexion lente : environ 1 Mo à charger avant de commencer
 
 // Un seul lecteur, lancé au toucher (exigé par iOS), et un seul son pour toute la séance : ni minuterie
@@ -317,18 +318,15 @@ const haltAudio = () => {
   audio?.pause();
 };
 
-// Son d'une phrase ; à défaut, la version anglaise
+// Son d'un passage, ou null s'il est indisponible : le texte s'affiche quand même
 const loadSound = async (sceneKey, index) => {
-  for (const code of new Set([locale.value, "en"])) {
-    const path = asset(`/audios/peaceful-visualization/${code}/${sceneKey}/${String(index + 1).padStart(2, "0")}.mp3`);
-    try {
-      const response = await fetch(path, { signal: AbortSignal.timeout(LOADING_SECONDS * 1000) });
-      if (response.ok) return new Uint8Array(await response.arrayBuffer());
-    } catch {
-      // Son indisponible : le texte s'affiche quand même
-    }
+  const path = asset(`/audios/peaceful-visualization/${locale.value}/${sceneKey}/${String(index + 1).padStart(2, "0")}.mp3`);
+  try {
+    const response = await fetch(path, { signal: AbortSignal.timeout(LOADING_SECONDS * 1000) });
+    return response.ok ? new Uint8Array(await response.arrayBuffer()) : null;
+  } catch {
+    return null;
   }
-  return null;
 };
 
 const showGuidance = (index) => {
@@ -372,7 +370,7 @@ const startGuidance = async () => {
   const sounds = await Promise.all(guidance.map((_, index) => loadSound(key, index)));
   if (mine !== token) return;
 
-  const whole = joinSession(guidance.map((_, id) => ({ id, seconds: TEXT_SECONDS, silence: PAUSE_SECONDS })), sounds);
+  const whole = joinSession(guidance.map((_, id) => ({ id, seconds: TEXT_SECONDS, silence: id < 2 ? INTRO_PAUSE_SECONDS : PAUSE_SECONDS })), sounds);
   audioMissing.value = whole.missing;
   showGuidance(0);
   const playing = playBlob(new Blob(whole.parts, { type: "audio/mpeg" }), completeExercise);
