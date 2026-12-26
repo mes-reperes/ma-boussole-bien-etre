@@ -145,7 +145,7 @@
 <script setup>
 import { vAutoAnimate } from '@formkit/auto-animate/vue'
 import * as THREE from "three";
-import { joinSession, silentBlob } from "~/data/joinAudio";
+import { joinSession, mp3Frames, silentBlob } from "~/data/joinAudio";
 
 const { t, tm, rt, locale } = useI18n();
 
@@ -159,7 +159,7 @@ const loading = ref(false);
 const paused = ref(false);
 const audioMissing = ref(false);
 
-const PAUSE_SECONDS = 1.5; // silence après chaque phrase
+const SESSION_SECONDS = 180; // les silences complètent les phrases, pour laisser le temps d'imaginer le lieu
 const TEXT_SECONDS = 8; // durée d'affichage d'une phrase dont le son manque
 const LOADING_SECONDS = 90; // connexion lente : environ 1 Mo à charger avant de commencer
 
@@ -372,7 +372,9 @@ const startGuidance = async () => {
   const sounds = await Promise.all(guidance.map((_, index) => loadSound(key, index)));
   if (mine !== token) return;
 
-  const whole = joinSession(guidance.map((_, id) => ({ id, seconds: TEXT_SECONDS, silence: PAUSE_SECONDS })), sounds);
+  const spoken = sounds.reduce((sum, sound) => sum + ((sound && mp3Frames(sound)?.seconds) || TEXT_SECONDS), 0);
+  const silence = Math.max(1.5, (SESSION_SECONDS - spoken) / guidance.length);
+  const whole = joinSession(guidance.map((_, id) => ({ id, seconds: TEXT_SECONDS, silence })), sounds);
   audioMissing.value = whole.missing;
   showGuidance(0);
   const playing = playBlob(new Blob(whole.parts, { type: "audio/mpeg" }), completeExercise);

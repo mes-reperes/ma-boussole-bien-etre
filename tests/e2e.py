@@ -207,8 +207,10 @@ with sync_playwright() as p:
         ctx.close()
 
     # Scan corporel : voix, extrait, durée, pause, zone passée, séance jusqu'au bout (sons accélérés 16 fois)
-    fast = """const play = HTMLMediaElement.prototype.play;
-        HTMLMediaElement.prototype.play = function () { (window.__sons ||= []).push(this.src); this.defaultPlaybackRate = this.playbackRate = window.__lent ? 1 : window.__vitesse || 16; return play.call(this); };"""
+    # Le bandeau d'installation, testé plus bas, est masqué : en apparaissant, il recevrait les touchers à la place des boutons
+    fast = """try { localStorage.setItem('mbb-install-dismissed-until', 'never'); } catch { /* page vide */ }
+        const play = HTMLMediaElement.prototype.play;
+        HTMLMediaElement.prototype.play = function () { (window.__sons ||= []).push(this.src); this.addEventListener('ended', () => { window.__duree = this.duration; }); this.defaultPlaybackRate = this.playbackRate = window.__lent ? 1 : 16; return play.call(this); };"""
     for lang, texts in (("", ("Victor", "Écouter un extrait", "5 min", "Commencer", "Passer cette zone", "Pause", "Reprendre", "Le parcours est terminé")),
                         ("en/", ("Victor", "Play a sample", "5 min", "Start", "Skip this area", "Pause", "Resume", "The body scan is over"))):
         name, sample, length, begin, skip, pause, resume, done = texts
@@ -324,7 +326,7 @@ with sync_playwright() as p:
             if missing:
                 page.route("**/peaceful-visualization/**/*.mp3", lambda r: r.abort())
             page.goto(f"{BASE}{lang}peaceful-visualization/", wait_until="networkidle")
-            page.evaluate("""() => { window.__lent = true; window.__vitesse = 8; window.__textes = new Set();
+            page.evaluate("""() => { window.__lent = true; window.__textes = new Set();
                 new MutationObserver(() => { const p = document.querySelector('canvas ~ div p'); if (p) __textes.add(p.innerText); })
                     .observe(document.body, { subtree: true, childList: true, characterData: true }); }""")
             page.locator("main").get_by_role("button", name=begin, exact=True).first.tap()
@@ -334,8 +336,9 @@ with sync_playwright() as p:
             page.evaluate("window.__lent = false")
             page.get_by_role("button", name=resume, exact=True).tap()
             page.get_by_text(done).wait_for(timeout=40000)
-            sons, textes = page.evaluate("[new Set(__sons).size, __textes.size]")
+            sons, textes, duree = page.evaluate("[new Set(__sons).size, __textes.size, Math.round(__duree)]")
             check(sons == 2 and textes == 7 and not seen, f"{label} : séance entière en un seul son ({sons}, {textes}) {seen}")
+            check(abs(duree - 180) <= 2, f"{label} : séance de 3 minutes ({duree} s)")
             ctx.close()
 
     # Installation sur téléphone : bandeau, guide de l'appareil utilisé en premier, « Ne plus proposer » respecté
