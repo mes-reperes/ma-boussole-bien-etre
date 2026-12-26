@@ -4,6 +4,19 @@
     <div class="stress-ball-container w-full h-full overflow-hidden font-medium">
       <div class="ball"></div>
     </div>
+
+    <div class="mx-auto w-full max-w-xl px-4 py-5">
+      <p class="mb-4 text-center text-gray-700 dark:text-slate-200">{{ $t('stressBall.help') }}</p>
+      <div role="group" aria-labelledby="bounce-title">
+        <h2 id="bounce-title" class="mb-3 text-lg font-semibold text-gray-800 dark:text-slate-100">{{ $t('stressBall.bounce') }}</h2>
+        <div class="grid grid-cols-3 gap-3">
+          <button v-for="(_, level) in BOUNCES" :key="level" type="button" class="flex items-center justify-center gap-1 border-2 px-2 py-3" :aria-pressed="bounce === level" :class="choice(bounce === level)" @click="bounce = level">
+            <Icon v-if="bounce === level" name="ph:check-circle-fill" class="shrink-0" aria-hidden="true" />
+            {{ $t(`stressBall.levels.${level}`) }}
+          </button>
+        </div>
+      </div>
+    </div>
     
     <div class="border-t border-gray-300 dark:border-slate-600">
     <RelatedTechniques current-technique-id="progressive-muscle-relaxation" />
@@ -36,7 +49,18 @@ if (import.meta.client) {
 
 let isCurrentlyDragging = false
 let ball, ballProps, radius, tracker, vw, vh, draggable
-const friction = -0.5
+
+// Force du rebond : part de la vitesse gardée à chaque bord, et freinage de la balle entre deux bords
+const BOUNCES = {
+  soft: { keep: 0.2, resistance: 100 },
+  medium: { keep: 0.5, resistance: 1 },
+  strong: { keep: 0.9, resistance: 1 }
+}
+const bounce = ref('medium')
+const choice = (on) =>
+  on
+    ? 'border-teal-700 bg-teal-50 font-semibold text-teal-900 ring-2 ring-teal-700 dark:border-teal-400 dark:bg-teal-900/60 dark:text-teal-50 dark:ring-teal-400'
+    : 'border-gray-200 bg-white text-gray-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200'
 
 onMounted(() => {
   if (import.meta.client) {
@@ -131,6 +155,7 @@ function animateBounce(x = '+=0', y = '+=0', vx = 'auto', vy = 'auto') {
     { x, y },
     {
       inertia: {
+        resistance: BOUNCES[bounce.value].resistance,
         x: vx,
         y: vy
       },
@@ -194,13 +219,13 @@ function checkBounds() {
   if (x + r > vw) {
     originalVx = vx
     xPos = vw - r
-    vx *= friction
+    vx *= -BOUNCES[bounce.value].keep
     hitEdge = true
     squash('x', originalVx)
   } else if (x - r < 0) {
     originalVx = vx
     xPos = r
-    vx *= friction
+    vx *= -BOUNCES[bounce.value].keep
     hitEdge = true
     squash('x', originalVx)
   }
@@ -208,13 +233,13 @@ function checkBounds() {
   if (y + r > vh) {
     originalVy = vy
     yPos = vh - r
-    vy *= friction
+    vy *= -BOUNCES[bounce.value].keep
     hitEdge = true
     squash('y', originalVy)
   } else if (y - r < 0) {
     originalVy = vy
     yPos = r
-    vy *= friction
+    vy *= -BOUNCES[bounce.value].keep
     hitEdge = true
     squash('y', originalVy)
   }
@@ -238,7 +263,7 @@ function checkBounds() {
   background: linear-gradient(135deg, #8a9aa8 0%, #64727c 50%, #545f68 100%);
   font-weight: 500;
   width: 100%;
-  height: calc(100vh - 200px);
+  height: calc(100vh - 270px);
   min-height: 400px;
   overflow: hidden;
   position: relative;
@@ -278,7 +303,9 @@ function checkBounds() {
   --ball-size: 200px;
   width: var(--ball-size);
   height: var(--ball-size);
-  background: var(--ball-bg);
+  /* Corail, lisible sur le fond clair comme sur le fond sombre (3:1 au moins, vérifié par les tests) */
+  background-color: #ef5b45;
+  background-image: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.45), transparent 45%);
   border-radius: 50%;
   will-change: transform;
   position: absolute;
@@ -288,7 +315,6 @@ function checkBounds() {
   transform-style: preserve-3d;
   transform-origin: center center;
   transform: translateZ(0);
-  filter: var(--filter);
 }
 
 @media (min-height: 800px) {
