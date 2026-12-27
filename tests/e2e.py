@@ -716,6 +716,29 @@ with sync_playwright() as p:
         check(still and page.get_by_text(done, exact=True).count() == 1 and not seen, f"soupir cyclique /{lang} : 25 cycles, puis fin, sans erreur {seen}")
         ctx.close()
 
+    # Respiration guidée : chaque rythme a ses sons
+    ctx = browser.new_context(**phone, service_workers="block")
+    page = ctx.new_page()
+    seen = watch(page)
+    sounds = set()
+    page.on("response", lambda r: sounds.add(r.url.split("/")[-1]) if r.url.endswith(".mp3") and r.ok else None)
+    page.clock.install()
+    for name, steps, expected in (("Cohérence cardiaque", (5000,), {"5-5-in.mp3", "5-5-out.mp3"}), ("Respiration Carrée", (4000, 4000), {"4-4-4-4-in-rest.mp3", "4-4-4-4-out-rest.mp3"}),
+                                  ("Technique 4-7-8", (4000, 7000), {"4-7-8-in-rest.mp3", "4-7-8-out.mp3"}), ("Énergisant 4-4-6", (4000, 4000), {"4-4-6-in-rest.mp3", "4-4-6-out.mp3"}),
+                                  ("Réinitialisation Rapide", (3000, 3000), {"3-3-3-in-rest.mp3", "3-3-3-out.mp3"})):
+        page.goto(f"{BASE}guided-breathing/", wait_until="networkidle")
+        sounds.clear()
+        page.get_by_role("button", name=name).first.click()
+        page.locator("main").get_by_role("checkbox").check()
+        page.get_by_role("button", name=name).last.click()
+        page.locator("main .text-2xl.font-light").wait_for()
+        for wait in steps:
+            page.clock.fast_forward(wait)
+        page.wait_for_timeout(300)
+        check(sounds == expected, f"respiration guidée : sons de « {name} » {sorted(sounds)}")
+    check(not seen, f"respiration guidée : sons sans erreur {seen}")
+    ctx.close()
+
     # Choix visibles au toucher : l'élément sélectionné est seul marqué, avec une coche et un contour
     options = {k: v for k, v in p.devices["Pixel 7"].items() if k != "default_browser_type"}
     for scheme in ("light", "dark"):
