@@ -21,8 +21,8 @@
         </button>
         <p class="mt-2 text-sm text-gray-600 dark:text-slate-300">{{ $t('carnet.unlock.withoutText') }}</p>
         <p class="mt-5 border-l-4 border-red-600 pl-3 text-gray-800 dark:text-slate-100">
-          {{ $t('carnet.unlock.help') }}
-          <a href="tel:3114" class="mt-1 block py-1 text-lg font-semibold text-red-700 underline dark:text-red-300">3114</a>
+          {{ $t('carnet.unlock.help', { number: line.phone, details: line.details, danger: dangerText(country, lang) }) }}
+          <a :href="telHref(line.phone)" class="mt-1 block py-1 text-lg font-semibold text-red-700 underline dark:text-red-300">{{ line.phone }}</a>
         </p>
       </div>
     </div>
@@ -30,6 +30,10 @@
 </template>
 
 <script setup>
+import { crisisLine, dangerText, telHref } from '~/data/helpResources'
+
+const { country, lang } = useCountry()
+const line = computed(() => crisisLine(country.value, lang.value))
 const { state } = useCarnet()
 const gate = ref(null)
 

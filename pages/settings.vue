@@ -29,6 +29,13 @@
           <p id="version-help" :class="body">{{ $t('carnet.settings.version.help') }} <template v-if="tablette">{{ $t('carnet.settings.version.tablet') }}</template></p>
         </div>
 
+        <!-- Pays des numéros d'aide : sur la tablette aussi -->
+        <div :class="card">
+          <h2 :class="heading">{{ $t('country.title') }}</h2>
+          <CountrySelect label-hidden class="mb-3" />
+          <p :class="body">{{ $t('country.help') }} <template v-if="tablette">{{ $t('country.tablet') }}</template></p>
+        </div>
+
         <p v-if="state.status === 'none'" :class="body">{{ $t('carnet.settings.none') }}</p>
         <div v-if="state.available && ['none', 'locked', 'broken'].includes(state.status)" :class="card"><NotebookOpen /></div>
 

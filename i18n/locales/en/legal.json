@@ -6,7 +6,7 @@
     "footerPrivacy": "Privacy",
     "footerTerms": "Legal notice",
     "footerSupport": "Help and contact",
-    "seeResources": "Get help in France",
+    "seeResources": "Get help",
     "privacyLink": "Read the Privacy page"
   },
   "privacy": {
@@ -46,6 +46,7 @@
           "your 'Later' (valid for 30 days) or 'Don't offer again' choice when the site offers to be installed;",
           "the sound setting of the fidget spinner;",
           "your choice of the “Teen” version of the texts, if you made it in the Settings;",
+          "the country for help numbers, if you chose it yourself (otherwise it is worked out from your device's time zone and language, without being stored);",
           "your display preference (light or dark), if any;",
           "a copy of the site's pages, so it works without a connection."
         ],
@@ -158,7 +159,7 @@
         "paragraphs": [
           "The site's content is for information and well-being. It does not replace medical advice, diagnosis or treatment. The site is not a medical device.",
           "Questionnaire results are not a diagnosis: only a healthcare professional can interpret them in your situation.",
-          "The site is not an emergency service. In distress or danger in France: 3114 (national suicide prevention line, 24/7), 15 (emergency medical service) or 112."
+          "The site is not an emergency service. In distress or danger in France: 3114 (national suicide prevention line, 24/7), 15 (emergency medical service) or 112. For other countries, see the “Getting help” page."
         ]
       },
       {
@@ -228,14 +229,14 @@
           "Sensory tools (bubbles, stress ball, fidget spinner) and sound therapy",
           "Self-assessment questionnaires (in French), with PDF export",
           "An optional journal: notes, exercise history, questionnaires, worksheets to come back to on another day",
-          "A page to understand anxiety and a page to get help in France"
+          "A page to understand anxiety and a page to get help, with numbers for several countries"
         ]
       },
       {
         "title": "Contact us",
         "paragraphs": [
           "Contact is through the project's GitHub repository. A (free) GitHub account is needed to post; messages are public: do not include any personal or health information.",
-          "This contact does not provide medical follow-up or quick replies. If you are struggling, call 3114 in France (24/7) or, in immediate danger, 15 or 112."
+          "This contact does not provide medical follow-up or quick replies. If you are struggling, call 3114 in France (24/7) or, in immediate danger, 15 or 112. For other countries, see the “Getting help” page."
         ],
         "links": [
           {

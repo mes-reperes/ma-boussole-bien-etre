@@ -244,6 +244,7 @@ import { buildReport, downloadReportPdf } from '~/utils/assessmentExport'
 const route = useRoute()
 const { tablette, tabletteText, exports } = useTablette()
 const { locale } = useI18n()
+const { country } = useCountry()
 const localePath = useLocalePath()
 
 const def = getAssessment(route.params.slug)
@@ -358,7 +359,7 @@ async function exportPdf() {
   exporting.value = true
   exportError.value = ''
   try {
-    const report = buildReport(def, answers.value, { extraAnswer: extraAnswer.value, name: reportName.value, date: keptOn.value || new Date() })
+    const report = buildReport(def, answers.value, { extraAnswer: extraAnswer.value, name: reportName.value, date: keptOn.value || new Date(), country: country.value })
     await downloadReportPdf(report, def.shortName)
   } catch (e) {
     console.error(e)

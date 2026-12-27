@@ -31,7 +31,7 @@
       "forgot": "I forgot my code",
       "forgotText": "The code cannot be recovered. To start afresh, the journal on this device has to be erased. If you exported it, the file asks for the code it had on that day.",
       "forgotErase": "Erase the journal on this device",
-      "help": "Need help right now, in France: 3114, free, 24/7. In immediate danger, 15 or 112. Elsewhere, call your local emergency number."
+      "help": "Need help right now: {number}, {details}. In immediate danger, {danger}. In another country, call your local emergency number."
     },
     "keep": {
       "button": "Keep in my journal",

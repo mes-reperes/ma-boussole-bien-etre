@@ -158,6 +158,11 @@ export default defineNuxtConfig({
     },
   },
 
+  // Les liens « sms: » ne sont pas des pages : à ne pas vérifier
+  linkChecker: {
+    excludeLinks: [/^sms:/],
+  },
+
   site: {
     url: SITE_URL,
     name: 'Ma boussole bien-être',

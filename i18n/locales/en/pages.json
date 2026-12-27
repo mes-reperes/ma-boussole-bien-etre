@@ -19,6 +19,14 @@
       ]
     }
   },
+  "country": {
+    "title": "Country for help numbers",
+    "label": "Country for help numbers",
+    "auto": "Automatic",
+    "detected": ": {country}",
+    "help": "The emergency numbers and helplines shown in Ma boussole are those of this country. By default, it is worked out from your device's time zone, without sending anything.",
+    "tablet": "This choice is not saved on the tablet."
+  },
   "resources": {
     "title": "Additional Resources",
     "professional": {
@@ -32,8 +40,8 @@
       ]
     },
     "organizations": {
-      "title": "Mental health organisations in France",
-      "description": "Reliable sources of information and support in France:",
+      "title": "Mental health organisations",
+      "description": "Reliable sources of information and support:",
       "list": [
         {
           "name": "Psycom – Mental health information",

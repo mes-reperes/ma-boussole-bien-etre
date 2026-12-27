@@ -48,7 +48,7 @@
           "A panic attack is a sudden surge of intense fear, with a feeling that disaster is about to happen, although there is no real danger. It comes with very alarming sensations: palpitations, sweating, trembling, shortness of breath, chest discomfort, dizziness, a sense of unreality, fear of dying or going mad.",
           "The attack builds within minutes and then subsides on its own, usually within about half an hour. However frightening it is, it is not dangerous in itself. During an attack, slowing your breathing and coming back to your senses (5-4-3-2-1 grounding) can help you get through it."
         ],
-        "warning": "For a first attack, or if in doubt (chest pain, unusual faintness), see a doctor or call 15 (or 112): only a doctor can rule out a physical cause."
+        "warning": "For a first attack, or if in doubt (chest pain, unusual faintness), see a doctor or call 15 or 112 in France, or your local emergency number: only a doctor can rule out a physical cause."
       },
       {
         "id": "avoidance",
@@ -85,7 +85,7 @@
       }
     ],
     "toolsTitle": "Tools to support you",
-    "helpCta": "Getting help in France",
+    "helpCta": "Getting help",
     "source": "Main source: 'Anxiety and phobic disorders' brochure by Psycom (French public body for mental health information).",
     "homeCta": "Understand anxiety in a few minutes",
     "metaTitle": "Understanding anxiety - alarm, vicious circle, panic attacks",
