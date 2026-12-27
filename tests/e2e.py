@@ -518,6 +518,15 @@ with sync_playwright() as p:
             if missing:
                 page.route("**/peaceful-visualization/**/*.mp3", lambda r: r.abort())
             page.goto(f"{BASE}{lang}peaceful-visualization/", wait_until="networkidle")
+            if not missing:  # anciens enregistrements gardés en mémoire : effacés, sans toucher aux autres sons
+                page.evaluate("""async (base) => {
+                    const cache = await caches.open('mbb-audios');
+                    for (const f of ['peaceful-visualization/fr/cozyRainyCabin/01.mp3', 'peaceful-visualization/fr/cozyRainyCabin/p01.mp3', 'nature-sounds/waves.mp3'])
+                        await cache.put(`${base}audios/${f}`, new Response('x'));
+                }""", BASE)
+                page.reload(wait_until="networkidle")
+                left = page.evaluate("async () => (await (await caches.open('mbb-audios')).keys()).map((r) => r.url.split('/').pop()).sort()")
+                check(left == ["p01.mp3", "waves.mp3"], f"{label} : anciens sons effacés ({left})")
             page.evaluate("""() => { window.__lent = true; window.__textes = new Set();
                 new MutationObserver(() => { const p = document.querySelector('canvas ~ div p'); if (p) __textes.add(p.innerText); })
                     .observe(document.body, { subtree: true, childList: true, characterData: true }); }""")

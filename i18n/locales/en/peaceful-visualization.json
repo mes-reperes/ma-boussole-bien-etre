@@ -29,7 +29,7 @@
         "soundscape": "Mountain wind",
         "atmosphere": "Cool, crisp air",
         "guidance": [
-          "Settle in comfortably. You can close your eyes, or let your gaze rest somewhere. I invite you to imagine a sunrise in the mountains. The images may be clear, blurry, or change along the way. Anything is fine.",
+          "Make yourself comfortable. You can close your eyes, or let your gaze rest somewhere. I invite you to imagine a sunrise in the mountains. The images may be clear, blurry, or change along the way. Anything is fine.",
           "To begin, simply notice your breathing. The air coming in, the air going out. There is nothing to change.",
           "It is still a little dark. You follow a wide path that climbs gently. Under your shoes, you hear the sound of small stones.",
           "The air is cool. It smells of damp grass and stone. You are wearing a warm jacket, and your hands are snug in your pockets.",
@@ -53,7 +53,7 @@
         "soundscape": "Birdsong & leaves",
         "atmosphere": "Dappled sunlight",
         "guidance": [
-          "Settle in comfortably. You can close your eyes, or let your gaze rest somewhere. I invite you to imagine a clearing, in a quiet forest. The images may be clear, blurry, or change along the way. Anything is fine.",
+          "Make yourself comfortable. You can close your eyes, or let your gaze rest somewhere. I invite you to imagine a clearing, in a quiet forest. The images may be clear, blurry, or change along the way. Anything is fine.",
           "To begin, simply notice your breathing. The air coming in, the air going out. There is nothing to change.",
           "You are walking along a small path, between the trees. The ground is springy. With each step, the leaves make a soft sound under your feet.",
           "It is morning. The air is mild, and a little damp. It smells of earth, moss and wood.",
@@ -77,7 +77,7 @@
         "soundscape": "Ocean waves",
         "atmosphere": "Sea breeze",
         "guidance": [
-          "Settle in comfortably. You can close your eyes, or let your gaze rest somewhere. I invite you to imagine a quiet beach. The images may be clear, blurry, or change along the way. Anything is fine.",
+          "Make yourself comfortable. You can close your eyes, or let your gaze rest somewhere. I invite you to imagine a quiet beach. The images may be clear, blurry, or change along the way. Anything is fine.",
           "To begin, simply notice your breathing. The air coming in, the air going out. There is nothing to change.",
           "You arrive along a small sandy path, between the tall grasses. You can already hear the sea, without seeing it yet. A wide, steady sound, a little further on.",
           "At the end of the path, the beach opens out in front of you. It is wide and calm. It is late afternoon. The light is soft, and slightly golden.",
@@ -101,7 +101,7 @@
         "soundscape": "Water flowing",
         "atmosphere": "Flower fragrances",
         "guidance": [
-          "Settle in comfortably. You can close your eyes, or let your gaze rest somewhere. I invite you to imagine a quiet garden. The images may be clear, blurry, or change along the way. Anything is fine.",
+          "Make yourself comfortable. You can close your eyes, or let your gaze rest somewhere. I invite you to imagine a quiet garden. The images may be clear, blurry, or change along the way. Anything is fine.",
           "To begin, simply notice your breathing. The air coming in, the air going out. There is nothing to change.",
           "In front of you, there is an old stone wall, covered with ivy. In the middle of the wall, a small wooden door. It is slightly open.",
           "You push the door. The garden is there, peaceful, sheltered from the wind. A path of pale gravel leads between the flowers.",
@@ -125,7 +125,7 @@
         "soundscape": "Night sounds",
         "atmosphere": "Cool night air",
         "guidance": [
-          "Settle in comfortably. You can close your eyes, or let your gaze rest somewhere. I invite you to imagine a meadow, on a summer night. The images may be clear, blurry, or change along the way. Anything is fine.",
+          "Make yourself comfortable. You can close your eyes, or let your gaze rest somewhere. I invite you to imagine a meadow, on a summer night. The images may be clear, blurry, or change along the way. Anything is fine.",
           "To begin, simply notice your breathing. The air coming in, the air going out. There is nothing to change.",
           "The day is ending. On the horizon, a line of light remains, orange and pink. Above it, the sky is turning dark blue.",
           "You are walking through the grass, along a small path. The tall grasses touch your hands. The air is mild. It smells of hay and flowers.",
@@ -149,7 +149,7 @@
         "soundscape": "Rain on roof",
         "atmosphere": "Fireplace warmth",
         "guidance": [
-          "Settle in comfortably. You can close your eyes, or let your gaze rest somewhere. I invite you to imagine a cabin, on a rainy evening. The images may be clear, blurry, or change along the way. Anything is fine.",
+          "Make yourself comfortable. You can close your eyes, or let your gaze rest somewhere. I invite you to imagine a cabin, on a rainy evening. The images may be clear, blurry, or change along the way. Anything is fine.",
           "To begin, simply notice your breathing. The air coming in, the air going out. There is nothing to change.",
           "You are on a path, among the trees. A few drops are starting to fall. In front of you, a window is lit. It is the cabin.",
           "You open the door. Inside, it is warm. The light is soft, and slightly golden. The air smells of wood and fire.",
@@ -173,7 +173,7 @@
         "soundscape": "Gentle water lapping",
         "atmosphere": "Cool morning mist",
         "guidance": [
-          "Settle in comfortably. You can close your eyes, or let your gaze rest somewhere. I invite you to imagine the edge of a lake, early in the morning. The images may be clear, blurry, or change along the way. Anything is fine.",
+          "Make yourself comfortable. You can close your eyes, or let your gaze rest somewhere. I invite you to imagine the edge of a lake, early in the morning. The images may be clear, blurry, or change along the way. Anything is fine.",
           "To begin, simply notice your breathing. The air coming in, the air going out. There is nothing to change.",
           "The day is only just beginning. You are walking along a path lined with fir trees. The grass is covered with dew. Everything is calm.",
           "Between the trees, you catch sight of the lake. It is wide and smooth. Above the water, a light mist is floating, almost still.",
@@ -197,7 +197,7 @@
         "soundscape": "Soft spring and breeze",
         "atmosphere": "Warm sunset glow",
         "guidance": [
-          "Settle in comfortably. You can close your eyes, or let your gaze rest somewhere. I invite you to imagine an oasis, in the middle of the desert. The images may be clear, blurry, or change along the way. Anything is fine.",
+          "Make yourself comfortable. You can close your eyes, or let your gaze rest somewhere. I invite you to imagine an oasis, in the middle of the desert. The images may be clear, blurry, or change along the way. Anything is fine.",
           "To begin, simply notice your breathing. The air coming in, the air going out. There is nothing to change.",
           "It is the end of the day. The great heat has passed. Around you, the dunes are golden, with long blue shadows.",
           "In front of you, there are palm trees. You walk towards them, on the soft sand. With each step, the air becomes a little cooler.",
@@ -221,7 +221,7 @@
         "soundscape": "Soft high-altitude breeze",
         "atmosphere": "Weightless calm",
         "guidance": [
-          "Settle in comfortably. You can close your eyes, or let your gaze rest somewhere. I invite you to imagine a refuge, among the clouds. The images may be clear, blurry, or change along the way. Anything is fine.",
+          "Make yourself comfortable. You can close your eyes, or let your gaze rest somewhere. I invite you to imagine a refuge, among the clouds. The images may be clear, blurry, or change along the way. Anything is fine.",
           "To begin, simply notice your breathing. The air coming in, the air going out. There is nothing to change.",
           "In front of you, there is a wide staircase, made of pale stone. It climbs gently. A solid handrail goes with you.",
           "You climb at your own pace. Around you, there is a white, bright mist. It is cool and light on your skin.",
