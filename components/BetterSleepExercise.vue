@@ -12,7 +12,7 @@
 
       <!-- Accueil -->
       <div v-if="view === 'home'" class="grid gap-3">
-        <button v-if="ongoing" type="button" :class="[entry, 'border-l-8']" @click="resume(ongoing)"><Icon name="ph:arrow-counter-clockwise" class="flex-shrink-0 text-2xl" aria-hidden="true" /> {{ tv('ongoing', { change: changeName(ongoing.data.change) }) }}</button>
+        <button v-if="ongoing" type="button" :class="[entry, 'border-l-8']" @click="resume(ongoing)"><Icon name="ph:arrow-counter-clockwise" class="flex-shrink-0 text-2xl" aria-hidden="true" /> {{ tv('ongoing', { change: goal(ongoing.data.change) }) }}</button>
         <button type="button" :class="entry" @click="nightOpen = true"><Icon name="ph:moon" class="flex-shrink-0 text-2xl" aria-hidden="true" /> {{ tv('entries.night') }}</button>
         <button type="button" :class="entry" @click="openEvening"><Icon name="ph:lamp" class="flex-shrink-0 text-2xl" aria-hidden="true" /> {{ tv('entries.evening') }}</button>
         <button type="button" :class="entry" @click="show('day')"><Icon name="ph:sun-horizon" class="flex-shrink-0 text-2xl" aria-hidden="true" /> {{ tv('entries.day') }}</button>
@@ -73,11 +73,18 @@
               </button>
             </li>
           </ul>
+          <SleepSubstances />
+        </template>
+
+        <!-- Ancien essai « alcool et cannabis », gardé dans un carnet : il n'est plus présenté comme un essai -->
+        <template v-else-if="!SLEEP_CHANGES.includes(trial.change)">
+          <SleepSubstances />
+          <button type="button" class="no-print" :class="secondary" @click="other">{{ tv('day.other') }}</button>
         </template>
 
         <template v-else>
           <div class="border-l-4 border-indigo-700 bg-indigo-50 p-4 dark:bg-indigo-900/20">
-            <p class="mb-2 font-semibold text-gray-800 dark:text-slate-100"><Icon name="ph:check-circle-fill" class="mr-1 align-[-2px] text-indigo-700 dark:text-indigo-300" aria-hidden="true" />{{ tv('day.trying', { change: changeName(trial.change) }) }}</p>
+            <p class="mb-2 font-semibold text-gray-800 dark:text-slate-100"><Icon name="ph:check-circle-fill" class="mr-1 align-[-2px] text-indigo-700 dark:text-indigo-300" aria-hidden="true" />{{ tv('day.trying', { change: goal(trial.change) }) }}</p>
             <p class="mb-2" :class="body">{{ tv(`day.cards.${trial.change}.text`) }}</p>
             <p class="text-sm text-gray-600 dark:text-slate-300">{{ tv('day.since', { date: longDay(trial.start) }) }}</p>
           </div>
@@ -137,7 +144,7 @@
 </template>
 
 <script setup>
-import { SLEEP_CHANGES } from '~/utils/carnet'
+import { SLEEP_CHANGES, isUnfinished } from '~/utils/carnet'
 import { buildSheet } from '~/utils/sheetExport'
 import { localDay, trialToday } from '~/utils/sleepTrial'
 
@@ -186,7 +193,7 @@ async function show(name) {
 }
 
 const mine = computed(() => state.value.entries.filter((e) => e.type === 'better-sleep'))
-const ongoing = computed(() => mine.value.find((e) => e.data.kind === 'day' && e.data.change && !e.data.review))
+const ongoing = computed(() => mine.value.find(isUnfinished))
 const followed = computed(() => !!find(dayId.value)) // essai gardé dans le carnet : lui seul se suit jour après jour
 const today = computed(() => trialToday(trial.value))
 
@@ -233,6 +240,7 @@ async function review(answer) {
 }
 
 const changeName = (c) => tv(`day.cards.${c}.name`)
+const goal = (c) => tv(`day.cards.${c}.goal`) // ce que la personne fait : un titre seul (« La sieste ») peut se lire de travers
 const colon = computed(() => (locale.value === 'en' ? ': ' : ' : '))
 const longDay = (iso) => new Date(`${iso}T12:00`).toLocaleDateString(locale.value === 'en' ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })
 const eveningItems = computed(() => tl('evening.items').map((i) => rt(i)))
@@ -254,7 +262,7 @@ const morningLine = (m) =>
 const dayReport = computed(() => {
   const { change, start: from, mornings, review: answer } = trial.value
   return buildSheet(labels.value, [
-    [tv('pdf.change'), `${changeName(change)}\n${tv(`day.cards.${change}.text`)}\n${tv('day.since', { date: longDay(from) })}`],
+    [tv('pdf.change'), `${goal(change)}\n${tv(`day.cards.${change}.text`)}\n${tv('day.since', { date: longDay(from) })}`],
     [tv('pdf.mornings'), mornings.map(morningLine).join('\n')],
     [tv('review.title'), answer && tv(`review.${answer}`)],
   ].filter(([, v]) => v))

@@ -158,7 +158,7 @@ function summary({ type, data }) {
   if (type === 'thought-record') return data.thought || data.situation
   if (type === 'worry-time') return worrySummary({ data })
   if (type === 'small-activities') return [data.activity, !data.outcome && data.plan].filter(Boolean).join(' · ')
-  return data.kind === 'evening' ? t('betterSleep.adult.evening.result') : data.change && t(`betterSleep.adult.day.cards.${data.change}.name`)
+  return data.kind === 'evening' ? t('betterSleep.adult.evening.result') : data.change && t(`betterSleep.adult.day.cards.${data.change}.goal`)
 }
 
 function look(e) {

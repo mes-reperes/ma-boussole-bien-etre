@@ -57,15 +57,15 @@
         "title": "Je change une chose dans mes journées",
         "text": "Choisissez une seule chose à essayer pendant une à deux semaines.",
         "cards": {
-          "wake": { "name": "Mon heure de lever", "text": "Se lever à peu près à la même heure chaque jour aide l'horloge du corps à se régler, même après une mauvaise nuit." },
-          "light": { "name": "La lumière du jour", "text": "Sortir ou se mettre près d'une fenêtre le matin aide le corps à distinguer le jour de la nuit." },
-          "bed": { "name": "Mon lit, pour dormir", "text": "Aller au lit quand le sommeil est là. Dans la journée, s'installer ailleurs si c'est possible." },
-          "caffeine": { "name": "Le café et les excitants", "text": "Le café, le thé, le cola et les boissons énergisantes agissent pendant des heures. Essayer sans, à partir du milieu d'après-midi, permet de voir la différence." },
-          "screens": { "name": "Les écrans le soir", "text": "La lumière et les contenus prenants tiennent éveillé·e. On peut baisser la luminosité, couper les notifications, ou poser l'écran un peu avant de dormir." },
-          "nap": { "name": "La sieste", "text": "Si une sieste fait du bien, une vingtaine de minutes en début d'après-midi gêne moins la nuit." },
-          "substances": { "name": "L'alcool et le cannabis", "text": "Ils peuvent aider à s'endormir, mais le sommeil est souvent moins réparateur. À terme, ils peuvent aggraver les troubles du sommeil et favoriser des symptômes dépressifs. En parler avec un·e soignant·e peut aider, sans jugement." }
+          "wake": { "goal": "Je me lève à peu près à la même heure chaque jour", "name": "Mon heure de lever", "text": "Se lever à peu près à la même heure chaque jour aide l'horloge du corps à se régler, même après une mauvaise nuit." },
+          "light": { "goal": "Je prends la lumière du jour le matin", "name": "La lumière du jour", "text": "Sortir ou se mettre près d'une fenêtre le matin aide le corps à distinguer le jour de la nuit." },
+          "bed": { "goal": "Je vais au lit quand le sommeil est là", "name": "Mon lit, pour dormir", "text": "Aller au lit quand le sommeil est là. Dans la journée, s'installer ailleurs si c'est possible." },
+          "caffeine": { "goal": "Je me passe de café et d'excitants à partir du milieu d'après-midi", "name": "Le café et les excitants", "text": "Le café, le thé, le cola et les boissons énergisantes agissent pendant des heures. Essayer sans, à partir du milieu d'après-midi, permet de voir la différence." },
+          "screens": { "goal": "Je m'éloigne des écrans un peu avant de dormir", "name": "Les écrans le soir", "text": "La lumière et les contenus prenants tiennent éveillé·e. On peut baisser la luminosité, couper les notifications, ou poser l'écran un peu avant de dormir." },
+          "nap": { "goal": "Je limite ma sieste à une vingtaine de minutes, en début d'après-midi", "name": "La sieste", "text": "Si une sieste fait du bien, une vingtaine de minutes en début d'après-midi gêne moins la nuit." },
+          "substances": { "goal": "À savoir : l'alcool et le cannabis", "name": "L'alcool et le cannabis", "text": "Ils peuvent donner l'impression d'aider à s'endormir, mais le sommeil est souvent moins réparateur. À terme, ils peuvent aggraver les troubles du sommeil et favoriser des symptômes dépressifs. En parler avec un·e soignant·e peut aider, sans jugement. Si vous buvez de l'alcool tous les jours, demandez un avis médical avant d'arrêter : un arrêt brutal peut être dangereux." }
         },
-        "trying": "J'essaie : « {change} », pendant une à deux semaines.",
+        "trying": "Pendant une à deux semaines, j'essaie ceci : « {change} ».",
         "since": "Commencé le {date}",
         "track": "Pour noter vos matins et faire le bilan, gardez cet essai dans votre carnet.",
         "other": "Choisir autre chose"
@@ -151,7 +151,7 @@
           "caffeine": { "text": "Les boissons énergisantes, le cola et le café agissent pendant des heures. Essayer sans, à partir du milieu d'après-midi, permet de voir la différence." },
           "screens": { "text": "La lumière, les messages et les vidéos qui s'enchaînent tiennent éveillé·e. Tu peux couper les notifications, baisser la luminosité ou poser ton téléphone un peu avant de dormir." },
           "nap": { "text": "Si une sieste te fait du bien, une vingtaine de minutes en début d'après-midi gêne moins la nuit." },
-          "substances": { "text": "Ils peuvent donner l'impression d'aider à s'endormir, mais le sommeil est souvent moins réparateur. À terme, ils peuvent aggraver les problèmes de sommeil et favoriser des symptômes dépressifs. Tu peux en parler avec un·e soignant·e, sans être jugé·e." }
+          "substances": { "text": "Ils peuvent donner l'impression d'aider à s'endormir, mais le sommeil est souvent moins réparateur. À terme, ils peuvent aggraver les problèmes de sommeil et favoriser des symptômes dépressifs. Tu peux en parler avec un·e soignant·e, sans être jugé·e. Si tu bois de l'alcool tous les jours, demande un avis médical avant d'arrêter : un arrêt brutal peut être dangereux." }
         },
         "track": "Pour noter tes matins et faire le bilan, garde cet essai dans ton carnet."
       },

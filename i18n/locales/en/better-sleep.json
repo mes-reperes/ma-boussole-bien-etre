@@ -57,15 +57,15 @@
         "title": "I change one thing in my days",
         "text": "Choose just one thing to try for one to two weeks.",
         "cards": {
-          "wake": { "name": "My wake-up time", "text": "Getting up at about the same time every day helps the body clock to settle, even after a bad night." },
-          "light": { "name": "Daylight", "text": "Going out or sitting by a window in the morning helps the body tell day from night." },
-          "bed": { "name": "My bed, for sleeping", "text": "Going to bed when sleep is there. During the day, settling somewhere else if possible." },
-          "caffeine": { "name": "Coffee and stimulants", "text": "Coffee, tea, cola and energy drinks act for hours. Trying without them from mid-afternoon shows whether it makes a difference." },
-          "screens": { "name": "Screens in the evening", "text": "Light and absorbing content keep you awake. You can lower the brightness, turn off notifications, or put the screen down a little before sleeping." },
-          "nap": { "name": "Naps", "text": "If a nap does you good, about twenty minutes in the early afternoon disturbs the night less." },
-          "substances": { "name": "Alcohol and cannabis", "text": "They can help you fall asleep, but sleep is often less restful. Over time, they can make sleep problems worse and contribute to depressive symptoms. Talking about it with a health professional can help, without judgement." }
+          "wake": { "goal": "I get up at about the same time every day", "name": "My wake-up time", "text": "Getting up at about the same time every day helps the body clock to settle, even after a bad night." },
+          "light": { "goal": "I get some daylight in the morning", "name": "Daylight", "text": "Going out or sitting by a window in the morning helps the body tell day from night." },
+          "bed": { "goal": "I go to bed when sleep is there", "name": "My bed, for sleeping", "text": "Going to bed when sleep is there. During the day, settling somewhere else if possible." },
+          "caffeine": { "goal": "I go without coffee and stimulants from mid-afternoon", "name": "Coffee and stimulants", "text": "Coffee, tea, cola and energy drinks act for hours. Trying without them from mid-afternoon shows whether it makes a difference." },
+          "screens": { "goal": "I put screens away a little before sleeping", "name": "Screens in the evening", "text": "Light and absorbing content keep you awake. You can lower the brightness, turn off notifications, or put the screen down a little before sleeping." },
+          "nap": { "goal": "I keep my nap to about twenty minutes, in the early afternoon", "name": "Naps", "text": "If a nap does you good, about twenty minutes in the early afternoon disturbs the night less." },
+          "substances": { "goal": "Good to know: alcohol and cannabis", "name": "Alcohol and cannabis", "text": "They can seem to help you fall asleep, but sleep is often less restful. Over time, they can make sleep problems worse and contribute to depressive symptoms. Talking about it with a health professional can help, without judgement. If you drink alcohol every day, get medical advice before stopping: stopping suddenly can be dangerous." }
         },
-        "trying": "I am trying: “{change}”, for one to two weeks.",
+        "trying": "For one to two weeks, I am trying this: “{change}”.",
         "since": "Started on {date}",
         "track": "To note your mornings and look back on them, keep this trial in your journal.",
         "other": "Choose something else"
@@ -131,7 +131,7 @@
           "bed": { "text": "Going to bed when sleep is there. If you use your room for everything, you can keep a corner, a chair or a cushion for the rest." },
           "caffeine": { "text": "Energy drinks, cola and coffee act for hours. Trying without them from mid-afternoon shows whether it makes a difference." },
           "screens": { "text": "Light, messages and videos that keep playing hold you awake. You can turn off notifications, lower the brightness or put your phone down a little before sleeping." },
-          "substances": { "text": "They can seem to help you fall asleep, but sleep is often less restful. Over time, they can make sleep problems worse and contribute to depressive symptoms. You can talk about it with a health professional, without being judged." }
+          "substances": { "text": "They can seem to help you fall asleep, but sleep is often less restful. Over time, they can make sleep problems worse and contribute to depressive symptoms. You can talk about it with a health professional, without being judged. If you drink alcohol every day, get medical advice before stopping: stopping suddenly can be dangerous." }
         }
       },
       "review": { "difficult": "If nights are still difficult, these notes can help you talk about it with a health professional or an adult you trust." },

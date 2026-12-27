@@ -10,7 +10,8 @@
  * Par pays :
  *   crisis.support : lignes ouvertes 24 h/24, reprises dans les messages d'aide (la première sert aux phrases courtes) ;
  *   crisis.danger : numéros en cas de danger immédiat ;
- *   sections : rubriques de la page « Trouver de l'aide ». Un texte est soit une chaîne, soit { fr, en }.
+ *   sections : rubriques de la page « Trouver de l'aide ». Un texte est soit une chaîne, soit { fr, en } ;
+ *   substances : service dont le site est aussi proposé dans « Mieux dormir », sous l'information alcool et cannabis.
  */
 export const VERIFIED = { fr: '27 décembre 2026', en: '27 December 2026' }
 
@@ -188,6 +189,7 @@ export const COUNTRIES = {
             hours: { fr: 'Tous les jours de 8 h à 23 h', en: 'Every day from 8 am to 11 pm' },
             description: { fr: 'Anonyme, appel non surtaxé.', en: 'Anonymous, standard call rate.' },
             url: 'https://www.alcool-info-service.fr/',
+            substances: true,
           },
           {
             name: 'Drogues Info Service',
@@ -195,6 +197,7 @@ export const COUNTRIES = {
             hours: { fr: 'Tous les jours de 8 h à 23 h', en: 'Every day from 8 am to 11 pm' },
             description: { fr: 'Anonyme et gratuit.', en: 'Anonymous and free.' },
             url: 'https://www.drogues-info-service.fr/',
+            substances: true,
           },
           {
             name: 'Joueurs Info Service',
@@ -423,6 +426,7 @@ export const COUNTRIES = {
             hours: H24,
             description: { fr: 'Information et conseils sur les drogues. Aussi par SMS au 82111.', en: 'Information and advice about drugs. You can also text 82111.' },
             url: 'https://www.talktofrank.com/',
+            substances: true,
           },
           {
             name: { fr: 'Ligne nationale jeux d’argent', en: 'National Gambling Helpline' },
@@ -976,6 +980,7 @@ export const COUNTRIES = {
             hours: H24,
             description: { fr: 'Information et soutien, aussi par tchat.', en: 'Information and support, also by webchat.' },
             url: 'https://alcoholdrughelp.org.nz/',
+            substances: true,
           },
         ],
       },
