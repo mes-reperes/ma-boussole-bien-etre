@@ -13,6 +13,10 @@ class BreathingAudio {
         inhale: asset('/audios/breathing/breath-in.mp3'),
         exhale: asset('/audios/breathing/breath-out.mp3')
       },
+      coherence: {
+        inhale: asset('/audios/breathing/5-5-in.mp3'),
+        exhale: asset('/audios/breathing/5-5-out.mp3')
+      },
       box: {
         inhale: asset('/audios/breathing/4-4-4-4-in-rest.mp3'),
         exhale: asset('/audios/breathing/4-4-4-4-out-rest.mp3')
