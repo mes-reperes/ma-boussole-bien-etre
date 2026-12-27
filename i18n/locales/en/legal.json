@@ -61,13 +61,14 @@
         ],
         "list": [
           "the notes you write;",
+          "the mood you note, from 0 to 10, with the day and time;",
           "the worksheets you choose to keep ('Questioning a Thought', 'Worry Time', 'Small Activities', 'Sleeping Better'), and the morning notes you add to them;",
           "the questionnaires you choose to keep: your answers and the date;",
           "if you leave the history on, the names of the exercises you do, with the date and time."
         ],
         "after": [
           "The journal is kept in your browser's storage, on your device. It is not sent anywhere, and the site's publisher has no access to it. It is kept until you erase it. Your browser may also erase it, for example if you clear its data or if space runs out.",
-          "This content may be about your health, especially answers to questionnaires. In the Settings, you can set a code: it is asked for on opening, and the journal is encrypted on the device. Without a code, anyone using your device can read the journal. A forgotten code cannot be recovered.",
+          "This content may be about your health, especially the mood you note and answers to questionnaires. The curves are drawn on your device, from what you have kept. In the Settings, you can set a code: it is asked for on opening, and the journal is encrypted on the device. Without a code, anyone using your device can read the journal. A forgotten code cannot be recovered.",
           "You can export the journal to a file, to import it on another device. This file is encrypted if the journal has a code, or if you choose one for the file. Once exported, it is your responsibility.",
           "When the exercises open inside Mon PCC, nothing is added to the journal and no code is asked for."
         ]
@@ -228,7 +229,7 @@
           "Worry time and the self-compassion break",
           "Sensory tools (bubbles, stress ball, fidget spinner) and sound therapy",
           "Self-assessment questionnaires (in French), with PDF export",
-          "An optional journal: notes, exercise history, questionnaires, worksheets to come back to on another day",
+          "An optional journal: notes, mood of the day, exercise history, questionnaires, worksheets to come back to on another day",
           "A page to understand anxiety and a page to get help, with numbers for several countries"
         ]
       },
