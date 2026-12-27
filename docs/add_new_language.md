@@ -190,7 +190,7 @@ The Peaceful Visualization exercise supports audio narration for each scene. Thi
 
 The voice is computer-generated with Qwen3-TTS (Apache 2.0). Never use a model or voice with a "non-commercial" licence, and never imitate a real person.
 
-1. Add a reference recording and its text in `scripts/body-scan-audio/voix/{locale}/`, and the language name in `generer.py`.
+1. Add a reference recording and its text in `scripts/body-scan-audio/voix/{locale}/`, and the language and voice names in `generer.py`.
 2. Record, then prepare the files:
 
 ```bash

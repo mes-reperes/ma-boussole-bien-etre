@@ -51,7 +51,7 @@ def breaths(y, rate):
     """Respirations fortes : [(début, fin, niveau par rapport à la voix)], en échantillons et dB.
     Son non voisé, faible, d'au moins 0,14 s et précédé d'un silence (sinon c'est une consonne)."""
     n, window = int(TRAME * rate), int(0.03 * rate)
-    low, high = rate // 400, rate // 110
+    low, high = rate // 400, rate // 75
     level, voiced = [], []
     for k in range(0, len(y) - window, n):
         s = y[k:k + window]
