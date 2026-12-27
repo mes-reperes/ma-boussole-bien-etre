@@ -39,19 +39,22 @@
       <p class="text-lg">{{ tablette ? '' : tv('night.phone') }} {{ tv('night.goodNight') }}</p>
       <p class="border-t border-slate-600 pt-4 leading-relaxed">
         <template v-if="tablette">{{ tabletteText.crisis }}</template>
-        <template v-else>{{ crisis[0] }}<a href="tel:3114" class="inline-block py-1 font-semibold text-white underline">3114</a>{{ crisis[1] }}</template>
+        <template v-else>{{ crisis[0] }}<a :href="telHref(line.phone)" class="inline-block py-1 font-semibold text-white underline">{{ line.phone }}</a>{{ crisis[1] }}</template>
       </p>
     </div>
   </dialog>
 </template>
 
 <script setup>
+import { crisisLine, telHref } from '~/data/helpResources'
+
 const emit = defineEmits(['close'])
 const { t } = useI18n()
 const localePath = useLocalePath()
 const { tv } = useVersionText('betterSleep')
 const { tablette, tabletteText } = useTablette()
 const { getTechnique } = useTechniques()
+const { country, lang } = useCountry()
 const { state, add } = useCarnet()
 
 // Raison → exercices proposés
@@ -70,7 +73,8 @@ const opening = ref(false)
 const failed = ref(false)
 const current = computed(() => REASONS.find((r) => r.key === reason.value))
 const linkName = (l) => (l === 'resources' ? tv('night.help') : t(`techniques.${getTechnique(l).id}.name`))
-const crisis = computed(() => tv('night.crisis').split('3114'))
+const line = computed(() => crisisLine(country.value, lang.value))
+const crisis = computed(() => tv('night.crisis', { number: line.value.phone, details: line.value.details }).split(line.value.phone))
 const button = 'inline-flex flex-shrink-0 items-center gap-2 border border-slate-400 px-4 py-2 text-slate-100'
 
 // Fenêtre native : le reste de la page devient inactif, et la touche Échap la ferme

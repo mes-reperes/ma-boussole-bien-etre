@@ -48,7 +48,7 @@
           "Une crise d'angoisse (ou attaque de panique) est une montée soudaine d'une peur intense, avec l'impression qu'une catastrophe va arriver, alors qu'il n'y a pas de danger réel. Elle s'accompagne de sensations très impressionnantes : palpitations, sueurs, tremblements, souffle court, gêne dans la poitrine, vertiges, impression d'irréalité, peur de mourir ou de devenir fou.",
           "La crise monte en quelques minutes puis s'apaise d'elle-même, généralement en une demi-heure environ. Aussi effrayante soit-elle, elle n'est pas dangereuse en elle-même. Pendant une crise, ralentir sa respiration et revenir à ses sens (ancrage 5-4-3-2-1) peut aider à la traverser."
         ],
-        "warning": "Lors d'une première crise, ou en cas de doute (douleur dans la poitrine, malaise inhabituel), consultez ou appelez le 15 : seul un médecin peut écarter une cause physique."
+        "warning": "Lors d'une première crise, ou en cas de doute (douleur dans la poitrine, malaise inhabituel), consultez ou appelez le 15 (dans un autre pays, le numéro d'urgence local) : seul un médecin peut écarter une cause physique."
       },
       {
         "id": "avoidance",
@@ -85,7 +85,7 @@
       }
     ],
     "toolsTitle": "Des outils pour vous accompagner",
-    "helpCta": "Trouver de l'aide en France",
+    "helpCta": "Trouver de l'aide",
     "source": "Source principale : brochure « Troubles anxieux et phobiques » de Psycom (organisme public d'information sur la santé mentale).",
     "homeCta": "Comprendre l'anxiété en quelques minutes",
     "metaTitle": "Comprendre l'anxiété - alarme, cercle vicieux, crise d'angoisse",

@@ -131,6 +131,38 @@ with sync_playwright() as p:
     notice = page.get_by_role("alert").first.inner_text()
     check("Need help right now?" in notice and "3114" in notice, "message d'aide en anglais sur les pages anglaises")
 
+    # Ressources d'aide : étiquettes, pays déduit de l'appareil ou choisi, et messages d'aide du même pays
+    for lang, zone, tel, auto, other, text in (
+        ("", "Europe/Paris", "3114", "Automatique : France", "Belgique", "24 h/24 et 7 j/7"),
+        ("en/", "Europe/London", "116123", "Automatic: United Kingdom", "Belgium", "24/7"),
+    ):
+        name = f"aide {'en anglais' if lang else 'en français'}"
+        local = browser.new_context(**phone, timezone_id=zone, service_workers="block")
+        tab = local.new_page()
+        tab_seen = watch(tab)
+        tab.goto(f"{BASE}{lang}resources/", wait_until="networkidle")
+        choice = tab.locator("main select")
+        check(choice.locator("option:checked").inner_text() == auto and tab.locator(f"main a[href='tel:{tel}']").count() == 1, f"{name} : pays de l'appareil")
+        check(tab.evaluate("localStorage.getItem('mbb-country')") is None, f"{name} : pays déduit, rien d'enregistré")
+        labels = tab.locator("main nav a")
+        titles = tab.locator("main section h2")
+        check(labels.count() == titles.count() > 5, f"{name} : {labels.count()} étiquettes, une par rubrique")
+        labels.last.click()
+        tab.wait_for_timeout(1200)
+        check(titles.last.evaluate("(h) => h === document.activeElement && h.getBoundingClientRect().top >= 60 && h.getBoundingClientRect().top < innerHeight"), f"{name} : une étiquette mène à sa rubrique")
+        check(tab.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"{name} : pas de débordement")
+        choice.select_option(label=other)
+        check(tab.locator("main a[href='tel:080032123']").count() == 1 and not tab.locator(f"main a[href='tel:{tel}']").count(), f"{name} : autre pays choisi")
+        tab.goto(f"{BASE}{lang}self-tests/", wait_until="networkidle")
+        alert = tab.get_by_role("alert").first
+        check("0800 32 123" in alert.inner_text() and "3114" not in alert.inner_text() and text in alert.inner_text(), f"{name} : message d'aide du pays choisi, gardé au retour")
+        tab.goto(f"{BASE}{lang}settings/", wait_until="networkidle")
+        check(tab.locator("main select option:checked").inner_text() == other, f"{name} : choix repris dans les Réglages")
+        tab.locator("main select").select_option("")
+        check(tab.evaluate("localStorage.getItem('mbb-country')") is None, f"{name} : retour au pays de l'appareil")
+        check(not tab_seen, f"{name} : sans erreur ni appel extérieur {tab_seen}")
+        local.close()
+
     # 4. Export PDF de la fiche pensée, avec du HTML saisi : il doit rester du texte
     page.goto(f"{BASE}thought-record/", wait_until="networkidle")
     fields = {1: "#tr-situation", 3: "#tr-thought", 5: "#tr-for", 6: "#tr-alt"}

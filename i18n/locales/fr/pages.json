@@ -19,6 +19,14 @@
       ]
     }
   },
+  "country": {
+    "title": "Pays des numéros d'aide",
+    "label": "Pays des numéros d'aide",
+    "auto": "Automatique",
+    "detected": " : {country}",
+    "help": "Les numéros d'urgence et d'écoute de Ma boussole sont ceux de ce pays. Par défaut, il est déduit du fuseau horaire de votre appareil, sans rien envoyer.",
+    "tablet": "Ce choix n'est pas enregistré sur la tablette."
+  },
   "resources": {
     "title": "Ressources supplémentaires",
     "professional": {

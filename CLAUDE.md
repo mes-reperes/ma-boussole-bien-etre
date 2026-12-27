@@ -23,7 +23,8 @@ Ce fichier s'adresse à toute personne (ou assistant IA) qui modifie le dépôt.
 
 - Français par défaut, anglais sous `/en/`. Tout texte affiché existe dans les deux langues.
 - **Questionnaires** (`data/assessments.js`) : versions validées, à ne pas modifier sans vérifier la source.
-- Numéros d'aide (`data/helpResources.js`) : les revérifier sur les sites officiels avant toute modification.
+- **Ressources d'aide** (`data/helpResources.js`), reprises de Mon PCC à la demande du porteur du projet (son auteur) : par pays, en rubriques accessibles par des étiquettes, textes en « vous ». Les revérifier sur les sites officiels avant toute modification, mettre à jour `VERIFIED`, et **reporter la correction dans Mon PCC** (`js/resources.js`).
+- **Pays** (`composables/useCountry.js`) : déduit du fuseau horaire, sinon choisi sur la page d'aide ou dans les Réglages. Ne jamais écrire un numéro d'aide en dur dans un écran : utiliser `crisisLine()`, `dangerText()` ou `<CrisisNotice>`. Un pays inconnu donne « Autre pays », pas la France. Exceptions, en texte fixe : pages légales et « Comprendre l'anxiété », qui précisent que le numéro est celui de la France.
 
 - **Tri des outils** (décision du porteur du projet, 27 décembre 2026) : deux catégories sur l'accueil, « Pour s'apaiser maintenant » (scan corporel et relaxation musculaire compris) et « Cultiver son apaisement » (outils qui demandent plus d'anticipation) ; titres choisis par le porteur du projet. Ne pas parler d'apaisement « durable » (« lasting calm », « lasting peace »), qui peut évoquer la mort. Tout nouvel outil est rangé dans un groupe de `TOOL_CATEGORIES` (`composables/useTechniques.js`), sinon il n'apparaît pas sur l'accueil.
 - **Choix visibles** : un élément sélectionné se voit sans dépendre de la couleur seule (contour épais, fond et coche) et l'indique aux lecteurs d'écran (`aria-pressed` ou `aria-checked`). Ne pas mettre de style `hover:` sur l'élément sélectionné.
