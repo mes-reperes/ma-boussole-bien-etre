@@ -338,11 +338,85 @@ with sync_playwright() as p:
 
         # Absence de plus de 5 minutes : le carnet se referme
         away = "h => { Object.defineProperty(document, 'hidden', { value: h, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); }"
-        page.evaluate(away, True)
-        page.clock.fast_forward(6 * 60000)
-        page.evaluate(away, False)
+        def leave_and_return():
+            page.evaluate(away, True)
+            page.clock.fast_forward(6 * 60000)
+            page.evaluate(away, False)
+
+        def unlock():
+            gate.locator("input[type=password]").fill("bleu42")
+            gate.get_by_role("button", name=w["open"], exact=True).click()
+            gate.wait_for(state="detached")
+
+        leave_and_return()
         page.locator("main input[type=password]").wait_for()
         check("modifiée" not in page.content() and gate.count() == 0, f"{name} : refermé après une absence")
+
+        # Fiche du carnet affichée pendant l'absence : recouverte, retrouvée avec le code, quittée sans lui
+        page.locator("main input[type=password]").fill("bleu42")
+        page.locator("main").get_by_role("button", name=w["open"], exact=True).click()
+        page.locator("[data-type=self-test]").get_by_role("link", name=w["open"], exact=True).click()
+        score = page.get_by_text("Votre score")
+        score.wait_for()
+        leave_and_return()
+        gate.wait_for()
+        check(not score.is_visible() and gate.locator("a[href='tel:3114']").count() == 1, f"{name} : questionnaire masqué après une absence")
+        unlock()
+        check(score.is_visible(), f"{name} : questionnaire retrouvé avec le code")
+        leave_and_return()
+        gate.get_by_role("button", name=w["without"]).click()
+        gate.wait_for(state="detached")
+        check(score.count() == 0 and page.url.rstrip("/") == f"{BASE}{lang}".rstrip("/"), f"{name} : sans le code, retour à l'accueil {page.url}")
+
+        # Exercice en cours sans fiche du carnet : jamais interrompu
+        visit("thought-record/")
+        unlock()
+        page.locator("#tr-situation").fill("En cours")
+        leave_and_return()
+        page.wait_for_timeout(300)
+        check(gate.count() == 0 and page.locator("#tr-situation").input_value() == "En cours", f"{name} : exercice en cours non interrompu")
+
+        # Nuit : jamais recouverte, même avec une fiche du carnet derrière elle
+        visit("better-sleep/")
+        page.locator(".sektion .grid button").nth(1).click()
+        page.locator(".sektion input[type=text]").fill("Un rituel")
+        page.locator(".sektion input[type=text]").press("Enter")
+        button(w["keep"]).click()
+        page.locator("main input[type=password]").fill("bleu42")
+        page.locator("main [data-carnet]").get_by_role("button", name=w["open"], exact=True).click()
+        page.get_by_text(w["kept"]).wait_for()
+        page.locator(".sektion button.mb-4").click()
+        page.locator(".sektion .grid button").first.click()
+        night = page.locator("dialog")
+        night.locator("[aria-pressed]").first.click()
+        night.locator("textarea").fill("Pensée")
+        leave_and_return()
+        page.wait_for_timeout(300)
+        check(gate.count() == 0 and night.locator("textarea").input_value() == "Pensée" and night.locator("a[href='tel:3114']").is_visible(), f"{name} : écran de nuit non recouvert")
+        page.keyboard.press("Escape")
+        gate.wait_for()
+        unlock()
+
+        # Carnet refermé pendant un enregistrement : la note est gardée, chiffrée, et le carnet reste fermé
+        visit("notebook/")
+        unlock()
+        page.evaluate("""away => {
+            const decrypt = crypto.subtle.decrypt.bind(crypto.subtle), now = Date.now;
+            crypto.subtle.decrypt = (...a) => {
+                const result = decrypt(...a);
+                crypto.subtle.decrypt = decrypt;
+                eval(away)(true); Date.now = () => now() + 6 * 60000; eval(away)(false); Date.now = now;
+                return result;
+            };
+        }""".replace("eval(away)", f"({away})"), "")
+        page.locator("#carnet-note").fill("Note tardive")
+        button(w["add"]).click()
+        page.locator("main input[type=password]").wait_for()
+        page.wait_for_timeout(300)
+        check('"encrypted":true' in stored() and "tardive" not in stored() and page.locator("[data-type]").count() == 0, f"{name} : refermé pendant un enregistrement, toujours chiffré")
+        page.locator("main input[type=password]").fill("bleu42")
+        page.locator("main").get_by_role("button", name=w["open"], exact=True).click()
+        page.locator("[data-type=note]", has_text="tardive").wait_for()
 
         in_mon_pcc("carnet protégé")
         ctx.close()
@@ -361,6 +435,21 @@ with sync_playwright() as p:
             page.get_by_text(answer).wait_for()
         visit("notebook/")
         check(page.locator("[data-type=note]", has_text="modifiée").count() == 1 and page.locator("[data-type]").count() == 5, f"{name} : carnet retrouvé sur un autre téléphone")
+
+        # Code du fichier : 6 caractères au moins, demandé deux fois
+        visit("settings/")
+        for first, second in (("bleu4", "bleu4"), ("bleu42", "bleu43")):
+            page.locator("#file-code").fill(first)
+            page.locator("#file-code-2").fill(second)
+            button(w["export"]).click()
+            page.locator("form [role=alert]").wait_for()
+        check(page.get_by_role("status").count() == 0, f"{name} : code du fichier trop court ou mal répété refusé")
+        page.locator("#file-code-2").fill("bleu42")
+        with page.expect_download() as dl:
+            button(w["export"]).click()
+        dl.value.save_as(backup)
+        check('"encrypted":true' in backup.read_text(encoding="utf-8"), f"{name} : fichier protégé par son propre code")
+        visit("notebook/")
 
         # Suppression d'une entrée, puis de tout : le plan de Mon PCC n'est pas touché
         page.evaluate("localStorage.setItem('monpcc.v1', 'plan')")

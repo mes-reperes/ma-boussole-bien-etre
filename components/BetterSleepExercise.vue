@@ -170,7 +170,8 @@ const trial = ref(newTrial())
 const morning = ref(newMorning())
 const dayId = ref('')
 
-const openedId = useNotebookEntry('better-sleep', (data) => open(openedId.value, data))
+// L'écran de nuit s'utilise toujours sans code : une fiche ouverte derrière lui n'est recouverte qu'à sa fermeture
+const openedId = useNotebookEntry('better-sleep', (data) => open(openedId.value, data), () => !nightOpen.value && !!(dayId.value || eveningId.value))
 function open(id, data) {
   if (data.kind === 'evening') {
     ritual.value = data.ritual

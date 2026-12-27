@@ -11,6 +11,11 @@ import { CARNET_KEY, cleanEntry, emptyCarnet, keyFor, mergeCarnets, newEntry, ne
  * status : 'unknown' (pas encore lu), 'none', 'locked', 'open', 'broken' (illisible).
  */
 let key = null
+let closings = 0 // augmente à chaque fermeture : une opération en cours sait que le carnet s'est refermé entre-temps
+const forget = () => {
+  key = null
+  closings++
+}
 let pending = [] // activités finies pendant que le carnet s'est refermé : écrites à la réouverture
 let queue = Promise.resolve()
 
@@ -28,7 +33,7 @@ function exclusive(task) {
 }
 
 export function useCarnet() {
-  const state = useState('carnet', () => ({ available: false, status: 'unknown', hasCode: false, history: false, entries: [], gate: false }))
+  const state = useState('carnet', () => ({ available: false, status: 'unknown', hasCode: false, history: false, entries: [], gate: false, held: false }))
 
   function show(status, carnet = null, hasCode = false) {
     Object.assign(state.value, {
@@ -46,25 +51,30 @@ export function useCarnet() {
     try {
       env = read()
     } catch {
-      key = null
+      forget()
       return show('broken')
     }
     if (!env) {
-      key = null
+      forget()
       return show('none')
     }
     if (env.encrypted && !key) return show('locked', null, true)
+    const before = closings
     try {
-      show('open', await open(env, key), env.encrypted)
+      const carnet = await open(env, key)
+      if (closings !== before) return refresh()
+      show('open', carnet, env.encrypted)
       if (!env.encrypted) key = null
     } catch (e) {
-      key = null
+      forget()
       show(e.message === 'code' ? 'locked' : 'broken', null, env.encrypted)
     }
   }
 
-  async function write(carnet, nextKey = key) {
+  /** `before` : valeur de `closings` au début de l'opération. Refermé depuis, le carnet est enregistré mais reste fermé. */
+  async function write(carnet, nextKey, before = closings) {
     localStorage.setItem(CARNET_KEY, await seal(carnet, nextKey))
+    if (closings !== before) return refresh()
     key = nextKey
     show('open', carnet, !!nextKey)
   }
@@ -73,10 +83,13 @@ export function useCarnet() {
   const mutate = (change) =>
     exclusive(async () => {
       const env = read()
-      if (!env || (env.encrypted && !key)) throw new Error('closed')
-      const carnet = await open(env, key)
+      // La clé est retenue dès le début : si le carnet se referme pendant l'opération, il doit rester chiffré
+      const current = env?.encrypted ? key : null
+      const before = closings
+      if (!env || (env.encrypted && !current)) throw new Error('closed')
+      const carnet = await open(env, current)
       const result = await change(carnet)
-      await write(carnet, env.encrypted ? key : null)
+      await write(carnet, current, before)
       return result
     })
 
@@ -105,7 +118,7 @@ export function useCarnet() {
 
   function lock() {
     if (!state.value.hasCode) return
-    key = null
+    forget()
     show('locked', null, true)
   }
 
@@ -141,9 +154,10 @@ export function useCarnet() {
   const setCode = (code) =>
     exclusive(async () => {
       const env = read()
+      const before = closings
       if (!env || (env.encrypted && !key)) throw new Error('closed')
       const carnet = await open(env, key)
-      await write(carnet, code ? await newKey(code) : null)
+      await write(carnet, code ? await newKey(code) : null, before)
     })
 
   /** Contenu du fichier à exporter. Déjà chiffré si le carnet a un code ; sinon, code facultatif pour le fichier. */
@@ -164,13 +178,15 @@ export function useCarnet() {
     })
   }
 
-  function wipe() {
-    localStorage.removeItem(CARNET_KEY)
-    key = null
-    pending = []
-    state.value.gate = false
-    show('none')
-  }
+  /** À son tour, comme les écritures : une écriture en cours ne doit pas faire revenir le carnet effacé. */
+  const wipe = () =>
+    exclusive(() => {
+      localStorage.removeItem(CARNET_KEY)
+      forget()
+      pending = []
+      state.value.gate = false
+      show('none')
+    })
 
   return { state, refresh, create, unlock, lock, add, addActivity, update, remove, clearHistory, setHistory, find, setCode, exportText, importEnvelope, wipe }
 }
