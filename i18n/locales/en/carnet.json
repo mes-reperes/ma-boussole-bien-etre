@@ -68,7 +68,8 @@
       "worries": "{n} worry noted | {n} worries noted",
       "deleteAsk": "Delete permanently?",
       "historyOff": "Exercises are not being noted. You can change this in the settings.",
-      "test": "Questionnaires"
+      "test": "Questionnaires",
+      "mood": "Mood"
     },
     "settings": {
       "title": "Settings",
@@ -144,7 +145,7 @@
     },
     "home": {
       "title": "My journal",
-      "text": "Keep track of your exercises, write a note, come back to a worksheet on another day. Optional, and only on this device.",
+      "text": "Note your mood, keep track of your exercises, write a note, come back to a worksheet on another day. Optional, and only on this device.",
       "cta": "Open my journal"
     },
     "test": {
@@ -152,6 +153,39 @@
       "score": "Score: {score}",
       "filled": "Questionnaire completed on {date}, kept in your journal.",
       "noCode": "Your journal has no code: someone using this device could read these answers. You can set one in the Settings."
+    },
+    "mood": {
+      "title": "My mood today",
+      "help": "One tap is enough, it is noted. You can change it during the day, or tap again to remove it. There is no need to note it every day.",
+      "low": "0: very bad",
+      "high": "10: very good",
+      "done": "Noted.",
+      "removed": "Removed.",
+      "name": "My mood: {value} / 10",
+      "hard": "Are things hard right now?",
+      "hardLink": "Find help"
+    },
+    "curve": {
+      "mood": "My mood over the days",
+      "moodHelp": "Days without a note have no point.",
+      "period": "Period shown",
+      "p30": "1 month",
+      "p90": "3 months",
+      "p365": "1 year",
+      "empty": "Nothing noted over this period.",
+      "tests": "My questionnaires over time",
+      "testsHelp": "The scores of questionnaires kept at least twice. A score alone does not say everything: you can reopen a questionnaire to read what it indicates, or talk about it with a health professional.",
+      "aria": "Curve: {name}. Entries: {n}. The latest: {value}, {day}. The values are in the list below.",
+      "table": "See the values",
+      "value": "{day}: {value}",
+      "sense": {
+        "phq-9": "The higher the score, the more numerous or frequent the depressive symptoms noted.",
+        "gad-7": "The higher the score, the more numerous or frequent the anxiety symptoms noted.",
+        "who-5": "The higher the score, the greater the well-being noted.",
+        "audit": "The higher the score, the higher the risks linked to alcohol.",
+        "rosenberg": "The higher the score, the higher the self-esteem noted."
+      },
+      "moodShort": "Mood noted, from 0 to 10"
     }
   }
 }

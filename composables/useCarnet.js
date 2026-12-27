@@ -1,4 +1,4 @@
-import { CARNET_KEY, cleanEntry, emptyCarnet, keyFor, mergeCarnets, newEntry, newKey, open, parseEnvelope, seal } from '~/utils/carnet'
+import { CARNET_KEY, cleanEntry, emptyCarnet, keyFor, mergeCarnets, newEntry, newKey, open, parseEnvelope, seal, setMood } from '~/utils/carnet'
 
 /**
  * Carnet de bord, gardé uniquement dans le stockage du navigateur (voir utils/carnet.js).
@@ -142,6 +142,9 @@ export function useCarnet() {
       c.entries[i] = cleanEntry({ ...c.entries[i], data, updated: new Date().toISOString() })
     })
 
+  /** Humeur d'un jour (AAAA-MM-JJ), de 0 à 10 ; null la retire. */
+  const noteMood = (day, value) => mutate((c) => setMood(c.entries, day, value))
+
   const remove = (id) => {
     pending = pending.filter((e) => e.id !== id)
     return mutate((c) => { c.entries = c.entries.filter((e) => e.id !== id) })
@@ -188,5 +191,5 @@ export function useCarnet() {
       show('none')
     })
 
-  return { state, refresh, create, unlock, lock, add, addActivity, update, remove, clearHistory, setHistory, find, setCode, exportText, importEnvelope, wipe }
+  return { state, refresh, create, unlock, lock, add, addActivity, noteMood, update, remove, clearHistory, setHistory, find, setCode, exportText, importEnvelope, wipe }
 }

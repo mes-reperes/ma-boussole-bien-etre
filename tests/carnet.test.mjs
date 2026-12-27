@@ -2,7 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { getAssessment } from '../data/assessments.js'
 import { safeScore } from '../utils/assessmentScoring.js'
-import { cleanCarnet, cleanEntry, emptyCarnet, isUnfinished, keyFor, mergeCarnets, newEntry, newKey, open, parseEnvelope, seal } from '../utils/carnet.js'
+import { cleanCarnet, cleanEntry, emptyCarnet, isUnfinished, keyFor, mergeCarnets, newEntry, newKey, open, parseEnvelope, seal, setMood } from '../utils/carnet.js'
+import { curvePath, moodPoints, testCurves } from '../utils/moodCurve.js'
 import { trialToday } from '../utils/sleepTrial.js'
 
 const carnetWith = (...entries) => ({ ...emptyCarnet({ history: true }), entries })
@@ -100,4 +101,38 @@ test('essai de sommeil : une note par matin dès le lendemain, bilan après une 
   assert.deepEqual(on('2027-01-08'), [true, false, true, false])
   assert.deepEqual(on('2027-01-09'), [false, false, true, true])
   assert.equal(trialToday({ ...trial, review: 'keep' }, '2027-01-02').morning, false)
+})
+
+test('humeur : une seule par jour, modifiable, retirée, et une seule après la réunion de deux téléphones', () => {
+  const entries = []
+  setMood(entries, '2026-12-27', 3, new Date('2026-12-27T08:00:00Z'))
+  setMood(entries, '2026-12-27', 0, new Date('2026-12-27T18:00:00Z'))
+  assert.deepEqual([entries.length, entries[0].data, entries[0].created], [1, { day: '2026-12-27', value: 0 }, '2026-12-27T08:00:00.000Z'])
+  const other = []
+  setMood(other, '2026-12-27', 7, new Date('2026-12-27T20:00:00Z'))
+  const { carnet, updated } = mergeCarnets(carnetWith(...entries), carnetWith(...other))
+  assert.deepEqual([carnet.entries.length, carnet.entries[0].data.value, updated], [1, 7, 1])
+  setMood(entries, '2026-12-27', null)
+  assert.equal(entries.length, 0)
+  assert.deepEqual(newEntry('mood', { day: 'hier', value: 11 }).data, { day: '', value: null })
+})
+
+test('courbe de l\'humeur : période, jours sans note laissés vides, ligne interrompue', () => {
+  const entries = []
+  for (const [day, value] of [['2026-11-27', 9], ['2026-11-28', 1], ['2026-12-20', 2], ['2026-12-27', 0], ['2026-12-28', 5]]) setMood(entries, day, value)
+  entries.push(newEntry('mood', { day: '', value: 4 }), newEntry('note', { text: 'a' }))
+  const { points, start, end } = moodPoints(entries, '2026-12-27', 30)
+  assert.deepEqual(points.map((p) => p.value), [1, 2, 0]) // ni avant la période, ni après aujourd'hui
+  assert.deepEqual([start, end], [Date.parse('2026-11-28'), Date.parse('2026-12-27')])
+  assert.equal(curvePath(points, () => 0, (v) => v, 7 * 86400000), 'M0.0 1.0M0.0 2.0L0.0 0.0')
+})
+
+test('évolution des questionnaires : à partir de deux, dans l\'ordre, message d\'aide selon le dernier', () => {
+  const filled = (date, last, slug = 'phq-9') => newEntry('self-test', { slug, answers: [1, 1, 1, 1, 1, 1, 1, 1, last] }, new Date(date))
+  const defs = [getAssessment('phq-9'), getAssessment('gad-7')]
+  const curves = (...entries) => testCurves(entries, defs)
+  assert.deepEqual(curves(filled('2026-12-01', 1), filled('2026-12-02', 99)), []) // réponses inutilisables ignorées
+  const [phq, ...others] = curves(filled('2026-12-20', 2), filled('2026-12-01', 0), filled('2026-12-01', 0, 'gad-7'))
+  assert.deepEqual([phq.points.map((p) => p.value), phq.support, others.length], [[8, 10], true, 0])
+  assert.equal(curves(filled('2026-12-01', 2), filled('2026-12-20', 0))[0].support, false)
 })

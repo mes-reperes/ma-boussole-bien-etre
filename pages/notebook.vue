@@ -17,6 +17,8 @@
         <template v-if="state.status === 'open'">
           <p v-if="failed" role="alert" class="text-red-700 dark:text-red-300">{{ $t('carnet.error') }}</p>
 
+          <div :class="card"><MoodToday v-model:today="today" /></div>
+
           <!-- À reprendre un autre jour -->
           <div v-if="unfinished.length" :class="card">
             <h2 :class="heading">{{ $t('carnet.resume.title') }}</h2>
@@ -38,6 +40,8 @@
             <textarea id="carnet-note" v-model="note" rows="4" maxlength="5000" :placeholder="$t('carnet.note.placeholder')" :class="field" />
             <button type="submit" class="mt-3 bg-blue-700 px-5 py-2.5 font-medium text-white hover:bg-blue-800 disabled:opacity-60" :disabled="!note.trim()">{{ $t('carnet.note.add') }}</button>
           </form>
+
+          <NotebookCurves :today="today" :card="card" :heading="heading" />
 
           <!-- Historique -->
           <div>
@@ -105,9 +109,10 @@
 import { getAssessment } from '~/data/assessments'
 import { safeScore } from '~/utils/assessmentScoring'
 import { isUnfinished } from '~/utils/carnet'
+import { localDay } from '~/utils/sleepTrial'
 
 const PAGE = 50
-const FILTERS = ['all', 'activity', 'note', 'sheet', 'test']
+const FILTERS = ['all', 'mood', 'activity', 'note', 'sheet', 'test']
 // Outils dont les fiches se rouvrent depuis le carnet : type d'entrée → page et nom
 const SHEETS = {
   'thought-record': { path: '/thought-record', name: 'techniques.thoughtRecord.name' },
@@ -123,6 +128,7 @@ const { state, add, update, remove } = useCarnet()
 
 useSeoMeta({ title: () => t('carnet.title'), description: () => t('carnet.intro') })
 
+const today = ref(localDay())
 const note = ref('')
 const draft = ref('')
 const editing = ref('')
@@ -135,7 +141,7 @@ const heading = 'mb-3 text-xl font-semibold text-gray-800 dark:text-slate-100'
 const field = 'w-full border border-gray-400 bg-white px-3 py-2 text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-slate-500 dark:bg-slate-900 dark:text-slate-100'
 
 const unfinished = computed(() => state.value.entries.filter(isUnfinished))
-const kind = (e) => (e.type === 'activity' || e.type === 'note' ? e.type : e.type === 'self-test' ? 'test' : 'sheet')
+const kind = (e) => (['activity', 'note', 'mood'].includes(e.type) ? e.type : e.type === 'self-test' ? 'test' : 'sheet')
 const filtered = computed(() => state.value.entries.filter((e) => filter.value === 'all' || kind(e) === filter.value))
 const day = (iso) => new Date(iso).toLocaleDateString(locale.value === 'en' ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
 const hour = (iso) => new Date(iso).toLocaleTimeString(locale.value === 'en' ? 'en-GB' : 'fr-FR', { hour: '2-digit', minute: '2-digit' })
@@ -163,6 +169,7 @@ function summary({ type, data }) {
 
 function look(e) {
   if (e.type === 'note') return { icon: 'ph:note-pencil' }
+  if (e.type === 'mood') return { icon: 'ph:smiley', name: e.data.value === null ? t('carnet.list.mood') : t('carnet.mood.name', { value: e.data.value }) }
   if (e.type === 'activity') {
     const tool = getTechnique(e.data.tool)
     const name = tool && `techniques.${tool.id}.name`

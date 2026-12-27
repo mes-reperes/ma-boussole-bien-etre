@@ -31,6 +31,8 @@ export const ENTRY_TYPES = {
   // Exercice fait, noté automatiquement si la personne a laissé l'historique activé
   activity: (d) => ({ tool: text(d.tool, 60) }),
   note: (d) => ({ text: text(d.text, 5000) }),
+  // Humeur du jour, de 0 à 10 : une seule par jour (voir moodId)
+  mood: (d) => ({ day: isDay(d.day) ? d.day : '', value: mood(d.value) }),
   'thought-record': (d) => ({
     step: Math.round(number(d.step, 1, 7, 1)),
     situation: text(d.situation, 800),
@@ -130,6 +132,23 @@ export function cleanCarnet(raw) {
 export function newEntry(type, data, now = new Date()) {
   const created = now.toISOString()
   return cleanEntry({ id: crypto.randomUUID(), type, created, updated: created, data })
+}
+
+/** Une humeur par jour : l'identifiant vient du jour, donc deux téléphones réunis n'en gardent qu'une, la dernière notée. */
+export const moodId = (day) => `mood-${day}`
+
+/** Note, change ou retire (null) l'humeur d'un jour, dans `entries` (modifié sur place). */
+export function setMood(entries, day, value, now = new Date()) {
+  const id = moodId(day)
+  const i = entries.findIndex((e) => e.id === id)
+  if (value === null) {
+    if (i !== -1) entries.splice(i, 1)
+    return
+  }
+  const time = now.toISOString()
+  const entry = cleanEntry({ id, type: 'mood', created: i === -1 ? time : entries[i].created, updated: time, data: { day, value } })
+  if (i === -1) entries.push(entry)
+  else entries[i] = entry
 }
 
 /** Réunit deux carnets : rien n'est effacé, et la version la plus récente d'une même entrée est gardée. */

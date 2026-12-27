@@ -2,7 +2,7 @@
 
 Vérifie : pages sans erreur, politique de sécurité (CSP) présente et non enfreinte,
 aucun appel extérieur, export PDF des questionnaires et de la fiche pensée,
-mode intégré (Mon PCC), carnet de bord, versions adulte et ado des textes, thème clair ou sombre, et fonctionnement hors connexion.
+mode intégré (Mon PCC), carnet de bord, humeur et courbes, versions adulte et ado des textes, thème clair ou sombre, et fonctionnement hors connexion.
 
 Usage : npx nuxt generate (avec NUXT_APP_BASE_URL=/ma-boussole-bien-etre/), puis python tests/e2e.py
 """
@@ -462,6 +462,75 @@ with sync_playwright() as p:
         page.get_by_role("status").wait_for()
         check(page.evaluate("[localStorage.getItem('mbb-carnet'), localStorage.getItem('monpcc.v1')]") == [None, "plan"], f"{name} : tout effacer, sans toucher à Mon PCC")
         check(not seen and not after, f"{name} : sans erreur {seen + after}")
+        ctx.close()
+
+    # Humeur du jour et courbes : un appui, une valeur par jour, message d'aide du dernier PHQ-9, rien sur les autres
+    for lang, scheme, w in (
+        ("", "light", dict(start="Commencer mon carnet", noted="C'est noté.", removed="C'est retiré.", filter="Humeur", row="Mon humeur : 4 / 10", year="1 an", read="4 / 10", table="Voir les valeurs", open="Ouvrir", help="Vous n’êtes pas seul(e)")),
+        ("en/", "dark", dict(start="Start my journal", noted="Noted.", removed="Removed.", filter="Mood", row="My mood: 4 / 10", year="1 year", read="4 / 10", table="See the values", open="Open", help="You are not alone")),
+    ):
+        name = f"humeur /{lang}"
+        ctx = browser.new_context(**phone, service_workers="block", color_scheme=scheme, timezone_id="Europe/Paris")
+        page = ctx.new_page()
+        seen = watch(page)
+        page.clock.install(time="2027-01-20T22:50:00Z")  # 23 h 50 à Paris
+        page.goto(f"{BASE}{lang}notebook/", wait_until="networkidle")
+        check(page.locator("[data-mood-today]").count() == 0, f"{name} : rien à noter sans carnet")
+        page.get_by_role("button", name=w["start"], exact=True).click()
+        scale = page.locator("[data-mood-today] fieldset button")
+        stored = lambda: [(e["data"]["day"], e["data"]["value"]) for e in page.evaluate("JSON.parse(localStorage.getItem('mbb-carnet')).carnet.entries") if e["type"] == "mood"]
+        status = page.locator("[data-mood-today] [role=status]")
+        for n in (6, 4):
+            scale.nth(n).click()
+            page.wait_for_function("n => document.querySelectorAll('[data-mood-today] fieldset button')[n].getAttribute('aria-pressed') === 'true'", arg=n)
+        check(stored() == [("2027-01-20", 4)] and w["noted"] in status.inner_text(), f"{name} : un appui enregistre, le second remplace {stored()}")
+        scale.nth(4).click()
+        status.get_by_text(w["removed"]).wait_for()
+        check(stored() == [], f"{name} : nouvel appui, note retirée")
+        scale.nth(4).click()
+        status.get_by_text(w["noted"]).wait_for()
+        check(page.locator("[data-curve]").count() == 0, f"{name} : pas de courbe avec une seule valeur")
+        # Page restée ouverte après minuit : un appui sur la note d'hier ne l'efface pas
+        page.clock.fast_forward(30 * 60000)
+        scale.nth(4).click()
+        page.wait_for_timeout(300)
+        check(stored() == [("2027-01-20", 4)], f"{name} : après minuit, la note de la veille reste {stored()}")
+        scale.nth(7).click()
+        page.locator("[data-curve=mood] svg").wait_for()
+        check(stored() == [("2027-01-20", 4), ("2027-01-21", 7)], f"{name} : nouveau jour, nouvelle note {stored()}")
+
+        # Carnet plus rempli : humeurs plus anciennes, deux PHQ-9 (le dernier appelle le message d'aide), deux WHO-5, un seul GAD-7
+        def test(i, day, slug, answers):
+            return {"id": f"essai-{i:04}", "type": "self-test", "created": f"{day}T10:00:00.000Z", "updated": f"{day}T10:00:00.000Z", "data": {"slug": slug, "answers": answers, "extra": None}}
+        tests = [test(1, "2026-11-02", "phq-9", [2] * 8 + [0]), test(2, "2027-01-10", "phq-9", [1] * 9), test(3, "2026-11-02", "who-5", [1] * 5), test(4, "2027-01-10", "who-5", [3] * 5), test(5, "2027-01-10", "gad-7", [1] * 7)]
+        moods = [{"id": f"mood-{d}", "type": "mood", "created": f"{d}T10:00:00.000Z", "updated": f"{d}T10:00:00.000Z", "data": {"day": d, "value": v}} for d, v in (("2026-09-01", 2), ("2026-12-28", 5), ("2026-12-30", 3), ("2027-01-15", 6))]
+        page.evaluate("""more => { const c = JSON.parse(localStorage.getItem('mbb-carnet')); c.carnet.entries.push(...more); localStorage.setItem('mbb-carnet', JSON.stringify(c)); }""", tests + moods)
+        page.goto(f"{BASE}{lang}notebook/", wait_until="networkidle")
+        curve = page.locator("[data-curve=mood]")
+        curve.locator("svg").wait_for()
+        dots = lambda: curve.locator("circle").count() - 1  # un cercle de plus marque le point choisi
+        month = dots()
+        curve.get_by_role("button", name=w["year"], exact=True).click()
+        check((month, dots()) == (5, 6), f"{name} : courbe sur un mois puis un an {month}, {dots()}")
+        readout = curve.locator("[data-readout]")
+        latest = readout.inner_text()
+        box = curve.locator("svg").bounding_box()
+        page.mouse.click(box["x"] + box["width"] * 0.62, box["y"] + 60)
+        check("7 / 10" in latest and "2 / 10" in readout.inner_text(), f"{name} : toucher la courbe donne la valeur du jour {latest} | {readout.inner_text()}")
+        curves = page.locator("[data-test]").evaluate_all("l => l.map(e => e.dataset.test)")
+        phq, who = page.locator("[data-test=phq-9]"), page.locator("[data-test=who-5]")
+        check(curves == ["phq-9", "who-5"], f"{name} : questionnaires gardés deux fois seulement {curves}")
+        check(phq.get_by_text(w["help"]).count() == 1 and phq.locator("a[href='tel:3114']").count() == 1 and who.get_by_role("alert").count() == 0, f"{name} : message d'aide sous le PHQ-9 concerné")
+        check("9 / 27" in phq.locator("[data-readout]").inner_text() and "60 / 100 %" in who.locator("[data-readout]").inner_text() and "Symptômes" not in phq.inner_text(), f"{name} : scores sans interprétation")
+        page.get_by_role("button", name=w["filter"], exact=True).click()
+        rows = page.locator("[data-type]").evaluate_all("l => l.map(e => e.dataset.type)")
+        check(len(rows) == 6 and set(rows) == {"mood"} and page.locator("[data-type=mood]", has_text=w["row"]).count() == 1, f"{name} : humeurs dans l'historique")
+        check(page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"{name} : rien ne dépasse de l'écran")
+        phq.get_by_text(w["table"]).click()
+        phq.get_by_role("link", name=w["open"], exact=True).first.click()
+        page.get_by_text("Votre score").wait_for()
+        check("carnet=essai-0002" in page.url, f"{name} : questionnaire rouvert depuis sa courbe")
+        check(not seen, f"{name} : sans erreur {seen}")
         ctx.close()
 
     # Petites activités et Mieux dormir : versions adulte et ado, une seule fois sans carnet, puis suivi sur plusieurs jours

@@ -68,7 +68,8 @@
       "worries": "{n} inquiétude notée | {n} inquiétudes notées",
       "deleteAsk": "Supprimer définitivement ?",
       "historyOff": "Les exercices ne sont pas notés. Vous pouvez changer cela dans les réglages.",
-      "test": "Questionnaires"
+      "test": "Questionnaires",
+      "mood": "Humeur"
     },
     "settings": {
       "title": "Réglages",
@@ -144,7 +145,7 @@
     },
     "home": {
       "title": "Mon carnet de bord",
-      "text": "Garder une trace de vos exercices, écrire une note, reprendre une fiche un autre jour. Facultatif, et uniquement sur cet appareil.",
+      "text": "Noter votre humeur, garder une trace de vos exercices, écrire une note, reprendre une fiche un autre jour. Facultatif, et uniquement sur cet appareil.",
       "cta": "Ouvrir mon carnet"
     },
     "test": {
@@ -152,6 +153,39 @@
       "score": "Score : {score}",
       "filled": "Questionnaire rempli le {date}, gardé dans votre carnet.",
       "noCode": "Votre carnet n'a pas de code : une personne qui utilise cet appareil pourrait lire ces réponses. Vous pouvez en mettre un dans les Réglages."
+    },
+    "mood": {
+      "title": "Mon humeur aujourd'hui",
+      "help": "Un appui suffit, c'est noté. Vous pouvez changer dans la journée, ou appuyer de nouveau pour retirer. Pas besoin de noter chaque jour.",
+      "low": "0 : très mal",
+      "high": "10 : très bien",
+      "done": "C'est noté.",
+      "removed": "C'est retiré.",
+      "name": "Mon humeur : {value} / 10",
+      "hard": "C'est difficile en ce moment ?",
+      "hardLink": "Trouver de l'aide"
+    },
+    "curve": {
+      "mood": "Mon humeur au fil des jours",
+      "moodHelp": "Les jours sans note n'ont pas de point.",
+      "period": "Période affichée",
+      "p30": "1 mois",
+      "p90": "3 mois",
+      "p365": "1 an",
+      "empty": "Rien de noté sur cette période.",
+      "tests": "Mes questionnaires au fil du temps",
+      "testsHelp": "Les scores des questionnaires gardés au moins deux fois. Un score seul ne dit pas tout : vous pouvez rouvrir un questionnaire pour lire ce qu'il indique, ou en parler avec un·e soignant·e.",
+      "aria": "Courbe : {name}. Notes prises : {n}. La dernière : {value}, {day}. Les valeurs sont dans la liste qui suit.",
+      "table": "Voir les valeurs",
+      "value": "{day} : {value}",
+      "sense": {
+        "phq-9": "Plus le score est haut, plus les symptômes dépressifs notés sont nombreux ou fréquents.",
+        "gad-7": "Plus le score est haut, plus les symptômes d'anxiété notés sont nombreux ou fréquents.",
+        "who-5": "Plus le score est haut, plus le bien-être noté est grand.",
+        "audit": "Plus le score est haut, plus les risques liés à l'alcool sont élevés.",
+        "rosenberg": "Plus le score est haut, plus l'estime de soi notée est grande."
+      },
+      "moodShort": "Humeur notée, de 0 à 10"
     }
   }
 }

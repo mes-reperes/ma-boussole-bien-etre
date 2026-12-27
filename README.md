@@ -24,7 +24,7 @@
 - **Trouver de l’aide** : page des numéros d’urgence, d’écoute et des services d’aide de 10 pays (France, Belgique, Suisse, Québec, Canada, Royaume-Uni, Irlande, États-Unis, Australie, Nouvelle-Zélande), reprise de Mon PCC. Le pays est déduit de l’appareil et se change sur la page ou dans les Réglages ; les messages d’aide des autres pages suivent ce pays.
 - **Respect de la vie privée** : aucune inscription, aucune statistique de visite, aucune requête vers un
   service extérieur ; les réponses ne sont enregistrées que si la personne le demande, sur son appareil.
-- **Carnet de bord facultatif** (`/notebook/`, réglages dans `/settings/`) : notes, historique des exercices, questionnaires remplis, fiches
+- **Carnet de bord facultatif** (`/notebook/`, réglages dans `/settings/`) : notes, humeur du jour en un appui (avec sa courbe), historique des exercices, questionnaires remplis (et leur évolution), fiches
   « Questionner une pensée », « Le temps d’inquiétude », « Petites activités » et « Mieux dormir » à reprendre un autre jour. Gardé uniquement sur l’appareil, avec un code
   facultatif demandé à l’ouverture (carnet chiffré), et un export pour changer de téléphone. Absent de la version tablette ;
   sans effet sur les exercices ouverts dans Mon PCC.
