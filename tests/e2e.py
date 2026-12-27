@@ -723,6 +723,31 @@ with sync_playwright() as p:
         check(True, f"bandeau ouvert depuis le menu, même sur un exercice ({name})")
         ctx.close()
 
+    # Accueil : chaque outil dans une seule catégorie, boutons et suggestions
+    now = {"breathing", "grounding", "guided-breathing", "body-scan", "progressive-muscle-relaxation", "stress-relief-bubbles",
+           "stress-ball", "fidget-spinner", "peaceful-visualization", "nature-sounds", "sound-therapy"}
+    later = {"leaves-on-stream", "self-compassion", "thought-labeling", "thought-record", "worry-time", "small-activities", "better-sleep"}
+    slugs = "els => els.map(e => e.getAttribute('href').split('/').filter(Boolean).at(-1))"
+    for lang in ("", "en/"):
+        ctx = browser.new_context(**phone)
+        page = ctx.new_page()
+        seen = watch(page)
+        page.goto(BASE + lang, wait_until="networkidle")
+        for cat, expected in (("now", now), ("time", later)):
+            found = page.locator(f"#{cat} a[aria-describedby]").evaluate_all(slugs)
+            check(sorted(found) == sorted(expected), f"accueil /{lang} : outils de la catégorie « {cat} »")
+        check(page.locator("#now a[href$='/resources'], #now a[href$='/resources/']").count() == 1, f"accueil /{lang} : numéros d'aide sous la première catégorie")
+        page.click("#techniques nav a[href$='#time']")
+        page.wait_for_timeout(1200)
+        top = page.locator("#time-title").bounding_box()["y"]
+        check(0 <= top < 300, f"accueil /{lang} : le bouton mène à la seconde catégorie")
+        for tool, expected in (("body-scan", now), ("better-sleep", later)):
+            page.goto(f"{BASE}{lang}{tool}/", wait_until="networkidle")
+            found = page.locator("section.mbb-chrome a.group").evaluate_all(slugs)
+            check(len(found) == 3 and set(found) <= expected, f"/{lang}{tool} : suggestions de la même catégorie")
+        check(not seen, f"accueil /{lang} : sans erreur {seen[:2] or ''}")
+        ctx.close()
+
     # 6. Hors connexion
     raw_keys = re.compile(r"\b(?!www\.)[a-z][A-Za-z]+\.[a-zA-Z]+\.[a-zA-Z0-9.]+\b")  # texte manquant : « grounding.exercise.title »
     exercises = ["breathing", "guided-breathing", "grounding", "thought-record", "self-compassion", "body-scan", "nature-sounds", "small-activities", "better-sleep", "notebook"]

@@ -18,6 +18,29 @@
     "title": "Apprivoiser son anxiété",
     "description": "Des exercices simples pour accueillir l'anxiété quand elle se présente, la laisser passer et retrouver un peu de calme. Aucun équipement nécessaire : utilisez-les quand vous en ressentez le besoin."
   },
+  "home": {
+    "navLabel": "Choisir selon le moment",
+    "now": {
+      "button": "M'apaiser maintenant",
+      "title": "Pour s'apaiser maintenant",
+      "text": "Rien à préparer : on ouvre et on commence."
+    },
+    "time": {
+      "button": "Avancer pas à pas",
+      "title": "Pour avancer pas à pas",
+      "text": "À découvrir dans un moment plutôt calme. Certains sont plus utiles avec la pratique."
+    },
+    "groups": {
+      "breathe": "Respirer et revenir au présent",
+      "body": "Relâcher le corps",
+      "hands": "Occuper ses mains",
+      "listen": "Écouter",
+      "thoughts": "Prendre du recul sur ses pensées",
+      "daily": "Prendre soin de son quotidien"
+    },
+    "help": "Besoin de parler à quelqu'un ?",
+    "helpLink": "Voir les numéros d'aide"
+  },
   "breadcrumb": {
     "backToHome": "Retour à l'accueil",
     "back": "Retour"
