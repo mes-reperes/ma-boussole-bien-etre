@@ -126,6 +126,13 @@
         "ask": "Cette suppression est définitive.",
         "done": "Votre carnet est effacé."
       },
+      "theme": {
+        "title": "Thème",
+        "system": "Comme l'appareil",
+        "light": "Clair",
+        "dark": "Sombre",
+        "help": "« Comme l'appareil » suit le thème clair ou sombre de votre téléphone ou de votre ordinateur."
+      },
       "version": {
         "title": "Version des textes",
         "adult": "Adulte",

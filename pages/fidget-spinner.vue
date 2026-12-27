@@ -361,9 +361,7 @@ onUnmounted(() => {
     inset -3px -3px 6px rgba(255, 255, 255, 0.18);
 }
 
-@media (prefers-color-scheme: dark) {
-  .spinner {
-    background: transparent;
-  }
+.dark .spinner {
+  background: transparent;
 }
 </style>

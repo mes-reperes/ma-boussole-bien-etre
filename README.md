@@ -26,6 +26,7 @@
   « Questionner une pensée », « Le temps d’inquiétude », « Petites activités » et « Mieux dormir » à reprendre un autre jour. Gardé uniquement sur l’appareil, avec un code
   facultatif demandé à l’ouverture (carnet chiffré), et un export pour changer de téléphone. Absent de la version tablette ;
   sans effet sur les exercices ouverts dans Mon PCC.
+- **Thème clair ou sombre** : celui de l’appareil par défaut, ou au choix dans les Réglages.
 - Français par défaut et version anglaise ; utilisable hors ligne une fois visité.
 - **Installable sur téléphone** : bandeau proposé sur smartphone (« Plus tard » = 30 jours, « Ne plus proposer » = définitif),
   menu « Installer l’application » et guide pas à pas pour iPhone, iPad et Android (page `/install/`).

@@ -2,7 +2,8 @@ import { type Config } from "tailwindcss";
 
 export default {
   // content: ["./src/**/*.{html,js}"],
-  darkMode: "media",
+  // Classe posée sur <html> par le script THEME de nuxt.config.ts. Jamais à l'impression : le papier reste clair.
+  darkMode: ["variant", "@media not print { &:where(.dark, .dark *) }"],
   // Sur écran tactile, le style de survol resterait sur le dernier bouton touché et masquerait la sélection
   future: { hoverOnlyWhenSupported: true },
   theme: {

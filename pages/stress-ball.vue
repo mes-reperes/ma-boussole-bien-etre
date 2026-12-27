@@ -280,11 +280,9 @@ function checkBounds() {
   background-size: 40px 40px, 60px 60px, 80px 80px;
 }
 
-@media (prefers-color-scheme: dark) {
-  .stress-ball-container {
-    background: linear-gradient(135deg, #334155 0%, #1e293b 50%, #0f172a 100%);
-    border-bottom-color: #475569;
-  }
+.dark .stress-ball-container {
+  background: linear-gradient(135deg, #334155 0%, #1e293b 50%, #0f172a 100%);
+  border-bottom-color: #475569;
 }
 
 .backdrop {

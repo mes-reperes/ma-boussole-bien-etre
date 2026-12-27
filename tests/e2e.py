@@ -2,7 +2,7 @@
 
 Vérifie : pages sans erreur, politique de sécurité (CSP) présente et non enfreinte,
 aucun appel extérieur, export PDF des questionnaires et de la fiche pensée,
-mode intégré (Mon PCC), carnet de bord, versions adulte et ado des textes, et fonctionnement hors connexion.
+mode intégré (Mon PCC), carnet de bord, versions adulte et ado des textes, thème clair ou sombre, et fonctionnement hors connexion.
 
 Usage : npx nuxt generate (avec NUXT_APP_BASE_URL=/ma-boussole-bien-etre/), puis python tests/e2e.py
 """
@@ -376,7 +376,7 @@ with sync_playwright() as p:
         check(w["vous"] in main.inner_text(), f"{name} : version adulte par défaut")
         visit("settings/")
         button(w["teen"]).click()
-        check(button(w["teen"]).get_attribute("aria-pressed") == "true" and page.locator("main [aria-pressed=true]").count() == 1, f"{name} : version ado choisie dans les réglages")
+        check(button(w["teen"]).get_attribute("aria-pressed") == "true" and page.locator("[aria-labelledby=version-title] [aria-pressed=true]").count() == 1, f"{name} : version ado choisie dans les réglages")
         visit("small-activities/")
         page.get_by_text(w["tu"]).wait_for()
         check(page.evaluate("localStorage.getItem('mbb-version')") == "teen", f"{name} : version ado gardée")
@@ -487,6 +487,49 @@ with sync_playwright() as p:
             host.wait_for_timeout(300)
             check(frame.locator("[data-carnet]").count() == 0 and stored() == before, f"{name} : {tool} dans Mon PCC, sans carnet")
             host.close()
+        check(not seen, f"{name} : sans erreur {seen}")
+        ctx.close()
+
+    # Thème : celui de l'appareil par défaut, sinon le choix des Réglages, dès l'ouverture de la page
+    for scheme, lang, labels in (("light", "", ("Comme l'appareil", "Clair", "Sombre")), ("dark", "en/", ("Same as device", "Light", "Dark"))):
+        name = f"thème /{lang} (appareil : {scheme})"
+        ctx = browser.new_context(**phone, service_workers="block", color_scheme=scheme)
+        page = ctx.new_page()
+        seen = watch(page)
+        other = "light" if scheme == "dark" else "dark"
+        option = dict(zip(("system", "light", "dark"), labels))
+
+        def shown(where=page):
+            """Thème réellement affiché, d'après la couleur du titre."""
+            r, g, b = map(int, re.findall(r"\d+", where.locator("h1:visible").first.evaluate("e => getComputedStyle(e).color"))[:3])
+            return "dark" if r + g + b > 384 else "light"
+
+        def pressed():
+            return page.locator("[aria-labelledby=theme-title] [aria-pressed=true]").all_inner_texts()
+
+        page.goto(f"{BASE}{lang}settings/", wait_until="networkidle")
+        check(shown() == scheme and [t.strip() for t in pressed()] == [option["system"]], f"{name} : thème de l'appareil par défaut")
+        page.emulate_media(color_scheme=other)
+        page.wait_for_function("dark => document.documentElement.classList.contains('dark') === dark", arg=other == "dark")
+        check(shown() == other, f"{name} : suit l'appareil quand il change")
+        page.emulate_media(color_scheme=scheme)
+        page.get_by_role("button", name=option[other], exact=True).click()
+        check(shown() == other and [t.strip() for t in pressed()] == [option[other]], f"{name} : choix appliqué aussitôt")
+        page.reload(wait_until="networkidle")
+        check(shown() == other and [t.strip() for t in pressed()] == [option[other]], f"{name} : choix gardé")
+        # Avant même que la page soit active : pas de flash de l'autre thème
+        page.goto(f"{BASE}{lang}grounding/", wait_until="commit")
+        page.locator("h1").first.wait_for()
+        check(shown() == other, f"{name} : appliqué dès l'ouverture")
+        page.emulate_media(media="print")
+        check(shown() == "light", f"{name} : impression toujours claire")
+        page.emulate_media(media="screen")
+        # Dans Mon PCC, qui suit l'appareil, l'exercice aussi
+        page.goto(f"{BASE}{lang}grounding/?integre=1", wait_until="networkidle")
+        check(shown() == scheme, f"{name} : dans Mon PCC, thème de l'appareil")
+        page.goto(f"{BASE}{lang}settings/", wait_until="networkidle")
+        page.get_by_role("button", name=option["system"], exact=True).click()
+        check(shown() == scheme and page.evaluate("localStorage.getItem('mbb-theme')") is None, f"{name} : retour au thème de l'appareil")
         check(not seen, f"{name} : sans erreur {seen}")
         ctx.close()
 
