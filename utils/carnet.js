@@ -21,7 +21,9 @@ const isDay = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && N
 
 /** Écrans de « Petites activités », et changements proposés dans « Mieux dormir ». */
 export const ACTIVITY_SCREENS = ['activity', 'smaller', 'plan', 'do', 'wait', 'notDone', 'notice', 'end']
-export const SLEEP_CHANGES = ['wake', 'light', 'bed', 'caffeine', 'screens', 'nap', 'substances']
+export const SLEEP_CHANGES = ['wake', 'light', 'bed', 'caffeine', 'screens', 'nap']
+// Alcool et cannabis : une information, jamais un essai. Encore lu, car des carnets peuvent contenir un ancien essai.
+const SLEEP_INFO = 'substances'
 const mood = (v) => (Number.isInteger(v) && v >= 0 && v <= 10 ? v : null)
 
 /** Nettoyage des données de chaque type d'entrée (un fichier importé n'est pas fiable). */
@@ -75,7 +77,7 @@ export const ENTRY_TYPES = {
   'better-sleep': (d) => ({
     kind: oneOf(d.kind, ['evening', 'day']),
     ritual: list(d.ritual, 20).map((r) => text(r, 200)).filter(Boolean),
-    change: oneOf(d.change, ['', ...SLEEP_CHANGES]),
+    change: oneOf(d.change, ['', ...SLEEP_CHANGES, SLEEP_INFO]),
     start: isDay(d.start) ? d.start : '',
     mornings: list(d.mornings, 31)
       .filter((m) => m && typeof m === 'object' && isDay(m.day))
@@ -87,7 +89,7 @@ export const ENTRY_TYPES = {
 /** Entrée à reprendre : l'outil n'a pas été mené jusqu'au bout. */
 export const isUnfinished = (e) =>
   (e.type === 'thought-record' && e.data.step < 7) || (e.type === 'worry-time' && !e.data.done) ||
-  (e.type === 'small-activities' && !e.data.outcome) || (e.type === 'better-sleep' && !!e.data.change && !e.data.review)
+  (e.type === 'small-activities' && !e.data.outcome) || (e.type === 'better-sleep' && SLEEP_CHANGES.includes(e.data.change) && !e.data.review)
 
 const isoDate = (v) => {
   const time = typeof v === 'string' ? Date.parse(v) : NaN

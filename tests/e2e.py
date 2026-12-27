@@ -381,12 +381,12 @@ with sync_playwright() as p:
                   keep="Garder dans mon carnet", start="Commencer mon carnet", kept="Gardé dans votre carnet", resume="Reprendre", back="Tu avais prévu",
                   done="C'est fait", finish="Voir le bilan", up="Quelque chose a bougé", pdf="Télécharger en PDF", changes="Garder les changements", review="Relire mon carnet",
                   night="Je n'arrive pas à dormir, là, maintenant", thoughts="Mes pensées tournent", leaves="Les feuilles sur la rivière", close="Fermer", evening="Je prépare ma soirée", add="Ajouter", home="Retour",
-                  day="Je change une chose dans mes journées", ongoing="En cours : La lumière du jour", rested="Reposé·e", addnote="Ajouter ma note", keepit="Je le garde", today="Ta note de ce matin")),
+                  day="Je change une chose dans mes journées", ongoing="En cours : Je prends la lumière du jour le matin", trial="j'essaie ceci", rested="Reposé·e", addnote="Ajouter ma note", keepit="Je le garde", today="Ta note de ce matin", other="Choisir autre chose")),
         ("en/", dict(settings="Settings", teen="Teen", vous="chosen by you", tu="you choose just one", later="Later", now="Now", skip="Skip", next="Next", ex="Examples", item="I draw", yes="Yes, that's OK",
                      keep="Keep in my journal", start="Start my journal", kept="Kept in your journal", resume="Resume", back="You had planned",
                      done="Done", finish="See summary", up="Something has shifted", pdf="Download as PDF", changes="Keep the changes", review="Read my journal again",
                      night="I can't sleep, right now", thoughts="My thoughts are racing", leaves="Leaves on a Stream", close="Close", evening="I prepare my evening", add="Add", home="Back",
-                     day="I change one thing in my days", ongoing="In progress: Daylight", rested="Rested", addnote="Add my note", keepit="I am keeping it", today="Your note for this morning")),
+                     day="I change one thing in my days", ongoing="In progress: I get some daylight in the morning", trial="I am trying this", rested="Rested", addnote="Add my note", keepit="I am keeping it", today="Your note for this morning", other="Choose something else")),
     ):
         name = f"nouveaux outils /{lang}"
         ctx = browser.new_context(**phone, service_workers="block", timezone_id="Europe/Paris")
@@ -488,7 +488,16 @@ with sync_playwright() as p:
 
         # Jour : essai gardé, note du lendemain, bilan après une semaine
         button(w["day"]).click()
-        page.locator("[data-changement=light]").click()
+        info = page.locator("[data-substances]")
+        check(page.locator("[data-changement]").count() == 6 and info.count() == 1 and info.get_by_role("button").count() == 0, f"{name} : alcool et cannabis en information, pas en essai")
+        links = info.locator("a").evaluate_all("l => l.map((a) => a.href)")
+        check(links == ["https://www.alcool-info-service.fr/", "https://www.drogues-info-service.fr/"], f"{name} : services d'aide sous l'information alcool et cannabis {links}")
+        for c in ("wake", "bed", "caffeine", "screens", "nap", "light"):
+            page.locator(f"[data-changement={c}]").click()
+            line = page.locator("main p", has_text=w["trial"]).inner_text()
+            check(re.search(r"[«“]\s*(Je|I) ", line), f"{name} : essai dit par une action ({line})")
+            if c != "light":
+                button(w["other"]).click()
         check(button(w["addnote"]).count() == 0, f"{name} : pas de note du matin le premier jour")
         button(w["keep"]).click()
         page.get_by_text(w["kept"]).wait_for()
@@ -507,6 +516,20 @@ with sync_playwright() as p:
         button(w["keepit"]).wait_for(state="detached")
         visit("better-sleep/")
         check(button(w["ongoing"]).count() == 0, f"{name} : essai terminé après le bilan")
+
+        # Ancien essai « alcool et cannabis » déjà gardé : ni reprise proposée, ni « j'essaie »
+        page.evaluate("""() => { const c = JSON.parse(localStorage.getItem('mbb-carnet'));
+            c.carnet.entries.push({ id: 'ancien-essai', type: 'better-sleep', created: '2027-01-19T09:00:00.000Z', updated: '2027-01-19T09:00:00.000Z',
+                data: { kind: 'day', ritual: [], change: 'substances', start: '2027-01-19', mornings: [], review: '' } });
+            localStorage.setItem('mbb-carnet', JSON.stringify(c)); }""")
+        visit("notebook/")
+        check(page.get_by_role("link", name=w["resume"], exact=True).count() == 0, f"{name} : ancien essai alcool et cannabis, pas à reprendre")
+        visit("better-sleep/?carnet=ancien-essai")
+        page.locator("[data-substances]").wait_for()
+        page.evaluate("localStorage.setItem('mbb-country', 'US')")
+        page.reload(wait_until="networkidle")
+        check([a.get_attribute("href").rstrip("/").split("/")[-1] for a in page.locator("[data-substances] a").all()] == ["resources"], f"{name} : sans service connu dans le pays, lien vers la page d'aide")
+        check(w["trial"] not in main.inner_text() and button(w["addnote"]).count() == 0, f"{name} : ancien essai alcool et cannabis montré comme une information")
 
         # Dans Mon PCC : utilisable, sans carnet
         for tool in ("small-activities", "better-sleep"):

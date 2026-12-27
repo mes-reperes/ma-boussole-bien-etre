@@ -85,6 +85,8 @@ test('petites activités et sommeil : données nettoyées, essai à reprendre ju
   assert.equal(sleep({ kind: 'day', change: 'constructor' }).data.change, '')
   assert.ok(isUnfinished(trial))
   assert.ok(!isUnfinished(sleep({ ...trial.data, review: 'keep' })))
+  // Ancien essai « alcool et cannabis » : gardé, mais plus proposé à reprendre
+  assert.deepEqual([sleep({ kind: 'day', change: 'substances' }).data.change, isUnfinished(sleep({ kind: 'day', change: 'substances' }))], ['substances', false])
   assert.ok(!isUnfinished(sleep({ kind: 'evening', ritual: ['Je lis'] })))
 })
 
