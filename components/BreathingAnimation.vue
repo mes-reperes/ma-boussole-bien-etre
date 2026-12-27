@@ -14,11 +14,16 @@ const props = defineProps({
   },
   breathingPhase: {
     type: String,
-    default: 'inhale' // 'inhale' | 'exhale' | 'hold_in' | 'hold_out'
+    default: 'inhale' // 'inhale' | 'inhale_more' | 'exhale' | 'hold_in' | 'hold_out'
   },
   phaseDuration: {
     type: Number,
     default: 4000
+  },
+  // Part de l'air prise à la fin de l'inspiration (moins de 1 si une seconde inspiration suit)
+  fill: {
+    type: Number,
+    default: 1
   },
   color: {
     type: String,
@@ -138,15 +143,16 @@ const animateSphere = (phase, duration) => {
     return; // Rotation is handled in animate() function
   }
 
-  const targetScale = phase === "inhale" ? 1.4 : 0.4;
+  const target = phase === "exhale" ? 0 : props.fill;
+  const targetScale = 0.4 + target;
   const startScale = particleSystem.scale.x;
   const startTime = Date.now();
 
   // Enhanced breathing visualization with brightness changes
   const startOpacity = particleSystem.material.opacity;
-  const targetOpacity = phase === "inhale" ? 1.0 : 0.8;
+  const targetOpacity = 0.8 + 0.2 * target;
   const startSize = particleSystem.material.size;
-  const targetSize = phase === "inhale" ? 0.012 : 0.008;
+  const targetSize = 0.008 + 0.004 * target;
 
   const updateAnimation = () => {
     if (!props.isActive) return;

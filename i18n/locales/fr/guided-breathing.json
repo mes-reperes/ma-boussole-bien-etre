@@ -15,6 +15,7 @@
       "mindCentered": "Esprit centré",
       "ready": "prêt",
       "breatheIn": "inspirer",
+      "breatheInMore": "inspirer encore un peu",
       "breatheOut": "expirer",
       "hold": "retenir",
       "seconds": "secondes",
@@ -27,6 +28,13 @@
         "description": "6 respirations par minute pendant 5 minutes",
         "timing": "5-5 · 5 min",
         "bestFor": "Détente au quotidien"
+      },
+      "sighing": {
+        "name": "Soupir cyclique",
+        "description": "Deux inspirations de suite, puis une longue expiration",
+        "timing": "3-2-7 · 5 min",
+        "bestFor": "Relâcher la pression",
+        "guide": "Inspirez par le nez, reprenez un peu d'air par-dessus, puis soufflez longuement par la bouche ou par le nez. La seconde inspiration est toute petite, c'est normal. Ne forcez pas : si la tête vous tourne ou si c'est désagréable, arrêtez et reprenez votre respiration habituelle."
       },
       "boxBreathing": {
         "name": "Respiration Carrée",
@@ -59,6 +67,11 @@
         "description": "Inspirer 5 secondes, expirer 5 secondes, soit 6 respirations par minute, pendant 5 minutes. Cette respiration lente et régulière est très utilisée en France, souvent selon la règle « 365 » : 3 fois par jour, 6 respirations par minute, 5 minutes. Elle se pratique assis, le dos droit, sans forcer le souffle.",
         "bestFor": "Idéal pour : détente au quotidien, avant un moment stressant, rituel du matin ou du soir"
       },
+      "sighing": {
+        "title": "Soupir cyclique (3-2-7, 5 minutes)",
+        "description": "Inspirer 3 secondes, reprendre un peu d'air pendant 2 secondes, puis souffler lentement pendant 7 secondes. On répète ce soupir pendant 5 minutes, ou moins si vous préférez : vous pouvez arrêter quand vous voulez.",
+        "bestFor": "Idéal pour : moment de tension, pause dans la journée"
+      },
       "boxBreathing": {
         "title": "Respiration Carrée (4-4-4-4)",
         "description": "Les quatre temps sont égaux. Ce rythme régulier aide à se concentrer et à garder son calme ; il est enseigné notamment aux militaires et aux équipes de secours.",
@@ -83,7 +96,7 @@
     "howItWorks": {
       "title": "Comment fonctionne la respiration guidée",
       "description1": "Suivre un rythme précis — 4-7-8 ou la respiration carrée, par exemple — donne à la respiration une cadence lente et régulière. Ralentir volontairement sa respiration aide souvent le corps à quitter l'état d'alerte et à se détendre.",
-      "description2": "Les rythmes proposés ne visent pas tous la même chose : un rythme égal (respiration carrée) aide à se concentrer, une expiration plus longue (4-7-8) invite à une détente plus profonde, un rythme court (3-3-3) se pratique en une ou deux minutes. Choisissez celui qui vous convient le mieux.",
+      "description2": "Les rythmes proposés ne visent pas tous la même chose : un rythme égal (respiration carrée) aide à se concentrer, une expiration plus longue (4-7-8, soupir cyclique) invite à une détente plus profonde, un rythme court (3-3-3) se pratique en une ou deux minutes. Choisissez celui qui vous convient le mieux.",
       "description3": "Compter occupe l'esprit : pendant qu'il suit le rythme, il s'éloigne un peu des pensées anxieuses.",
       "rhythmicControl": {
         "title": "Un rythme à suivre",
@@ -138,6 +151,24 @@
           "result": "Le stress et l'anxiété ressentis diminuaient nettement après l'entraînement.",
           "caution": "Les études utilisaient un appareil de mesure et un accompagnement, pas une simple application ; les auteurs demandent des études mieux contrôlées.",
           "url": "https://www.cambridge.org/core/journals/psychological-medicine/article/effect-of-heart-rate-variability-biofeedback-training-on-stress-and-anxiety-a-metaanalysis/A839E9C968E54774DF5C8FB186764EF0"
+        },
+        "sighing": {
+          "title": "Le soupir cyclique, 5 minutes par jour",
+          "type": "Essai avec groupes de comparaison",
+          "who": "Une centaine d'adultes, surtout des étudiants d'une université américaine.",
+          "what": "Pendant un mois, 5 minutes par jour de soupir cyclique, d'un autre exercice de respiration ou de méditation de pleine conscience.",
+          "result": "L'anxiété du moment baissait après la séance, autant qu'avec la méditation. Les émotions agréables augmentaient davantage avec le soupir cyclique.",
+          "caution": "Petits groupes, sans suivi après le mois d'essai. Les personnes ayant des troubles psychiques ou des problèmes de santé importants n'y participaient pas : on ne sait pas si l'effet est le même pour elles.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/"
+        },
+        "sighingBrief": {
+          "title": "Une minute, au moment où l'anxiété monte",
+          "type": "Petite étude pilote",
+          "who": "47 étudiants, dans leur vie de tous les jours.",
+          "what": "Dans un moment d'anxiété, une minute de soupir cyclique ou de respiration carrée, comparée à l'absence d'exercice.",
+          "result": "L'anxiété baissait davantage avec l'un ou l'autre des deux exercices que sans exercice.",
+          "caution": "Très petite étude, mesurée cinq minutes plus tard seulement. Les réponses à un test d'attention étaient un peu plus lentes après les exercices.",
+          "url": "https://doi.org/10.1080/10615806.2026.2659809"
         }
       }
     },

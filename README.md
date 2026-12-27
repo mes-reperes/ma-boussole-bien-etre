@@ -12,7 +12,7 @@
 
 ## Ce que propose le site
 
-- **19 exercices et outils** : « Petites activités » (repartir de tout petit quand le moral est bas) et « Mieux dormir » (nuit, soir, journée), en version adulte ou ado selon les Réglages, avec un suivi facultatif sur plusieurs jours, bruits blancs et sons de la nature (21 sons, de 5 à 60 minutes), scan corporel guidé (3 voix en français, 4 en anglais ; 5, 10 ou 15 minutes), respiration en 2 minutes, respiration guidée (dont la cohérence cardiaque), temps d’inquiétude, feuilles sur la rivière, pause d’autocompassion, fiche « Questionner une pensée » (TCC, export PDF), ancrage 5-4-3-2-1, relaxation musculaire
+- **19 exercices et outils** : « Petites activités » (repartir de tout petit quand le moral est bas) et « Mieux dormir » (nuit, soir, journée), en version adulte ou ado selon les Réglages, avec un suivi facultatif sur plusieurs jours, bruits blancs et sons de la nature (21 sons, de 5 à 60 minutes), scan corporel guidé (3 voix en français, 4 en anglais ; 5, 10 ou 15 minutes), respiration en 2 minutes, respiration guidée (dont la cohérence cardiaque et le soupir cyclique), temps d’inquiétude, feuilles sur la rivière, pause d’autocompassion, fiche « Questionner une pensée » (TCC, export PDF), ancrage 5-4-3-2-1, relaxation musculaire
   progressive, visualisations apaisantes narrées en français, étiquetage des pensées, thérapie sonore, bulles,
   balle anti-stress (rebond doux, moyen ou fort), toupie.
 - **Accueil en deux catégories** : « Pour s’apaiser maintenant » (à ouvrir sans préparation) et « Cultiver son apaisement »
