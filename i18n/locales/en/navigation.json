@@ -18,6 +18,29 @@
     "title": "Befriending your anxiety",
     "description": "Simple exercises to welcome anxiety when it shows up, let it pass and find a little calm again. No equipment needed: use them whenever you feel the need."
   },
+  "home": {
+    "navLabel": "Choose for this moment",
+    "now": {
+      "button": "Find some calm now",
+      "title": "To find some calm now",
+      "text": "Nothing to prepare: just open one and start."
+    },
+    "time": {
+      "button": "Build calm day by day",
+      "title": "To build calm day by day",
+      "text": "Small habits to try step by step, to feel better in everyday life."
+    },
+    "groups": {
+      "breathe": "Breathe and come back to the present",
+      "body": "Release tension in the body",
+      "hands": "Keep your hands busy",
+      "listen": "Listen",
+      "thoughts": "Step back from your thoughts",
+      "daily": "Look after your daily life"
+    },
+    "help": "Need to talk to someone?",
+    "helpLink": "See the helplines"
+  },
   "breadcrumb": {
     "backToHome": "Back to Home",
     "back": "Back"

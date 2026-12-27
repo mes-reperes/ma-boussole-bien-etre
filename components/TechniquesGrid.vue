@@ -17,7 +17,7 @@
           <Icon :name="technique.icon" class="text-5xl" :class="technique.iconColor" />
         </div>
         <div class="flex items-center mb-2">
-          <h2 class="text-xl font-semibold text-gray-800 dark:text-slate-100">{{ $t(`techniques.${technique.id}.name`) }}</h2>
+          <h4 class="text-xl font-semibold text-gray-800 dark:text-slate-100">{{ $t(`techniques.${technique.id}.name`) }}</h4>
           <Icon
             v-if="isRecommended(technique)"
             name="ph:star-fill"
