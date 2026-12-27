@@ -38,10 +38,11 @@ const TABLETTE = process.env.NUXT_PUBLIC_TABLETTE === 'true';
 
 // Thème clair ou sombre, appliqué avant l'affichage de la page (classe « dark », voir tailwind.config.ts) :
 // choix fait dans les Réglages (composables/useTheme.js), sinon thème de l'appareil, suivi s'il change.
-// Dans Mon PCC, qui suit toujours l'appareil, les exercices font de même. Sur la tablette, le choix n'est pas gardé.
+// Dans Mon PCC, c'est le thème choisi dans Mon PCC, donné par le nom du cadre (« theme-dark » ou « theme-light »),
+// sinon celui de l'appareil. Sur la tablette, le choix n'est pas gardé.
 const THEME = `(function(){var root=document.documentElement,dark=matchMedia('(prefers-color-scheme: dark)'),choice=null;
 function show(){root.classList.toggle('dark',choice==='dark'||(choice!=='light'&&dark.matches))}
-${TABLETTE ? '' : "try{if(!root.hasAttribute('data-integre'))choice=localStorage.getItem('mbb-theme')}catch(e){}"}
+${TABLETTE ? '' : "try{choice=root.hasAttribute('data-integre')?window.name.replace('theme-',''):localStorage.getItem('mbb-theme')}catch(e){}"}
 window.__mbbTheme=function(value){choice=value;show()};
 if(dark.addEventListener)dark.addEventListener('change',show);
 show()})()`;
@@ -167,6 +168,11 @@ export default defineNuxtConfig({
       scan: { globInclude: ['components/**', 'pages/**', 'composables/**', 'layouts/**', 'utils/**', 'data/**', '*.vue'] },
       icons: ['material-symbols:landscape', 'ph:bell-ringing', 'ph:warning', 'ph:arrows-clockwise', 'ph:lightning', 'ph:door', 'ph:hand-heart', 'ph:first-aid-kit'],
     },
+  },
+
+  // Les liens « sms: » ne sont pas des pages : à ne pas vérifier
+  linkChecker: {
+    excludeLinks: [/^sms:/],
   },
 
   site: {

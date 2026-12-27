@@ -6,7 +6,7 @@
     "footerPrivacy": "Confidentialité",
     "footerTerms": "Mentions légales",
     "footerSupport": "Aide et contact",
-    "seeResources": "Trouver de l'aide en France",
+    "seeResources": "Trouver de l'aide",
     "privacyLink": "Lire la page Confidentialité"
   },
   "privacy": {
@@ -44,6 +44,7 @@
         ],
         "list": [
           "votre choix « Plus tard » (valable 30 jours) ou « Ne plus proposer » lorsque le site vous propose de l'installer ;",
+          "le pays des numéros d'aide, si vous l'avez choisi vous-même (sinon il est déduit du fuseau horaire et de la langue de votre appareil, sans être enregistré) ;",
           "le réglage du son de la toupie anti-stress ;",
           "votre choix de la version « Ado » des textes, si vous l'avez choisie dans les Réglages ;",
           "votre choix du thème clair ou sombre, si vous l'avez fait dans les Réglages ;",
@@ -158,7 +159,7 @@
         "paragraphs": [
           "Les contenus du site ont une visée d'information et de bien-être. Ils ne remplacent pas un avis, un diagnostic ou un traitement médical. Le site n'est pas un dispositif médical.",
           "Les résultats des questionnaires ne constituent pas un diagnostic : seul un professionnel de santé peut les interpréter dans votre situation.",
-          "Le site n'est pas un service d'urgence. En cas de détresse ou de danger : 3114 (numéro national de prévention du suicide, 24 h/24), 15 (SAMU) ou 112."
+          "Le site n'est pas un service d'urgence. En cas de détresse ou de danger : 3114 (numéro national de prévention du suicide, 24 h/24), 15 (SAMU) ou 112. Ces numéros sont ceux de la France : la page « Trouver de l'aide » donne ceux d'autres pays."
         ]
       },
       {
@@ -228,14 +229,14 @@
           "Des outils sensoriels (bulles, balle anti-stress, toupie) et une thérapie sonore",
           "Des questionnaires d'auto-évaluation, avec export PDF",
           "Un carnet de bord facultatif : notes, historique des exercices, questionnaires, fiches à reprendre un autre jour",
-          "Une page pour comprendre l'anxiété et une page pour trouver de l'aide en France"
+          "Une page pour comprendre l'anxiété et une page pour trouver de l'aide, avec les numéros de plusieurs pays"
         ]
       },
       {
         "title": "Nous contacter",
         "paragraphs": [
           "Le contact se fait par le dépôt GitHub du projet. Un compte GitHub (gratuit) est nécessaire pour écrire ; les messages sont publics : n'y indiquez aucune information personnelle ou de santé.",
-          "Ce contact ne permet pas de suivi médical ni de réponse rapide. Si vous allez mal, appelez le 3114 (24 h/24) ou, en cas de danger immédiat, le 15 ou le 112."
+          "Ce contact ne permet pas de suivi médical ni de réponse rapide. Si vous allez mal, appelez le 3114 (24 h/24) ou, en cas de danger immédiat, le 15 ou le 112. Ailleurs qu'en France, voyez la page « Trouver de l'aide »."
         ],
         "links": [
           {

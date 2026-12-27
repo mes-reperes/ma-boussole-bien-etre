@@ -3,12 +3,13 @@
  * aucune donnée n'est envoyée sur internet.
  */
 import { computeScore, itemDetails, needsSupport } from './assessmentScoring.js'
+import { COUNTRIES, reportHelp } from '../data/helpResources.js'
 import { savePdf } from './tabletteBridge.js'
 
 const pad = (n) => String(n).padStart(2, '0')
 
 /** Contenu du rapport, indépendant de la mise en page (testable). */
-export function buildReport(def, answers, { extraAnswer = null, name = '', date = new Date() } = {}) {
+export function buildReport(def, answers, { extraAnswer = null, name = '', date = new Date(), country = COUNTRIES.FR } = {}) {
   const { score, band } = computeScore(def, answers)
   const unit = def.score.unit ? ` ${def.score.unit}` : ''
   return {
@@ -20,7 +21,7 @@ export function buildReport(def, answers, { extraAnswer = null, name = '', date 
     interpretation: band ? band.label : def.resultText || '',
     advice: band?.advice || '',
     support: needsSupport(def, answers)
-      ? 'Réponse non nulle à la question 9 : quel que soit le score total, cette réponse justifie d’en parler rapidement à un professionnel de santé. Numéro national de prévention du suicide : 3114 (gratuit, 24 h/24). Danger immédiat : 15 ou 112.'
+      ? `Réponse non nulle à la question 9 : quel que soit le score total, cette réponse justifie d’en parler rapidement à un professionnel de santé. ${reportHelp(country)}`
       : '',
     extra: extraAnswer ? `${def.extra.text}\nRéponse : ${extraAnswer.label} (non compté dans le score)` : '',
     instruction: def.instruction,

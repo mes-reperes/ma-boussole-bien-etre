@@ -31,7 +31,7 @@
       "forgot": "J'ai oublié mon code",
       "forgotText": "Le code ne peut pas être retrouvé. Pour repartir de zéro, il faut effacer le carnet de cet appareil. Si vous l'avez exporté, le fichier demande le code qu'il avait ce jour-là.",
       "forgotErase": "Effacer le carnet de cet appareil",
-      "help": "Besoin d'aide maintenant : 3114, gratuit, 24 h/24. En cas de danger immédiat, 15 ou 112."
+      "help": "Besoin d'aide maintenant : {number}, {details}. En cas de danger immédiat, {danger}."
     },
     "keep": {
       "button": "Garder dans mon carnet",

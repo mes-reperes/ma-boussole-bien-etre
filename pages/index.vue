@@ -172,7 +172,7 @@
             </ul>
           </div>
 
-          <div class="border border-gray-200 dark:border-slate-600 bg-white/80 dark:bg-slate-800/80 p-4 transition-colors duration-200">
+          <div v-if="organizations.length" class="border border-gray-200 dark:border-slate-600 bg-white/80 dark:bg-slate-800/80 p-4 transition-colors duration-200">
             <div class="flex items-center justify-start gap-2 mb-2">
               <Icon name="ph:buildings-fill" class="flex-shrink-0 text-lg text-green-600 dark:text-green-400" />
               <h3 class="font-semibold text-gray-800 dark:text-slate-100">{{ $t("resources.organizations.title") }}</h3>
@@ -181,12 +181,12 @@
               {{ $t("resources.organizations.description") }}
             </p>
             <ul class="space-y-2 text-sm text-gray-700 dark:text-slate-300">
-              <li v-for="org in $tm('resources.organizations.list')" :key="org.name">
+              <li v-for="org in organizations" :key="org.name">
                 <div>
-                  <a :href="$rt(org.url)" target="_blank" rel="noopener noreferrer nofollow" class="font-medium text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors duration-200">
-                    {{ $rt(org.name) }}
+                  <a :href="org.url" target="_blank" rel="noopener noreferrer nofollow" class="font-medium text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors duration-200">
+                    {{ org.name }}
                   </a>
-                  <p class="text-gray-600 dark:text-slate-400 mt-1">{{ $rt(org.description) }}</p>
+                  <p class="text-gray-600 dark:text-slate-400 mt-1">{{ org.description }}</p>
                 </div>
               </li>
             </ul>
@@ -204,6 +204,16 @@ const { categories } = useTechniques();
 const categoryIcons = { now: 'ph:wind-fill', time: 'ph:path' };
 const localePath = useLocalePath();
 const { t, tm, rt } = useI18n();
+const { code: countryCode, country, say } = useCountry();
+
+// France : la sélection de l'accueil ; ailleurs : les sites d'information du pays, s'il y en a
+const organizations = computed(() => {
+  if (countryCode.value === "FR") {
+    return tm("resources.organizations.list").map((o) => ({ name: rt(o.name), url: rt(o.url), description: rt(o.description) }));
+  }
+  const info = country.value.sections.find((s) => s.id === "info");
+  return (info?.items || []).map((o) => ({ name: say(o.name), url: o.url, description: say(o.description) }));
+});
 
 useSeoMeta({
   title: () => t("meta.home.title"),

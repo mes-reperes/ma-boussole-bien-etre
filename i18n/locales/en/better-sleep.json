@@ -32,7 +32,7 @@
         "phone": "You can put your phone down now.",
         "goodNight": "Good night, however it goes.",
         "help": "Find help",
-        "crisis": "If you are thinking about dying or hurting yourself, call 3114 in France, free, 24/7. Elsewhere, call your local emergency number.",
+        "crisis": "If you are thinking about dying or hurting yourself, call {number}, {details}. In another country, call your local emergency number.",
         "close": "Close"
       },
       "evening": {

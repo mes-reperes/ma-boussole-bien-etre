@@ -32,7 +32,7 @@
         "phone": "Vous pouvez poser le téléphone maintenant.",
         "goodNight": "Bonne nuit, quelle qu'elle soit.",
         "help": "Trouver de l'aide",
-        "crisis": "Si vous pensez à mourir ou à vous faire du mal, appelez le 3114, gratuit, 24 h/24.",
+        "crisis": "Si vous pensez à mourir ou à vous faire du mal, appelez le {number}, {details}.",
         "close": "Fermer"
       },
       "evening": {
@@ -134,7 +134,7 @@
         "ward": "À l'hôpital ou en foyer, tu peux aussi dire à l'équipe de nuit que tu ne dors pas.",
         "phone": "Tu peux poser ton téléphone maintenant.",
         "goodNight": "Bonne nuit, même si elle n'est pas parfaite.",
-        "crisis": "Si tu penses à mourir ou à te faire du mal, appelle le 3114, gratuit, 24 h/24."
+        "crisis": "Si tu penses à mourir ou à te faire du mal, appelle le {number}, {details}."
       },
       "evening": {
         "text": "Un petit rituel, toujours le même, aide ton corps à comprendre que la journée se termine. Deux ou trois gestes suffisent.",

@@ -21,7 +21,7 @@
   WHO-5 (bien-être), AUDIT (alcool), échelle d’estime de soi de Rosenberg. Résultat selon les seuils des auteurs,
   export PDF, message d’aide (3114) pour la question 9 du PHQ-9.
 - **Comprendre l’anxiété** : page d’explications (alarme normale, cercle vicieux, crise d’angoisse, évitement, ce qui aide).
-- **Trouver de l’aide** : page des numéros d’urgence et d’écoute en France (3114, SOS Amitié, Fil Santé Jeunes, Mon soutien psy, CMP…).
+- **Trouver de l’aide** : page des numéros d’urgence, d’écoute et des services d’aide de 10 pays (France, Belgique, Suisse, Québec, Canada, Royaume-Uni, Irlande, États-Unis, Australie, Nouvelle-Zélande), reprise de Mon PCC. Le pays est déduit de l’appareil et se change sur la page ou dans les Réglages ; les messages d’aide des autres pages suivent ce pays.
 - **Respect de la vie privée** : aucune inscription, aucune statistique de visite, aucune requête vers un
   service extérieur ; les réponses ne sont enregistrées que si la personne le demande, sur son appareil.
 - **Carnet de bord facultatif** (`/notebook/`, réglages dans `/settings/`) : notes, historique des exercices, questionnaires remplis, fiches
