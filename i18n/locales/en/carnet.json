@@ -126,6 +126,13 @@
         "ask": "This cannot be undone.",
         "done": "Your journal has been erased."
       },
+      "theme": {
+        "title": "Theme",
+        "system": "Same as device",
+        "light": "Light",
+        "dark": "Dark",
+        "help": "“Same as device” follows the light or dark theme of your phone or computer."
+      },
       "version": {
         "title": "Version of the texts",
         "adult": "Adult",
