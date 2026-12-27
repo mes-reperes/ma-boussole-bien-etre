@@ -8,7 +8,7 @@
  */
 export const CARNET_KEY = 'mbb-carnet'
 export const FORMAT = 1
-export const MIN_CODE = 4
+export const MIN_CODE = 6 // nouveaux codes ; les codes plus courts déjà choisis restent acceptés
 export const MAX_FILE = 5 * 1024 * 1024
 const ITERATIONS = 600000
 

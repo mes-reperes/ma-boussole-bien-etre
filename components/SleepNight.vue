@@ -97,4 +97,6 @@ async function keep() {
 }
 watch(() => state.value.status, (s) => { if (opening.value && s === 'open') keep() })
 watch(notes, () => { kept.value = false })
+// Carnet refermé : ce qui y est gardé ne reste pas à l'écran
+watch(() => state.value.status, (s) => { if (s === 'locked' && kept.value) notes.value = '' })
 </script>

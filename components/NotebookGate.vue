@@ -16,7 +16,7 @@
       </div>
       <NotebookOpen />
       <div class="mt-8 border-t border-gray-200 pt-6 dark:border-slate-700">
-        <button type="button" class="w-full border border-blue-700 px-5 py-3 font-medium text-blue-800 hover:bg-blue-50 dark:border-blue-400 dark:text-blue-200 dark:hover:bg-slate-800" @click="state.gate = false">
+        <button type="button" class="w-full border border-blue-700 px-5 py-3 font-medium text-blue-800 hover:bg-blue-50 dark:border-blue-400 dark:text-blue-200 dark:hover:bg-slate-800" @click="without">
           {{ $t('carnet.unlock.without') }}
         </button>
         <p class="mt-2 text-sm text-gray-600 dark:text-slate-300">{{ $t('carnet.unlock.withoutText') }}</p>
@@ -36,12 +36,23 @@ const { country, lang } = useCountry()
 const line = computed(() => crisisLine(country.value, lang.value))
 const { state } = useCarnet()
 const gate = ref(null)
+const localePath = useLocalePath()
+
+/** Une fiche du carnet est derrière : on quitte la page, et l'écran se retire une fois la fiche partie. */
+function without() {
+  if (state.value.held) return navigateTo(localePath('/'))
+  state.value.gate = false
+}
+watch(() => state.value.held, (held) => { if (!held) state.value.gate = false })
 
 // Le reste de la page est mis hors d'atteinte du clavier et des lecteurs d'écran
 watch(() => state.value.gate, async (on) => {
   if (import.meta.server) return
   await nextTick()
-  document.querySelectorAll('[data-derriere]').forEach((e) => { e.inert = on })
+  document.querySelectorAll('[data-derriere]').forEach((e) => {
+    e.inert = on
+    e.style.visibility = on ? 'hidden' : '' // rien non plus à l'impression
+  })
   document.documentElement.style.overflow = on ? 'hidden' : ''
   if (on) gate.value?.querySelector('input')?.focus()
 })

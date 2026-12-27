@@ -110,6 +110,12 @@
             <template v-else>
               <label for="file-code" :class="label">{{ $t('carnet.settings.backup.fileCode') }}</label>
               <input id="file-code" v-model="fileCode" type="password" autocomplete="off" :class="field" />
+              <template v-if="fileCode">
+                <p class="mt-1 text-sm text-gray-600 dark:text-slate-300">{{ $t('carnet.settings.backup.fileCodeHint') }}</p>
+                <label for="file-code-2" :class="[label, 'mt-3']">{{ $t('carnet.settings.code.again') }}</label>
+                <input id="file-code-2" v-model="fileAgain" type="password" autocomplete="off" :class="field" />
+              </template>
+              <p v-if="fileError" role="alert" class="mt-2 text-red-700 dark:text-red-300">{{ fileError }}</p>
               <p class="mb-3 mt-1 text-sm text-gray-700 dark:text-slate-300">{{ $t('carnet.settings.backup.plain') }}</p>
             </template>
             <button type="submit" :class="primary" :disabled="busy"><Icon name="ph:download-simple" aria-hidden="true" /> {{ $t('carnet.settings.backup.export') }}</button>
@@ -167,6 +173,8 @@ const code = ref('')
 const again = ref('')
 const codeError = ref('')
 const fileCode = ref('')
+const fileAgain = ref('')
+const fileError = ref('')
 const incoming = ref(null) // fichier chiffré choisi, en attente de son code
 const importCode = ref('')
 const importError = ref('')
@@ -203,14 +211,17 @@ function closeCode() {
   editingCode.value = false
   code.value = again.value = codeError.value = ''
 }
+const codeProblem = (first, second) => (first.length < MIN_CODE ? t('carnet.settings.code.short') : first !== second ? t('carnet.settings.code.different') : '')
 async function saveCode() {
-  codeError.value = code.value.length < MIN_CODE ? t('carnet.settings.code.short') : code.value !== again.value ? t('carnet.settings.code.different') : ''
+  codeError.value = codeProblem(code.value, again.value)
   if (codeError.value) return
   if (await act(() => setCode(code.value), t('carnet.settings.code.done'))) closeCode()
 }
 
-const exportFile = () =>
-  act(async () => {
+function exportFile() {
+  fileError.value = fileCode.value ? codeProblem(fileCode.value, fileAgain.value) : ''
+  if (fileError.value) return
+  return act(async () => {
     const now = new Date()
     const pad = (n) => String(n).padStart(2, '0')
     const url = URL.createObjectURL(new Blob([await exportText(fileCode.value)], { type: 'application/json' }))
@@ -220,8 +231,9 @@ const exportFile = () =>
     })
     a.click()
     setTimeout(() => URL.revokeObjectURL(url), 60000)
-    fileCode.value = ''
+    fileCode.value = fileAgain.value = ''
   }, t('carnet.settings.backup.exported'))
+}
 
 const importProblem = (e) =>
   t({ code: 'carnet.unlock.wrong', version: 'carnet.settings.backup.version', QuotaExceededError: 'carnet.error' }[e.name === 'QuotaExceededError' ? e.name : e.message] || 'carnet.settings.backup.invalid')
