@@ -44,9 +44,9 @@
         ],
         "list": [
           "your 'Later' (valid for 30 days) or 'Don't offer again' choice when the site offers to be installed;",
+          "the country for help numbers, if you chose it yourself (otherwise it is worked out from your device's time zone and language, without being stored);",
           "the sound setting of the fidget spinner;",
           "your choice of the “Teen” version of the texts, if you made it in the Settings;",
-          "the country for help numbers, if you chose it yourself (otherwise it is worked out from your device's time zone and language, without being stored);",
           "your display preference (light or dark), if any;",
           "a copy of the site's pages, so it works without a connection."
         ],
