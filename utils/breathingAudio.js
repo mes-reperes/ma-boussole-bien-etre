@@ -28,6 +28,11 @@ class BreathingAudio {
       energizing: {
         inhale: asset('/audios/breathing/4-4-6-in-rest.mp3'),
         exhale: asset('/audios/breathing/4-4-6-out.mp3')
+      },
+      sighing: {
+        inhale: asset('/audios/breathing/sigh-in.mp3'),
+        inhale_more: asset('/audios/breathing/sigh-in-more.mp3'),
+        exhale: asset('/audios/breathing/sigh-out.mp3')
       }
     }
     this.isPlaying = false
@@ -94,21 +99,21 @@ class BreathingAudio {
     }
   }
 
-  // Play inhale audio cue
-  playInhaleCue() {
+  // Play inhale audio cue ('inhale_more' : seconde inspiration du soupir cyclique)
+  playInhaleCue(phase = 'inhale') {
     if (!this.enabled) return
 
     if (!this.singleAudioElement) return
 
     const files = this.audioFiles[this.currentTechnique]
-    if (!files || !files.inhale) return
+    if (!files || !files[phase]) return
 
     // Stop any currently playing audio first (important for iOS)
     this.stopCurrentlyPlaying()
 
     // Change source and play
     try {
-      this.singleAudioElement.src = files.inhale
+      this.singleAudioElement.src = files[phase]
       this.singleAudioElement.currentTime = 0
       this.singleAudioElement.volume = 1.0
 

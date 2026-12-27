@@ -15,6 +15,7 @@
       "mindCentered": "Mind centered",
       "ready": "ready",
       "breatheIn": "breathe in",
+      "breatheInMore": "breathe in a little more",
       "breatheOut": "breathe out",
       "hold": "hold",
       "seconds": "seconds",
@@ -27,6 +28,13 @@
         "description": "6 breaths per minute for 5 minutes",
         "timing": "5-5 · 5 min",
         "bestFor": "Everyday relaxation"
+      },
+      "sighing": {
+        "name": "Cyclic sighing",
+        "description": "Two in-breaths in a row, then a long out-breath",
+        "timing": "3-2-7 · 5 min",
+        "bestFor": "Letting the pressure out",
+        "guide": "Breathe in through your nose, take in a little more air on top, then breathe out slowly through your mouth or nose. The second in-breath is very small, and that is normal. Don't force it: if you feel dizzy or uncomfortable, stop and go back to your usual breathing."
       },
       "boxBreathing": {
         "name": "Box Breathing",
@@ -59,6 +67,11 @@
         "description": "Breathe in for 5 seconds, out for 5 seconds — 6 breaths per minute — for 5 minutes. This slow, steady breathing is widely used in France, often following the '365' rule: 3 times a day, 6 breaths per minute, 5 minutes. Practise it sitting upright, without forcing your breath.",
         "bestFor": "Best for: everyday relaxation, before a stressful moment, a morning or evening ritual"
       },
+      "sighing": {
+        "title": "Cyclic sighing (3-2-7, 5 minutes)",
+        "description": "Breathe in for 3 seconds, take in a little more air for 2 seconds, then breathe out slowly for 7 seconds. Repeat this sigh for 5 minutes, or less if you prefer: you can stop whenever you like.",
+        "bestFor": "Best for: a tense moment, a break during the day"
+      },
       "boxBreathing": {
         "title": "Box Breathing (4-4-4-4)",
         "description": "All four phases are equal. This steady rhythm helps you focus and stay calm; it is taught to military and emergency teams, among others.",
@@ -83,7 +96,7 @@
     "howItWorks": {
       "title": "How Guided Breathing Works",
       "description1": "Following a set rhythm — such as 4-7-8 or box breathing — gives your breathing a slow, steady pace. Deliberately slowing your breathing often helps the body leave the alert state and relax.",
-      "description2": "The rhythms offered serve different purposes: an even rhythm (box breathing) helps you focus, a longer out-breath (4-7-8) invites deeper relaxation, a short rhythm (3-3-3) takes only a minute or two. Choose the one that suits you best.",
+      "description2": "The rhythms offered serve different purposes: an even rhythm (box breathing) helps you focus, a longer out-breath (4-7-8, cyclic sighing) invites deeper relaxation, a short rhythm (3-3-3) takes only a minute or two. Choose the one that suits you best.",
       "description3": "Counting keeps the mind busy: while it follows the rhythm, it steps away a little from anxious thoughts.",
       "rhythmicControl": {
         "title": "A rhythm to follow",
@@ -138,6 +151,24 @@
           "result": "Perceived stress and anxiety decreased clearly after training.",
           "caution": "The studies used a measuring device and support, not just an app; the authors call for better-controlled studies.",
           "url": "https://www.cambridge.org/core/journals/psychological-medicine/article/effect-of-heart-rate-variability-biofeedback-training-on-stress-and-anxiety-a-metaanalysis/A839E9C968E54774DF5C8FB186764EF0"
+        },
+        "sighing": {
+          "title": "Cyclic sighing, 5 minutes a day",
+          "type": "Trial with comparison groups",
+          "who": "About a hundred adults, mostly students at an American university.",
+          "what": "For one month, 5 minutes a day of cyclic sighing, another breathing exercise or mindfulness meditation.",
+          "result": "Anxiety in the moment went down after the session, as much as with meditation. Pleasant emotions increased more with cyclic sighing.",
+          "caution": "Small groups, with no follow-up after the one-month trial. People with significant mental or physical health conditions did not take part, so we don't know whether the effect is the same for them.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/"
+        },
+        "sighingBrief": {
+          "title": "One minute, just as anxiety rises",
+          "type": "Small pilot study",
+          "who": "47 students, in their everyday lives.",
+          "what": "In an anxious moment, one minute of cyclic sighing or box breathing, compared with no exercise.",
+          "result": "Anxiety went down more with either exercise than without one.",
+          "caution": "A very small study, measured only five minutes later. Answers to an attention test were slightly slower after the exercises.",
+          "url": "https://doi.org/10.1080/10615806.2026.2659809"
         }
       }
     },

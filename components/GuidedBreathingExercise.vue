@@ -45,6 +45,14 @@
           </button>
         </div>
 
+        <p
+          v-if="currentTechnique.guide"
+          class="mx-auto mb-8 max-w-2xl border border-blue-200 bg-blue-50 p-4 text-left text-sm leading-relaxed text-gray-700 dark:border-blue-600 dark:bg-blue-900/20 dark:text-slate-200"
+          aria-live="polite"
+        >
+          {{ currentTechnique.guide }}
+        </p>
+
         <AudioControl
           :enabled="audioEnabled"
           @toggle="toggleAudio"
@@ -84,6 +92,7 @@
             :is-active="exerciseStarted && !isPaused"
             :breathing-phase="breathingPhase"
             :phase-duration="phaseDuration"
+            :fill="currentPattern.fill"
             :color="currentTechnique.color"
           />
 
@@ -216,6 +225,23 @@ const techniques = [
     pattern: [
       { phase: "inhale", duration: 5000, text: t("guidedBreathing.interface.breatheIn") },
       { phase: "exhale", duration: 5000, text: t("guidedBreathing.interface.breatheOut") },
+    ],
+  },
+  {
+    key: "sighing",
+    name: t("guidedBreathing.techniques.sighing.name"),
+    description: t("guidedBreathing.techniques.sighing.description"),
+    timing: t("guidedBreathing.techniques.sighing.timing"),
+    color: "#0891b2",
+    icon: "ph:wind",
+    bestFor: t("guidedBreathing.techniques.sighing.bestFor"),
+    guide: t("guidedBreathing.techniques.sighing.guide"),
+    // 5 minutes, comme dans l'étude citée sur la page (3 s + 2 s + 7 s, 25 cycles)
+    fixedCycles: 25,
+    pattern: [
+      { phase: "inhale", duration: 3000, fill: 0.7, text: t("guidedBreathing.interface.breatheIn") },
+      { phase: "inhale_more", duration: 2000, text: t("guidedBreathing.interface.breatheInMore") },
+      { phase: "exhale", duration: 7000, text: t("guidedBreathing.interface.breatheOut") },
     ],
   },
   {
@@ -385,17 +411,23 @@ const startBreathingPattern = () => {
 
   // Play audio cue for inhale/exhale phases
   if (audioEnabled.value) {
-    if (pattern.phase === 'inhale') {
-      breathingAudio.playInhaleCue();
+    if (pattern.phase === 'inhale' || pattern.phase === 'inhale_more') {
+      breathingAudio.playInhaleCue(pattern.phase);
     } else if (pattern.phase === 'exhale') {
       breathingAudio.playExhaleCue();
     }
     // No audio for hold_in and hold_out phases
   }
 
+  // Remplissage à la fin de l'inspiration, et au début de la seconde s'il y en a une
+  const full = (pattern.fill ?? 1) * 100;
+  const start = pattern.phase === "inhale_more" ? currentTechnique.value.pattern[currentPatternIndex.value - 1].fill * 100 : 0;
+
   // Set initial progress based on phase type
   if (pattern.phase === "inhale") {
     phaseProgress.value = 0; // Start empty
+  } else if (pattern.phase === "inhale_more") {
+    phaseProgress.value = start;
   } else if (pattern.phase === "hold_in") {
     phaseProgress.value = 100; // Start full (after inhale)
   } else if (pattern.phase === "hold_out") {
@@ -417,8 +449,8 @@ const startBreathingPattern = () => {
     const progress = Math.min((elapsed / pattern.duration) * 100, 100);
 
     // Set progress based on phase type
-    if (pattern.phase === "inhale") {
-      phaseProgress.value = progress; // Fill up
+    if (pattern.phase === "inhale" || pattern.phase === "inhale_more") {
+      phaseProgress.value = start + ((full - start) * progress) / 100; // Fill up
     } else if (pattern.phase === "hold_in") {
       phaseProgress.value = 100; // Stay full (after inhale)
     } else if (pattern.phase === "hold_out") {

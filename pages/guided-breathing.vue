@@ -25,6 +25,22 @@
             </div>
           </div>
         </div>
+        <div class="border border-cyan-200 dark:border-cyan-600 bg-cyan-50 dark:bg-cyan-900/20 p-6 transition-colors duration-200 md:col-span-2">
+          <div>
+            <div class="flex items-center justify-start gap-2 mb-2">
+              <Icon name="ph:wind" class="flex-shrink-0 text-2xl text-cyan-600 dark:text-cyan-400" />
+              <h2 class="font-semibold text-gray-800 dark:text-slate-100">{{ $t("guidedBreathing.techniquesOverview.sighing.title") }}</h2>
+            </div>
+            <div class="px-1">
+              <p class="mb-3 text-sm leading-relaxed text-gray-700 dark:text-slate-300">
+                {{ $t("guidedBreathing.techniquesOverview.sighing.description") }}
+              </p>
+              <div class="text-xs font-medium text-cyan-800 dark:text-cyan-400">
+                {{ $t("guidedBreathing.techniquesOverview.sighing.bestFor") }}
+              </div>
+            </div>
+          </div>
+        </div>
         <div class="border border-blue-200 dark:border-blue-600 bg-blue-50 dark:bg-blue-900/20 p-6 transition-colors duration-200">
           <div>
             <div class="flex items-center justify-start gap-2 mb-2">
@@ -115,6 +131,8 @@
       :research-items="[
         { key: 'meta', icon: 'ph:books' },
         { key: 'coherence', icon: 'ph:heartbeat' },
+        { key: 'sighing', icon: 'ph:wind' },
+        { key: 'sighingBrief', icon: 'ph:timer' },
         { key: 'review', icon: 'ph:users-three' }
       ]"
     />

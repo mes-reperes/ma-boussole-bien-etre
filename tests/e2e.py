@@ -683,6 +683,39 @@ with sync_playwright() as p:
         check(not seen, f"{name} : sans erreur {seen}")
         ctx.close()
 
+    # Respiration guidée : soupir cyclique (deux inspirations, puis une longue expiration), 25 fois en 5 minutes
+    for lang, name, steps, done in (("", "Soupir cyclique", ["inspirer", "inspirer encore un peu", "expirer"], "Exercice Terminé"),
+                                    ("en/", "Cyclic sighing", ["breathe in", "breathe in a little more", "breathe out"], "Exercise Complete")):
+        ctx = browser.new_context(**phone, service_workers="block")
+        page = ctx.new_page()
+        seen = watch(page)
+        sounds = []
+        page.on("request", lambda r: sounds.append(r.url.split("/")[-1]) if r.url.endswith(".mp3") else None)
+        page.clock.install()
+        page.goto(f"{BASE}{lang}guided-breathing/", wait_until="networkidle")
+        guide = page.locator("main p[aria-live=polite]")
+        before = guide.count()
+        page.get_by_role("button", name=name).first.click()
+        check(before == 0 and guide.count() == 1, f"soupir cyclique /{lang} : consigne affichée avec ce rythme seulement")
+        page.locator("main").get_by_role("checkbox").check()
+        page.get_by_role("button", name=name).last.click()
+        text = page.locator("main .text-2xl.font-light")
+        text.wait_for()
+        shown = []
+        for wait in (3000, 2000, 7000):
+            shown.append(text.inner_text())
+            page.clock.fast_forward(wait)
+        check(shown == steps, f"soupir cyclique /{lang} : les trois temps {shown}")
+        page.wait_for_timeout(200)
+        check({"sigh-in.mp3", "sigh-in-more.mp3", "sigh-out.mp3"} <= set(sounds), f"soupir cyclique /{lang} : un son par temps {sorted(set(sounds))}")
+        for wait in (3000, 2000, 7000) * 23:
+            page.clock.fast_forward(wait)
+        still = page.get_by_text(done, exact=True).count() == 0
+        for wait in (3000, 2000, 7000):
+            page.clock.fast_forward(wait)
+        check(still and page.get_by_text(done, exact=True).count() == 1 and not seen, f"soupir cyclique /{lang} : 25 cycles, puis fin, sans erreur {seen}")
+        ctx.close()
+
     # Choix visibles au toucher : l'élément sélectionné est seul marqué, avec une coche et un contour
     options = {k: v for k, v in p.devices["Pixel 7"].items() if k != "default_browser_type"}
     for scheme in ("light", "dark"):
