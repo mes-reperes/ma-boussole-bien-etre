@@ -19,7 +19,7 @@ Adding a new language requires:
 
 - Fluency in the target language
 - Understanding of mental health terminology in that language
-- (Optional) ElevenLabs API key for audio narration
+- (Optional) Python with qwen-tts, to record the narration
 
 ---
 
@@ -188,54 +188,17 @@ This will:
 
 The Peaceful Visualization exercise supports audio narration for each scene. This is **optional** but enhances the experience.
 
-### Requirements:
-- ElevenLabs API account and API key
-- Voice configured in ElevenLabs for your language
+The voice is computer-generated with Qwen3-TTS (Apache 2.0). Never use a model or voice with a "non-commercial" licence, and never imitate a real person.
 
-### Steps:
+1. Add a reference recording and its text in `scripts/body-scan-audio/voix/{locale}/`, and the language and voice names in `generer.py`.
+2. Record, then prepare the files:
 
-1. **Set up API key:**
 ```bash
-export ELEVENLABS_API_KEY=sk-your-key-here
+python scripts/visualization-audio/generer.py /tmp/wav de
+python scripts/visualization-audio/finaliser.py /tmp/wav de
 ```
 
-2. **Generate audio for all scenes:**
-```bash
-pnpm generate:peaceful-visualization --lang de --scene all
-```
-
-3. **Or generate individual scenes:**
-```bash
-pnpm generate:peaceful-visualization --lang de --scene mountainPeakSunrise
-```
-
-### Available Scenes:
-- `mountainPeakSunrise`
-- `tranquilForestGrove`
-- `peacefulOceanBeach`
-- `sereneGardenParadise`
-- `starlitMeadowNight`
-- `cozyRainyCabin`
-- `mistyLakesideDawn`
-- `sunlitDesertOasis`
-- `floatingCloudSanctuary`
-
-### Audio Output:
-Files are generated in: `/public/audios/peaceful-visualization/{locale}/{scene}/01.mp3` through `09.mp3`
-
-**Cost Note:** Each sentence costs ~1 ElevenLabs API credit. 9 scenes × 7-9 sentences = ~70-80 credits per language.
-
-### Testing Audio:
-```bash
-# Dry run (no API calls)
-pnpm generate:peaceful-visualization --lang de --scene mountainPeakSunrise --dry-run
-
-# Test one scene first
-pnpm generate:peaceful-visualization --lang de --scene mountainPeakSunrise
-
-# Regenerate existing files
-pnpm generate:peaceful-visualization --lang de --scene all --overwrite
-```
+Files are written to `/public/audios/peaceful-visualization/{locale}/{scene}/`: one MP3 per text in `guidance` (`p01.mp3`, `p02.mp3`…), all in the same format.
 
 ---
 
@@ -295,7 +258,7 @@ Test the production build to ensure everything works in the optimized version.
 **Cause:** Audio files not generated or incorrect path  
 **Solution:** 
 - Check files exist in `/public/audios/peaceful-visualization/{locale}/`
-- Verify file names are `01.mp3`, `02.mp3`, etc.
+- Verify file names are `p01.mp3`, `p02.mp3`, etc.
 - Check browser console for 404 errors
 
 ### Issue: Variable Placeholders Appearing as Text
@@ -376,8 +339,8 @@ pnpm sync-locales de
 pnpm dev
 
 # 7. Generate audio (optional)
-export ELEVENLABS_API_KEY=sk-your-key
-pnpm generate:peaceful-visualization --lang de --scene all
+python scripts/visualization-audio/generer.py /tmp/wav de
+python scripts/visualization-audio/finaliser.py /tmp/wav de
 
 # 8. Build and verify
 pnpm build

@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { MINUTES, VOICES, buildSession } from '../data/bodyScan.js'
+import { MINUTES, VOICES, buildSession, soundPath } from '../data/bodyScan.js'
 import { joinSession, mp3Frames, silentFrames } from '../data/joinAudio.js'
+import { isOldSound } from '../data/oldSounds.js'
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'))
 const durations = read('data/bodyScanDurations.json')
@@ -14,7 +15,8 @@ for (const lang of ['fr', 'en']) {
     for (const voice of VOICES[lang]) {
       assert.ok(tool.voices[voice].name && tool.voices[voice].type)
       for (const id of Object.keys(passages)) {
-        assert.ok(existsSync(new URL(`../public/audios/body-scan/${lang}/${voice}/${id}.mp3`, import.meta.url)), `${voice}/${id}`)
+        assert.ok(existsSync(new URL(`../public${soundPath(lang, voice, id)}`, import.meta.url)), `${voice}/${id}`)
+        assert.ok(!isOldSound(soundPath(lang, voice, id)))
         assert.ok(durations[lang][voice][id] > 5, `durée ${voice}/${id}`)
       }
     }
@@ -31,7 +33,7 @@ for (const lang of ['fr', 'en']) {
   })
 }
 
-const mp3 = (lang, voice, id) => new Uint8Array(readFileSync(new URL(`../public/audios/body-scan/${lang}/${voice}/${id}.mp3`, import.meta.url)))
+const mp3 = (lang, voice, id) => new Uint8Array(readFileSync(new URL(`../public${soundPath(lang, voice, id)}`, import.meta.url)))
 
 test('chaque son a le format attendu et peut être mis bout à bout', () => {
   for (const lang of ['fr', 'en']) for (const voice of VOICES[lang]) for (const id of Object.keys(durations[lang][voice])) {
@@ -63,11 +65,12 @@ test('visualisation apaisante : les sons de chaque lieu se mettent bout à bout'
     const root = new URL(`../public/audios/peaceful-visualization/${lang}/`, import.meta.url)
     const { scenes } = read(`i18n/locales/${lang}/peaceful-visualization.json`).peacefulVisualization
     for (const place of Object.keys(scenes)) {
-      const plan = scenes[place].guidance.map((_, id) => ({ id, seconds: 8, silence: 1.5 }))
-      const sounds = plan.map(({ id }) => new Uint8Array(readFileSync(new URL(`${place}/0${id + 1}.mp3`, root))))
+      const plan = scenes[place].guidance.map((_, id) => ({ id, seconds: 8, silence: id < 2 ? 5 : 7.5 }))
+      const sounds = plan.map(({ id }) => new Uint8Array(readFileSync(new URL(`${place}/p${String(id + 1).padStart(2, '0')}.mp3`, root))))
       const whole = joinSession(plan, sounds)
       assert.equal(whole.missing, false, `${lang}/${place}`)
       assert.ok(Math.abs(wholeSeconds(whole) - whole.total) < 0.01, `${lang}/${place}`)
+      assert.ok(whole.total > 255 && whole.total < 330, `${lang}/${place} : ${Math.round(whole.total)} s`)
     }
   }
 })

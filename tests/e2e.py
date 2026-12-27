@@ -746,6 +746,15 @@ with sync_playwright() as p:
             if missing:
                 page.route("**/peaceful-visualization/**/*.mp3", lambda r: r.abort())
             page.goto(f"{BASE}{lang}peaceful-visualization/", wait_until="networkidle")
+            if not missing:  # anciens enregistrements gardés en mémoire : effacés, sans toucher aux autres sons
+                page.evaluate("""async (base) => {
+                    const cache = await caches.open('mbb-audios');
+                    for (const f of ['peaceful-visualization/fr/cozyRainyCabin/01.mp3', 'peaceful-visualization/fr/cozyRainyCabin/p01.mp3', 'body-scan/fr/elise/p02.mp3', 'body-scan/fr/elise/p02-2.mp3', 'nature-sounds/waves.mp3'])
+                        await cache.put(`${base}audios/${f}`, new Response('x'));
+                }""", BASE)
+                page.reload(wait_until="networkidle")
+                left = page.evaluate("async () => (await (await caches.open('mbb-audios')).keys()).map((r) => r.url.split('/').pop()).sort()")
+                check(left == ["p01.mp3", "p02-2.mp3", "waves.mp3"], f"{label} : anciens sons effacés ({left})")
             page.evaluate("""() => { window.__lent = true; window.__textes = new Set();
                 new MutationObserver(() => { const p = document.querySelector('canvas ~ div p'); if (p) __textes.add(p.innerText); })
                     .observe(document.body, { subtree: true, childList: true, characterData: true }); }""")
@@ -757,8 +766,8 @@ with sync_playwright() as p:
             page.get_by_role("button", name=resume, exact=True).tap()
             page.get_by_text(done).wait_for(timeout=40000)
             sons, textes, duree = page.evaluate("[new Set(__sons).size, __textes.size, Math.round(__duree)]")
-            check(sons == 2 and textes == 7 and not seen, f"{label} : séance entière en un seul son ({sons}, {textes}) {seen}")
-            check(105 <= duree <= 130, f"{label} : séance d'environ 2 minutes ({duree} s)")
+            check(sons == 2 and textes == 16 and not seen, f"{label} : séance entière en un seul son ({sons}, {textes}) {seen}")
+            check(255 <= duree <= 330, f"{label} : séance d'environ 5 minutes ({duree} s)")
             ctx.close()
 
     # Installation sur téléphone : bandeau, guide de l'appareil utilisé en premier, « Ne plus proposer » respecté
