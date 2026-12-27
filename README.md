@@ -15,7 +15,7 @@
 - **19 exercices et outils** : « Petites activités » (repartir de tout petit quand le moral est bas) et « Mieux dormir » (nuit, soir, journée), en version adulte ou ado selon les Réglages, avec un suivi facultatif sur plusieurs jours, bruits blancs et sons de la nature (21 sons, de 5 à 60 minutes), scan corporel guidé (3 voix en français, 4 en anglais ; 5, 10 ou 15 minutes), respiration en 2 minutes, respiration guidée (dont la cohérence cardiaque), temps d’inquiétude, feuilles sur la rivière, pause d’autocompassion, fiche « Questionner une pensée » (TCC, export PDF), ancrage 5-4-3-2-1, relaxation musculaire
   progressive, visualisations apaisantes narrées en français, étiquetage des pensées, thérapie sonore, bulles,
   balle anti-stress (rebond doux, moyen ou fort), toupie.
-- **Accueil en deux catégories** : « Pour s’apaiser maintenant » (à ouvrir sans préparation) et « Pour s’apaiser durablement »
+- **Accueil en deux catégories** : « Pour s’apaiser maintenant » (à ouvrir sans préparation) et « Cultiver son apaisement »
   (des habitudes à installer pas à pas). Les suggestions en bas d’un exercice viennent d’abord de la même catégorie.
 - **5 questionnaires d’auto-évaluation** en versions françaises validées : PHQ-9 (humeur), GAD-7 (anxiété),
   WHO-5 (bien-être), AUDIT (alcool), échelle d’estime de soi de Rosenberg. Résultat selon les seuils des auteurs,
