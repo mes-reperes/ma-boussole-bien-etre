@@ -22,6 +22,9 @@ AJOUT_MAX = 0.9  # secondes ajoutées au plus à une pause
 TRAME = 0.01  # secondes
 SILENCE = -72  # dB
 VOLUME = 0.11
+# Les sons déjà écoutés restent en mémoire sur les téléphones : pour un nouvel enregistrement, changer ce préfixe
+# (ici, dans PeacefulVisualizationExercise.vue et dans les tests), sinon l'ancien son serait encore joué.
+PREFIXE = "p"
 
 
 def db(x):
@@ -129,7 +132,7 @@ if __name__ == "__main__":
             y, rate = sf.read(wav)
             y = slow_down(y, rate, text)
             total += len(y) / rate
-            mp3 = ROOT / "public" / "audios" / "peaceful-visualization" / lang / place / f"{i:02d}.mp3"
+            mp3 = ROOT / "public" / "audios" / "peaceful-visualization" / lang / place / f"{PREFIXE}{i:02d}.mp3"
             mp3.parent.mkdir(parents=True, exist_ok=True)
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f64le", "-ar", str(rate), "-ac", "1", "-i", "-",
                             "-af", "alimiter=limit=0.8:level=false", "-map_metadata", "-1", "-ar", "24000", "-b:a", "48k", str(mp3)],

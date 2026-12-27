@@ -198,7 +198,7 @@ python scripts/visualization-audio/generer.py /tmp/wav de
 python scripts/visualization-audio/finaliser.py /tmp/wav de
 ```
 
-Files are written to `/public/audios/peaceful-visualization/{locale}/{scene}/`: one MP3 per text in `guidance` (`01.mp3`, `02.mp3`…), all in the same format.
+Files are written to `/public/audios/peaceful-visualization/{locale}/{scene}/`: one MP3 per text in `guidance` (`p01.mp3`, `p02.mp3`…), all in the same format.
 
 ---
 
@@ -258,7 +258,7 @@ Test the production build to ensure everything works in the optimized version.
 **Cause:** Audio files not generated or incorrect path  
 **Solution:** 
 - Check files exist in `/public/audios/peaceful-visualization/{locale}/`
-- Verify file names are `01.mp3`, `02.mp3`, etc.
+- Verify file names are `p01.mp3`, `p02.mp3`, etc.
 - Check browser console for 404 errors
 
 ### Issue: Variable Placeholders Appearing as Text

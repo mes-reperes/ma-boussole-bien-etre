@@ -318,9 +318,22 @@ const haltAudio = () => {
   audio?.pause();
 };
 
+// Les premiers enregistrements (01.mp3 à 07.mp3) ne servent plus : libérer leur place sur le téléphone
+const forgetOldSounds = async () => {
+  try {
+    if (!(await caches.has("mbb-audios"))) return;
+    const cache = await caches.open("mbb-audios");
+    for (const request of await cache.keys()) {
+      if (/\/peaceful-visualization\/\w+\/\w+\/\d+\.mp3$/.test(request.url)) await cache.delete(request);
+    }
+  } catch {
+    // Stockage indisponible : sans conséquence
+  }
+};
+
 // Son d'un passage, ou null s'il est indisponible : le texte s'affiche quand même
 const loadSound = async (sceneKey, index) => {
-  const path = asset(`/audios/peaceful-visualization/${locale.value}/${sceneKey}/${String(index + 1).padStart(2, "0")}.mp3`);
+  const path = asset(`/audios/peaceful-visualization/${locale.value}/${sceneKey}/p${String(index + 1).padStart(2, "0")}.mp3`);
   try {
     const response = await fetch(path, { signal: AbortSignal.timeout(LOADING_SECONDS * 1000) });
     return response.ok ? new Uint8Array(await response.arrayBuffer()) : null;
@@ -595,6 +608,7 @@ const handlePageUnload = () => {
 };
 
 onMounted(() => {
+  forgetOldSounds();
   window.addEventListener("resize", handleResize);
   window.addEventListener("beforeunload", handlePageUnload);
   window.addEventListener("pagehide", handlePageUnload); // For iOS Safari
