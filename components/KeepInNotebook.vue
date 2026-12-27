@@ -29,6 +29,8 @@ import { ENTRY_TYPES, isUnfinished } from '~/utils/carnet'
 const props = defineProps({
   type: { type: String, required: true },
   data: { type: Object, required: true },
+  // false : fiche encore à suivre, mais « garder » dit mieux ce qu'on fait que « mettre de côté »
+  aside: { type: Boolean, default: true },
 })
 const entryId = defineModel('entryId', { type: String, default: '' })
 const localePath = useLocalePath()
@@ -38,7 +40,7 @@ const opening = ref(false)
 const failed = ref(false)
 
 const current = computed(() => ENTRY_TYPES[props.type](props.data))
-const unfinished = computed(() => isUnfinished({ type: props.type, data: current.value }))
+const unfinished = computed(() => props.aside && isUnfinished({ type: props.type, data: current.value }))
 const entry = computed(() => find(entryId.value))
 const kept = computed(() => !!entry.value && JSON.stringify(entry.value.data) === JSON.stringify(current.value))
 

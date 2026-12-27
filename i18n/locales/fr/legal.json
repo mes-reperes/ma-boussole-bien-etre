@@ -45,7 +45,8 @@
         "list": [
           "votre choix « Plus tard » (valable 30 jours) ou « Ne plus proposer » lorsque le site vous propose de l'installer ;",
           "le réglage du son de la toupie anti-stress ;",
-          "votre préférence d'affichage (clair ou sombre), le cas échéant ;",
+          "votre choix de la version « Ado » des textes, si vous l'avez choisie dans les Réglages ;",
+          "votre choix du thème clair ou sombre, si vous l'avez fait dans les Réglages ;",
           "une copie des pages du site, pour qu'il fonctionne sans connexion."
         ],
         "after": [
@@ -59,7 +60,7 @@
         ],
         "list": [
           "les notes que vous écrivez ;",
-          "les fiches que vous choisissez de garder (« Questionner une pensée », « Le temps d'inquiétude ») ;",
+          "les fiches que vous choisissez de garder (« Questionner une pensée », « Le temps d'inquiétude », « Petites activités », « Mieux dormir »), et les notes du matin que vous y ajoutez ;",
           "les questionnaires que vous choisissez de garder : vos réponses et la date ;",
           "si vous laissez l'historique activé, le nom des exercices que vous faites, avec la date et l'heure."
         ],
@@ -222,6 +223,7 @@
           "L'ancrage 5-4-3-2-1 et la relaxation musculaire progressive",
           "Des visualisations apaisantes narrées en français",
           "L'étiquetage des pensées, les feuilles sur la rivière et la fiche « Questionner une pensée »",
+          "Les petites activités et des repères pour mieux dormir",
           "Le temps d'inquiétude et la pause d'autocompassion",
           "Des outils sensoriels (bulles, balle anti-stress, toupie) et une thérapie sonore",
           "Des questionnaires d'auto-évaluation, avec export PDF",

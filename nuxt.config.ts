@@ -36,6 +36,16 @@ function precachePages(entries) {
 // Site construit pour l'application Android verrouillée (dossier tablette/)
 const TABLETTE = process.env.NUXT_PUBLIC_TABLETTE === 'true';
 
+// Thème clair ou sombre, appliqué avant l'affichage de la page (classe « dark », voir tailwind.config.ts) :
+// choix fait dans les Réglages (composables/useTheme.js), sinon thème de l'appareil, suivi s'il change.
+// Dans Mon PCC, qui suit toujours l'appareil, les exercices font de même. Sur la tablette, le choix n'est pas gardé.
+const THEME = `(function(){var root=document.documentElement,dark=matchMedia('(prefers-color-scheme: dark)'),choice=null;
+function show(){root.classList.toggle('dark',choice==='dark'||(choice!=='light'&&dark.matches))}
+${TABLETTE ? '' : "try{if(!root.hasAttribute('data-integre'))choice=localStorage.getItem('mbb-theme')}catch(e){}"}
+window.__mbbTheme=function(value){choice=value;show()};
+if(dark.addEventListener)dark.addEventListener('change',show);
+show()})()`;
+
 // Adresse du site sans son dossier (NUXT_SITE_URL) : les modules de référencement ajoutent eux-mêmes
 // NUXT_APP_BASE_URL. Donner le dossier dans les deux l'écrirait deux fois dans les adresses des pages.
 const SITE_URL = process.env.NUXT_SITE_URL || 'http://localhost:3000';
@@ -94,7 +104,6 @@ export default defineNuxtConfig({
     "@nuxt/eslint",
     "@nuxt/icon",
     "@nuxtjs/tailwindcss",
-    "@nuxtjs/color-mode",
     "@nuxtjs/seo",
     "@nuxtjs/i18n",
     "@vite-pwa/nuxt",
@@ -134,6 +143,8 @@ export default defineNuxtConfig({
           innerHTML: "try{if(window.self!==window.top||/[?&]integre=1/.test(location.search))document.documentElement.setAttribute('data-integre','')}catch(e){document.documentElement.setAttribute('data-integre','')}",
           tagPosition: 'head',
         },
+        // Après le script précédent, dont il a besoin
+        { innerHTML: THEME, tagPosition: 'head' },
       ],
       meta: [
         // Installation sur l'écran d'accueil de l'iPhone
@@ -228,6 +239,8 @@ export default defineNuxtConfig({
           'en/self-compassion.json',
           'en/understanding.json',
           'en/thought-record.json',
+          'en/small-activities.json',
+          'en/better-sleep.json',
           'en/carnet.json'
         ]
       },
@@ -259,6 +272,8 @@ export default defineNuxtConfig({
           'fr/self-compassion.json',
           'fr/understanding.json',
           'fr/thought-record.json',
+          'fr/small-activities.json',
+          'fr/better-sleep.json',
           'fr/carnet.json'
         ]
       },

@@ -13,12 +13,34 @@
       </div>
     </section>
 
-    <!-- All Techniques Section -->
-    <section id="techniques" class="">
-      <div class="mx-auto max-w-6xl">
-        <TechniquesGrid :techniques="allTechniques" />
-      </div>
-    </section>
+    <!-- Outils, en deux catégories (voir TOOL_CATEGORIES) -->
+    <div id="techniques">
+      <nav class="mx-auto mb-12 grid max-w-3xl gap-4 px-4 sm:grid-cols-2" :aria-label="$t('home.navLabel')">
+        <a
+          v-for="category in categories"
+          :key="category.id"
+          :href="`#${category.id}`"
+          class="flex items-center gap-3 border-2 border-blue-600 bg-white p-4 font-semibold text-blue-700 hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 dark:border-blue-400 dark:bg-slate-800 dark:text-blue-300 dark:hover:bg-slate-700"
+        >
+          <Icon :name="categoryIcons[category.id]" class="flex-shrink-0 text-2xl" />
+          <span class="flex-1">{{ $t(`home.${category.id}.button`) }}</span>
+          <Icon name="ph:arrow-down" class="flex-shrink-0" />
+        </a>
+      </nav>
+
+      <section v-for="category in categories" :id="category.id" :key="category.id" class="scroll-offset pb-6" :aria-labelledby="`${category.id}-title`">
+        <h2 :id="`${category.id}-title`" class="ptitle !mb-2">{{ $t(`home.${category.id}.title`) }}</h2>
+        <p class="mx-auto mb-8 max-w-2xl text-center text-gray-600 dark:text-slate-300">{{ $t(`home.${category.id}.text`) }}</p>
+        <div v-for="group in category.groups" :key="group.id" class="mb-8">
+          <h3 class="mb-4 text-xl font-semibold text-gray-700 dark:text-slate-200">{{ $t(`home.groups.${group.id}`) }}</h3>
+          <TechniquesGrid :techniques="group.techniques" />
+        </div>
+        <p v-if="category.id === 'now'" class="text-center text-gray-700 dark:text-slate-300">
+          {{ $t("home.help") }}
+          <NuxtLink :to="localePath('/resources')" class="font-medium text-blue-700 underline dark:text-blue-300">{{ $t("home.helpLink") }}</NuxtLink>
+        </p>
+      </section>
+    </div>
 
     <!-- Questionnaires d'auto-évaluation -->
     <section v-if="questionnaires" id="self-tests" class="pt-12">
@@ -178,7 +200,8 @@
 
 <script setup>
 const { tablette, questionnaires } = useTablette()
-const { allTechniques } = useTechniques();
+const { categories } = useTechniques();
+const categoryIcons = { now: 'ph:wind-fill', time: 'ph:path' };
 const localePath = useLocalePath();
 const { t, tm, rt } = useI18n();
 

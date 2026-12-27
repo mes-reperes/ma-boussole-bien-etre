@@ -1,0 +1,219 @@
+{
+  "smallActivities": {
+    "adult": {
+      "intro": "Quand le moral est bas, on fait souvent moins de choses, et le moral baisse encore. Cet outil propose de repartir de tout petit : une seule activité, choisie par vous. Pas besoin d'attendre d'en avoir envie : l'envie vient parfois après avoir commencé.",
+      "privacy": "Vos réponses restent sur cet appareil, et seulement si vous choisissez de les garder dans votre carnet. Sinon, elles s'effacent quand vous quittez la page.",
+      "privacyNoNotebook": "Rien n'est enregistré : vos réponses s'effacent quand vous quittez la page.",
+      "privacyTablet": "Rien n'est enregistré sur cette tablette : vos réponses s'effacent quand vous quittez la page.",
+      "version": "Une version ado existe aussi : elle se choisit dans les Réglages.",
+      "now": "Maintenant",
+      "later": "Plus tard",
+      "modeQuestion": "Quand voulez-vous essayer ?",
+      "mood": {
+        "title": "Mon humeur",
+        "question": "Comment vous sentez-vous en ce moment ?",
+        "help": "Il n'y a pas de bonne réponse. Ce repère sert seulement à comparer après. Vous pouvez passer cette étape.",
+        "low": "0 : très mal",
+        "high": "10 : très bien"
+      },
+      "activity": {
+        "title": "Mon activité",
+        "question": "Qu'est-ce que je pourrais faire ?",
+        "help": "Pensez à quelque chose qui vous plaît, qui vous plaisait avant, ou qui compte pour vous.",
+        "placeholder": "Avec mes mots",
+        "examples": "Exemples",
+        "hideExamples": "Masquer les exemples",
+        "again": "Mes activités à refaire",
+        "families": [
+          { "name": "Me faire plaisir", "items": ["J'écoute une chanson que j'aime", "Je bois quelque chose de chaud", "Je regarde un épisode d'une série", "Je feuillette un magazine"] },
+          { "name": "Bouger", "items": ["Je m'étire", "Je marche quelques minutes", "Je danse sur une chanson", "Je fais le tour du jardin"] },
+          { "name": "Être avec quelqu'un", "items": ["J'envoie un message à une personne que j'apprécie", "Je m'assois à côté de quelqu'un", "J'appelle un·e proche", "Je propose une partie de cartes"] },
+          { "name": "Prendre soin de moi", "items": ["Je prends une douche", "Je mets un vêtement que j'aime", "Je me lave les cheveux", "Je prends l'air"] },
+          { "name": "Avancer un peu", "items": ["Je range un coin de table", "J'ouvre un courrier", "J'arrose une plante", "Je prépare mes affaires de demain"] },
+          { "name": "À l'hôpital ou en foyer", "items": ["Je vais dans la pièce commune", "Je demande ce qui est proposé aujourd'hui", "Je sors prendre l'air si c'est possible", "J'emprunte un livre ou un jeu"] }
+        ]
+      },
+      "smaller": {
+        "title": "Encore plus petit",
+        "question": "Est-ce faisable, même un jour difficile ?",
+        "yes": "Oui, c'est faisable",
+        "tooMuch": "C'est encore trop",
+        "first": "Quel serait le tout premier geste ?",
+        "firstHelp": "Par exemple : au lieu de « je vais marcher », « je mets mes chaussures ». S'arrêter là compte aussi."
+      },
+      "plan": {
+        "title": "Quand et où",
+        "question": "À quel moment, et à quel endroit ?",
+        "placeholder": "Par exemple : demain, après le petit déjeuner, dans la cuisine.",
+        "obstacle": "Qu'est-ce qui pourrait me gêner ? Et dans ce cas, qu'est-ce que je fais ?",
+        "obstaclePlaceholder": "Par exemple : s'il pleut, je m'étire près de la fenêtre.",
+        "support": "Est-ce que quelqu'un pourrait le faire avec moi, ou me le rappeler ?",
+        "optional": "(facultatif)"
+      },
+      "wait": {
+        "title": "C'est prévu",
+        "text": "Quand vous aurez essayé, dites ici où vous en êtes.",
+        "back": "Vous aviez prévu : « {activity} ». Où en êtes-vous ?",
+        "longTime": "Contents de vous revoir. Vous pouvez reprendre où vous en étiez, ou repartir de zéro.",
+        "keepLater": "Je la garde pour plus tard",
+        "keptLater": "D'accord. Vous pouvez revoir le moment prévu, ou laisser comme cela.",
+        "change": "Je change d'activité"
+      },
+      "do": {
+        "title": "Je commence",
+        "text": "C'est le moment d'essayer. Laissez cette page ouverte et revenez quand vous voulez.",
+        "done": "C'est fait",
+        "part": "J'ai fait une partie",
+        "no": "Pas cette fois"
+      },
+      "notDone": {
+        "text": "Ce n'est pas un échec : cela arrive à tout le monde. Vous pouvez choisir plus petit, un autre moment, ou vous arrêter là.",
+        "smaller": "Choisir plus petit",
+        "later": "Un autre moment",
+        "stop": "M'arrêter là"
+      },
+      "notice": {
+        "title": "Ce que je remarque",
+        "did": "Vous l'avez fait. Prenez un instant pour remarquer ce qui a changé, ou pas.",
+        "question": "Comment vous sentez-vous maintenant ?",
+        "learned": "Qu'est-ce que je retiens ?",
+        "again": "À refaire : garder cette activité sous la main"
+      },
+      "end": {
+        "title": "Mon activité",
+        "up": "Quelque chose a bougé. Cette activité mérite peut-être d'être refaite.",
+        "same": "L'humeur ne change pas toujours tout de suite. L'effet vient souvent de la répétition.",
+        "down": "Cela arrive. Cette activité n'était peut-être pas la bonne aujourd'hui. Si cela ne va vraiment pas, vous pouvez trouver de l'aide.",
+        "stopped": "Vous pourrez réessayer un autre jour, avec cette activité ou une autre.",
+        "help": "Trouver de l'aide"
+      },
+      "review": {
+        "title": "Relire mon carnet",
+        "text": "Voici ce que vous avez noté, avant et après chaque activité. Qu'est-ce que vous remarquez ?",
+        "short": "Après quelques activités, il sera plus facile de voir ce qui vous fait du bien."
+      },
+      "nav": { "stepOf": "Étape {n} sur {total}", "prev": "Précédent", "next": "Suivant", "skip": "Passer", "finish": "Voir le bilan", "restart": "Choisir une autre activité", "download": "Télécharger en PDF", "print": "Imprimer", "pdfError": "Le PDF n'a pas pu être créé. Utilisez « Imprimer », puis « Enregistrer au format PDF »." },
+      "pdf": {
+        "title": "Petites activités",
+        "date": "Fiche remplie le",
+        "activity": "Mon activité",
+        "first": "Mon premier geste",
+        "plan": "Quand et où",
+        "obstacle": "Si quelque chose me gêne",
+        "support": "Avec qui, ou qui me le rappelle",
+        "before": "Mon humeur avant (0 à 10)",
+        "after": "Mon humeur après (0 à 10)",
+        "learned": "Ce que je retiens",
+        "outcome": "Où j'en suis",
+        "footer": "Fiche remplie sur Ma boussole bien-être ; aucune donnée n'a été transmise."
+      }
+    },
+    "teen": {
+      "intro": "Quand ça ne va pas, on fait souvent moins de choses, et du coup ça va encore moins bien. Ici, tu choisis un seul petit truc à faire. Pas besoin d'en avoir envie avant : parfois, l'envie vient après avoir commencé.",
+      "privacy": "Tes réponses restent sur cet appareil, et seulement si tu choisis de les garder dans ton carnet. Sinon, elles s'effacent quand tu quittes la page.",
+      "privacyNoNotebook": "Rien n'est enregistré : tes réponses s'effacent quand tu quittes la page.",
+      "privacyTablet": "Rien n'est enregistré sur cette tablette : tes réponses s'effacent quand tu quittes la page.",
+      "version": "C'est la version ado. Tu peux changer dans les Réglages.",
+      "modeQuestion": "Tu veux essayer quand ?",
+      "mood": {
+        "question": "Comment tu te sens, là, maintenant ?",
+        "help": "Il n'y a pas de bonne réponse. C'est juste pour comparer après. Tu peux passer cette étape."
+      },
+      "activity": {
+        "help": "Pense à un truc que tu aimes, que tu aimais avant, ou qui compte pour toi.",
+        "families": [
+          { "name": "Me faire plaisir", "items": ["J'écoute un morceau que j'aime", "Je joue à un jeu que j'aime", "Je regarde une vidéo qui me fait rire", "Je dessine"] },
+          { "name": "Bouger", "items": ["Je m'étire", "Je marche avec ma musique", "Je danse dans ma chambre", "Je fais quelques passes avec un ballon"] },
+          { "name": "Être avec quelqu'un", "items": ["J'envoie un mème à un·e ami·e", "Je m'installe dans la pièce où il y a du monde", "Je propose une partie à quelqu'un", "Je passe du temps avec un animal"] },
+          { "name": "Prendre soin de moi", "items": ["Je prends une douche", "Je mets mon pull préféré", "Je me coiffe", "Je prends l'air"] },
+          { "name": "Avancer un peu", "items": ["Je range un coin de mon bureau", "J'ouvre un cahier et je lis une page", "Je réponds à un message en attente", "Je prépare mes affaires de demain"] },
+          { "name": "À l'hôpital ou en foyer", "items": ["Je vais dans la pièce commune", "Je demande ce qui est proposé aujourd'hui", "Je sors prendre l'air si c'est possible", "J'emprunte un jeu ou un livre"] }
+        ]
+      },
+      "smaller": {
+        "question": "Est-ce que c'est faisable, même un jour plus dur ?",
+        "yes": "Oui, ça va",
+        "first": "C'est quoi le tout premier geste ?",
+        "firstHelp": "Par exemple : au lieu de « je vais marcher », « je mets mes chaussures ». S'arrêter là, ça compte aussi."
+      },
+      "plan": {
+        "question": "Quand, et où ?",
+        "placeholder": "Par exemple : mercredi, après manger, dans ma chambre.",
+        "obstacle": "Qu'est-ce qui pourrait me bloquer ? Et dans ce cas, je fais quoi ?",
+        "obstaclePlaceholder": "Par exemple : si mon ami·e ne répond pas, j'écoute un morceau que j'aime."
+      },
+      "wait": {
+        "text": "Quand tu auras essayé, dis ici où tu en es.",
+        "back": "Tu avais prévu : « {activity} ». Tu en es où ?",
+        "longTime": "Content de te revoir. Tu peux reprendre où tu en étais, ou repartir de zéro.",
+        "keptLater": "D'accord. Tu peux revoir le moment prévu, ou laisser comme ça."
+      },
+      "do": { "text": "À toi d'essayer. Laisse la page ouverte et reviens quand tu veux." },
+      "notDone": { "text": "Ce n'est pas un échec, ça arrive à tout le monde. Tu peux choisir plus petit, un autre moment, ou t'arrêter là." },
+      "notice": {
+        "did": "Tu l'as fait. Prends un instant pour voir ce qui a changé, ou pas.",
+        "question": "Comment tu te sens maintenant ?"
+      },
+      "end": {
+        "up": "Quelque chose a bougé. C'est peut-être un truc à refaire.",
+        "same": "L'humeur ne change pas toujours tout de suite. Souvent, ça vient à force de recommencer.",
+        "down": "Ça arrive. Ce n'était peut-être pas la bonne activité aujourd'hui. Si ça ne va vraiment pas, tu peux trouver de l'aide.",
+        "stopped": "Tu pourras réessayer un autre jour, avec cette activité ou une autre."
+      },
+      "review": {
+        "text": "Voici ce que tu as noté, avant et après chaque activité. Qu'est-ce que tu remarques ?",
+        "short": "Après quelques activités, ce sera plus facile de voir ce qui te fait du bien."
+      }
+    },
+    "howItWorks": {
+      "title": "Comment ça marche",
+      "description1": "Quand le moral baisse, on a tendance à se retirer. On a alors moins d'occasions de ressentir du plaisir, du lien ou de la satisfaction. Reprendre de petites activités peut desserrer ce cercle. En thérapie, cela s'appelle l'activation comportementale."
+    },
+    "when": {
+      "title": "Quand l'utiliser",
+      "items": ["Les jours où tout demande un effort", "Quand les journées se ressemblent ou paraissent vides", "Après une période difficile, pour reprendre doucement", "Pour préparer un rendez-vous avec un·e soignant·e"]
+    },
+    "note": {
+      "title": "Bon à savoir",
+      "text": "En cas d'énergie inhabituelle, avec beaucoup de projets et très peu besoin de dormir, mieux vaut en parler à un·e soignant·e avant d'ajouter des activités."
+    },
+    "tips": {
+      "title": "Conseils",
+      "small": { "title": "Petit et précis", "description": "« Je marche cinq minutes après le café » est plus facile à commencer que « je me remets au sport »." },
+      "mixed": { "title": "Du plaisir, mais pas seulement", "description": "Une activité utile ou partagée peut aussi faire du bien." },
+      "repeat": { "title": "Recommencer", "description": "Une activité isolée change parfois peu de choses ; c'est la répétition qui compte." }
+    },
+    "science": {
+      "title": "Ce que disent les études",
+      "description": "Les études portent sur l'activation comportementale, un programme plus complet que cet outil et souvent accompagné. Cet outil lui-même n'a pas été évalué.",
+      "bottomLine": "reprendre de petites activités peut aider quand le moral est bas. L'effet est plus net avec un accompagnement.",
+      "research": {
+        "synthesis": {
+          "title": "Chez les personnes ayant une dépression",
+          "type": "Synthèse de 105 essais, 2026",
+          "who": "13 933 personnes ayant une dépression.",
+          "what": "L'activation comportementale, comparée surtout à l'absence de programme.",
+          "result": "La dépression diminue, avec un effet encore visible à 12 mois. L'effet existe aussi, plus modeste, quand la personne suit le programme seule ou en institution.",
+          "caution": "Des résultats variables d'un essai à l'autre.",
+          "url": "https://doi.org/10.1016/j.cpr.2026.102783"
+        },
+        "cochrane": {
+          "title": "Face aux soins habituels et à la TCC",
+          "type": "Revue Cochrane, 2020",
+          "who": "5 495 adultes, dans 53 études, hors hospitalisation.",
+          "result": "Plus efficace que les soins habituels à court terme, et sans différence nette avec une thérapie cognitive et comportementale (TCC).",
+          "caution": "Une certitude modérée au mieux.",
+          "url": "https://doi.org/10.1002/14651858.CD013305.pub2"
+        },
+        "teens": {
+          "title": "Chez les adolescent·es",
+          "type": "Synthèse de 11 essais, 2026",
+          "who": "572 jeunes ayant une dépression ou des symptômes dépressifs.",
+          "result": "Les symptômes dépressifs diminuent, surtout quand ils sont légers.",
+          "caution": "Peu de participant·es, et un effet plus faible quand la dépression est sévère.",
+          "url": "https://doi.org/10.1016/j.jaac.2025.12.019"
+        }
+      }
+    }
+  }
+}

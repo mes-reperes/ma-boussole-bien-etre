@@ -47,7 +47,6 @@
   "dependencies": {
     "@elevenlabs/elevenlabs-js": "^2.85.0",
     "@formkit/auto-animate": "^0.11.0",
-    "@nuxtjs/color-mode": "^4.2.0",
     "@nuxtjs/i18n": "^10.8.0",
     "@nuxtjs/seo": "^6.2.1",
     "@vite-pwa/nuxt": "^2.0.5",

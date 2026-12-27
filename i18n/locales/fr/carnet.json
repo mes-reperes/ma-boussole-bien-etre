@@ -73,7 +73,7 @@
     "settings": {
       "title": "Réglages",
       "nav": "Réglages",
-      "none": "Vous n'avez pas de carnet sur cet appareil : rien n'est enregistré, il n'y a donc rien à régler. Vous pouvez en commencer un ou importer le vôtre.",
+      "none": "Vous n'avez pas de carnet sur cet appareil : rien de ce que vous écrivez n'est enregistré. Vous pouvez en commencer un ou importer le vôtre.",
       "code": {
         "title": "Code à l'ouverture",
         "off": "Aucun code : toute personne qui utilise cet appareil peut lire votre carnet.",
@@ -125,6 +125,20 @@
         "button": "Effacer tout mon carnet",
         "ask": "Cette suppression est définitive.",
         "done": "Votre carnet est effacé."
+      },
+      "theme": {
+        "title": "Thème",
+        "system": "Comme l'appareil",
+        "light": "Clair",
+        "dark": "Sombre",
+        "help": "« Comme l'appareil » suit le thème clair ou sombre de votre téléphone ou de votre ordinateur."
+      },
+      "version": {
+        "title": "Version des textes",
+        "adult": "Adulte",
+        "teen": "Ado",
+        "help": "Change la façon de s'adresser à vous et les exemples proposés, dans Petites activités et Mieux dormir. Ce que vous avez noté est conservé.",
+        "tablet": "Ce choix n'est pas enregistré sur la tablette."
       }
     },
     "home": {

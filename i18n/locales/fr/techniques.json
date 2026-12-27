@@ -95,6 +95,18 @@
       "short_description": "Une fiche guidée de TCC pour examiner une pensée anxieuse et trouver un regard plus nuancé",
       "description": "Une fiche pas à pas, issue des thérapies cognitives et comportementales : décrire la situation, repérer l'émotion et la pensée, examiner les faits, puis trouver une pensée plus juste.",
       "duration": "10-15 min"
+    },
+    "smallActivities": {
+      "name": "Petites activités",
+      "short_description": "Choisir une petite activité, la rendre facile à commencer et remarquer ce qu'elle change",
+      "description": "Un outil pas à pas, issu de l'activation comportementale : choisir une petite activité, la rendre facile à commencer, puis remarquer ce que cela change.",
+      "duration": "5-10 min"
+    },
+    "betterSleep": {
+      "name": "Mieux dormir",
+      "short_description": "Des repères simples pour la nuit, le soir et la journée",
+      "description": "Que faire quand le sommeil ne vient pas, préparer sa soirée avec un petit rituel, et essayer un seul changement dans ses journées.",
+      "duration": "5-10 min"
     }
   }
 }

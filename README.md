@@ -12,9 +12,11 @@
 
 ## Ce que propose le site
 
-- **17 exercices** : bruits blancs et sons de la nature (21 sons, de 5 à 60 minutes), scan corporel guidé (3 voix en français, 4 en anglais ; 5, 10 ou 15 minutes), respiration en 2 minutes, respiration guidée (dont la cohérence cardiaque), temps d’inquiétude, feuilles sur la rivière, pause d’autocompassion, fiche « Questionner une pensée » (TCC, export PDF), ancrage 5-4-3-2-1, relaxation musculaire
+- **19 exercices et outils** : « Petites activités » (repartir de tout petit quand le moral est bas) et « Mieux dormir » (nuit, soir, journée), en version adulte ou ado selon les Réglages, avec un suivi facultatif sur plusieurs jours, bruits blancs et sons de la nature (21 sons, de 5 à 60 minutes), scan corporel guidé (3 voix en français, 4 en anglais ; 5, 10 ou 15 minutes), respiration en 2 minutes, respiration guidée (dont la cohérence cardiaque), temps d’inquiétude, feuilles sur la rivière, pause d’autocompassion, fiche « Questionner une pensée » (TCC, export PDF), ancrage 5-4-3-2-1, relaxation musculaire
   progressive, visualisations apaisantes narrées en français, étiquetage des pensées, thérapie sonore, bulles,
   balle anti-stress (rebond doux, moyen ou fort), toupie.
+- **Accueil en deux catégories** : « Pour s’apaiser maintenant » (à ouvrir sans préparation) et « Cultiver son apaisement »
+  (des habitudes à installer pas à pas). Les suggestions en bas d’un exercice viennent d’abord de la même catégorie.
 - **5 questionnaires d’auto-évaluation** en versions françaises validées : PHQ-9 (humeur), GAD-7 (anxiété),
   WHO-5 (bien-être), AUDIT (alcool), échelle d’estime de soi de Rosenberg. Résultat selon les seuils des auteurs,
   export PDF, message d’aide (3114) pour la question 9 du PHQ-9.
@@ -23,9 +25,10 @@
 - **Respect de la vie privée** : aucune inscription, aucune statistique de visite, aucune requête vers un
   service extérieur ; les réponses ne sont enregistrées que si la personne le demande, sur son appareil.
 - **Carnet de bord facultatif** (`/notebook/`, réglages dans `/settings/`) : notes, historique des exercices, questionnaires remplis, fiches
-  « Questionner une pensée » et « Le temps d’inquiétude » à reprendre un autre jour. Gardé uniquement sur l’appareil, avec un code
+  « Questionner une pensée », « Le temps d’inquiétude », « Petites activités » et « Mieux dormir » à reprendre un autre jour. Gardé uniquement sur l’appareil, avec un code
   facultatif demandé à l’ouverture (carnet chiffré), et un export pour changer de téléphone. Absent de la version tablette ;
   sans effet sur les exercices ouverts dans Mon PCC.
+- **Thème clair ou sombre** : celui de l’appareil par défaut, ou au choix dans les Réglages.
 - Français par défaut et version anglaise ; utilisable hors ligne une fois visité.
 - **Installable sur téléphone** : bandeau proposé sur smartphone (« Plus tard » = 30 jours, « Ne plus proposer » = définitif),
   menu « Installer l’application » et guide pas à pas pour iPhone, iPad et Android (page `/install/`).

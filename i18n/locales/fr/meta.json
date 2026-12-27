@@ -87,6 +87,14 @@
     "thoughtRecord": {
       "title": "Questionner une pensée - Fiche TCC guidée",
       "description": "Fiche guidée et gratuite pour examiner une pensée anxieuse : situation, émotions, pièges de pensée, faits, pensée nuancée. Export PDF, rien n'est envoyé."
+    },
+    "smallActivities": {
+      "title": "Petites activités - Repartir de tout petit quand le moral est bas",
+      "description": "Outil gratuit inspiré de l'activation comportementale : choisir une petite activité, la rendre facile à commencer, remarquer ce qu'elle change. Rien n'est envoyé."
+    },
+    "betterSleep": {
+      "title": "Mieux dormir - Repères pour la nuit, le soir et la journée",
+      "description": "Outil gratuit pour les nuits difficiles : que faire quand on ne dort pas, un rituel du soir, un changement à essayer. Rien n'est envoyé."
     }
   }
 }

@@ -87,6 +87,14 @@
     "thoughtRecord": {
       "title": "Questioning a Thought - Guided CBT Worksheet",
       "description": "Free guided worksheet to examine an anxious thought: situation, emotions, thinking traps, facts, balanced thought. PDF export, nothing is sent."
+    },
+    "smallActivities": {
+      "title": "Small Activities - Starting again very small when your mood is low",
+      "description": "Free tool inspired by behavioural activation: choose a small activity, make it easy to start, notice what it changes. Nothing is sent."
+    },
+    "betterSleep": {
+      "title": "Sleeping Better - Pointers for the night, the evening and the day",
+      "description": "Free tool for difficult nights: what to do when you can't sleep, an evening ritual, one change to try. Nothing is sent."
     }
   }
 }

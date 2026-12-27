@@ -10,6 +10,35 @@
         <p v-if="message" role="status" class="border-l-4 border-green-600 bg-green-50 p-3 text-gray-800 dark:bg-green-900/30 dark:text-slate-100">{{ message }}</p>
         <p v-if="error" role="alert" class="border-l-4 border-red-600 bg-red-50 p-3 text-gray-800 dark:bg-red-900/30 dark:text-slate-100">{{ error }}</p>
 
+        <!-- Thème : sans carnet, avec un carnet fermé et sur la tablette aussi -->
+        <div :class="card">
+          <h2 id="theme-title" :class="heading">{{ $t('carnet.settings.theme.title') }}</h2>
+          <div role="group" aria-labelledby="theme-title" aria-describedby="theme-help" class="mb-3 flex flex-wrap gap-3">
+            <button v-for="v in ['system', 'light', 'dark']" :key="v" type="button" :aria-pressed="theme === v" :class="[option, theme === v ? chosen : notChosen]" @click="chooseTheme(v)">
+              <Icon v-if="theme === v" name="ph:check-circle-fill" aria-hidden="true" /> {{ $t(`carnet.settings.theme.${v}`) }}
+            </button>
+          </div>
+          <p id="theme-help" :class="body">{{ $t('carnet.settings.theme.help') }} <template v-if="tablette">{{ $t('carnet.settings.version.tablet') }}</template></p>
+        </div>
+
+        <!-- Version des textes : sans carnet, avec un carnet fermé et sur la tablette aussi -->
+        <div :class="card">
+          <h2 id="version-title" :class="heading">{{ $t('carnet.settings.version.title') }}</h2>
+          <div role="group" aria-labelledby="version-title" aria-describedby="version-help" class="mb-3 flex gap-3">
+            <button
+              v-for="v in ['adult', 'teen']"
+              :key="v"
+              type="button"
+              :aria-pressed="teen === (v === 'teen')"
+              :class="[option, teen === (v === 'teen') ? chosen : notChosen]"
+              @click="chooseVersion(v === 'teen')"
+            >
+              <Icon v-if="teen === (v === 'teen')" name="ph:check-circle-fill" aria-hidden="true" /> {{ $t(`carnet.settings.version.${v}`) }}
+            </button>
+          </div>
+          <p id="version-help" :class="body">{{ $t('carnet.settings.version.help') }} <template v-if="tablette">{{ $t('carnet.settings.version.tablet') }}</template></p>
+        </div>
+
         <p v-if="state.status === 'none'" :class="body">{{ $t('carnet.settings.none') }}</p>
         <div v-if="state.available && ['none', 'locked', 'broken'].includes(state.status)" :class="card"><NotebookOpen /></div>
 
@@ -117,6 +146,9 @@ const { t } = useI18n()
 const localePath = useLocalePath()
 const { state, setCode, lock, setHistory, clearHistory, exportText, importEnvelope, wipe } = useCarnet()
 const { state: install } = usePwaInstall()
+const { tablette } = useTablette()
+const { teen, choose: chooseVersion } = useTextVersion()
+const { theme, choose: chooseTheme } = useTheme()
 
 useSeoMeta({ title: () => t('carnet.settings.title'), description: () => t('carnet.local') })
 
@@ -135,6 +167,9 @@ const importError = ref('')
 const card = 'border border-gray-200 bg-white p-5 dark:border-slate-600 dark:bg-slate-800 sm:p-6'
 const heading = 'mb-2 text-xl font-semibold text-gray-800 dark:text-slate-100'
 const body = 'leading-relaxed text-gray-700 dark:text-slate-300'
+const option = 'inline-flex items-center gap-2 border px-5 py-2.5 font-medium'
+const chosen = 'border-blue-700 bg-blue-100 text-blue-900 ring-2 ring-blue-700 dark:border-blue-400 dark:bg-blue-900/60 dark:text-blue-100 dark:ring-blue-400'
+const notChosen = 'border-gray-400 text-gray-700 hover:border-blue-700 dark:border-slate-500 dark:text-slate-300'
 const label = 'mb-1 block text-sm font-medium text-gray-700 dark:text-slate-300'
 const field = 'w-full border border-gray-400 bg-white px-3 py-2 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-slate-500 dark:bg-slate-900 dark:text-slate-100'
 const primary = 'inline-flex items-center gap-2 bg-blue-700 px-5 py-2.5 font-medium text-white hover:bg-blue-800 disabled:opacity-60'

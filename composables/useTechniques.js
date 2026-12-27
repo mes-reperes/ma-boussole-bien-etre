@@ -1,3 +1,29 @@
+/**
+ * Tri des outils (décision du porteur du projet) : « now » s'ouvre et se commence sans préparation,
+ * « time » demande un peu plus de disponibilité ou s'étale sur plusieurs jours.
+ * Chaque outil figure dans un seul groupe. L'ordre est celui de l'accueil.
+ */
+export const TOOL_CATEGORIES = [
+  {
+    id: 'now',
+    groups: [
+      { id: 'breathe', tools: ['breathing', 'grounding', 'guided-breathing'] },
+      { id: 'body', tools: ['body-scan', 'progressive-muscle-relaxation'] },
+      { id: 'hands', tools: ['stress-relief-bubbles', 'stress-ball', 'fidget-spinner'] },
+      { id: 'listen', tools: ['peaceful-visualization', 'nature-sounds', 'sound-therapy'] }
+    ]
+  },
+  {
+    id: 'time',
+    groups: [
+      { id: 'thoughts', tools: ['leaves-on-stream', 'self-compassion', 'thought-labeling', 'thought-record', 'worry-time'] },
+      { id: 'daily', tools: ['small-activities', 'better-sleep'] }
+    ]
+  }
+]
+
+const categoryOf = (id) => TOOL_CATEGORIES.find(c => c.groups.some(g => g.tools.includes(id)))?.id
+
 export const useTechniques = () => {
   const allTechniquesData = {
     'breathing': {
@@ -90,6 +116,18 @@ export const useTechniques = () => {
       iconColor: 'text-sky-600',
       tags: ['moderate-anxiety', 'medium-time']
     },
+    'small-activities': {
+      id: 'smallActivities',
+      icon: 'ph:plant-fill',
+      iconColor: 'text-green-700',
+      tags: ['low-mood', 'medium-time']
+    },
+    'better-sleep': {
+      id: 'betterSleep',
+      icon: 'ph:moon-stars-fill',
+      iconColor: 'text-indigo-600',
+      tags: ['sleep', 'medium-time']
+    },
     'fidget-spinner': {
       id: 'fidgetSpinner',
       icon: 'ph:spinner-gap',
@@ -98,7 +136,11 @@ export const useTechniques = () => {
     }
   }
 
-  const allTechniques = computed(() => Object.values(allTechniquesData))
+  // Catégories de l'accueil, avec les outils à afficher dans chaque groupe
+  const categories = TOOL_CATEGORIES.map(c => ({
+    ...c,
+    groups: c.groups.map(g => ({ id: g.id, techniques: g.tools.map(id => allTechniquesData[id]) }))
+  }))
 
   const getTechnique = (id) => allTechniquesData[id]
 
@@ -108,12 +150,12 @@ export const useTechniques = () => {
 
     const others = Object.entries(allTechniquesData)
       .filter(([key, t]) => key !== currentId)
-      .map(([key, t]) => t)
 
-    // Score techniques by tag overlap
-    const scored = others.map(technique => {
+    // Même catégorie d'abord, puis nombre d'étiquettes en commun
+    const scored = others.map(([key, technique]) => {
       const sharedTags = technique.tags.filter(tag => current.tags.includes(tag))
-      return { technique, score: sharedTags.length }
+      const sameCategory = categoryOf(key) === categoryOf(currentId)
+      return { technique, score: sharedTags.length + (sameCategory ? 10 : 0) }
     })
 
     // Sort by score and return top techniques
@@ -128,7 +170,7 @@ export const useTechniques = () => {
   }
 
   return {
-    allTechniques,
+    categories,
     getTechnique,
     getRelatedTechniques,
     getTechniqueRoute
