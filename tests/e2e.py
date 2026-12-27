@@ -556,9 +556,15 @@ with sync_playwright() as p:
         page.emulate_media(media="print")
         check(shown() == "light", f"{name} : impression toujours claire")
         page.emulate_media(media="screen")
-        # Dans Mon PCC, qui suit l'appareil, l'exercice aussi
+        # Dans Mon PCC : le thème de Mon PCC (nom du cadre), sinon celui de l'appareil, jamais le choix fait dans Ma boussole
         page.goto(f"{BASE}{lang}grounding/?integre=1", wait_until="networkidle")
         check(shown() == scheme, f"{name} : dans Mon PCC, thème de l'appareil")
+        for frame_name, expected in (("theme-dark", "dark"), ("theme-light", "light"), ("", scheme)):
+            host = ctx.new_page()
+            host.route(f"{ORIGIN}/cadre", lambda r: r.fulfill(content_type="text/html", body=f'<iframe name="{frame_name}" src="{BASE}{lang}grounding/"></iframe>'))
+            host.goto(f"{ORIGIN}/cadre", wait_until="networkidle")
+            check(shown(host.frames[1]) == expected, f"{name} : dans Mon PCC, cadre « {frame_name} »")
+            host.close()
         page.goto(f"{BASE}{lang}settings/", wait_until="networkidle")
         page.get_by_role("button", name=option["system"], exact=True).click()
         check(shown() == scheme and page.evaluate("localStorage.getItem('mbb-theme')") is None, f"{name} : retour au thème de l'appareil")
