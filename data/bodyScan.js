@@ -1,7 +1,7 @@
 /**
  * Scan corporel : ordre des passages et répartition des silences.
  * Les textes sont dans i18n/locales/<langue>/body-scan.json, les sons dans
- * public/audios/body-scan/<langue>/<voix>/<passage>.mp3 (voir scripts/body-scan-audio/).
+ * public/audios/body-scan/<langue>/<voix>/<passage>-2.mp3 (voir scripts/body-scan-audio/).
  */
 import durations from './bodyScanDurations.json' with { type: 'json' }
 
@@ -11,6 +11,9 @@ export const VOICES = {
   en: ['elise', 'victor', 'arthur', 'simon'],
 }
 export const MINUTES = [5, 10, 15]
+
+/** Fichier d'un passage ; « -2 » : deuxième version des enregistrements (les téléphones gardent les anciens) */
+export const soundPath = (locale, voice, id) => `/audios/body-scan/${locale}/${voice}/${id}-2.mp3`
 
 const SEQUENCES = {
   5: ['p01', 'p02', 'p03', 'p04', 'p05', 'p07', 'p08', 'p09', 'p12', 'p19', 'p14', 'p16', 'p18', 'p22'],

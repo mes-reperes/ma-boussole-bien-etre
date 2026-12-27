@@ -90,7 +90,8 @@
 </template>
 
 <script setup>
-import { MINUTES, VOICES, buildSession } from '~/data/bodyScan'
+import { MINUTES, VOICES, buildSession, soundPath } from '~/data/bodyScan'
+import { forgetOldSounds } from '~/data/oldSounds'
 import { joinSession, silentBlob } from '~/data/joinAudio'
 
 const { locale } = useI18n()
@@ -158,7 +159,7 @@ const LOADING = 90000 // connexion lente : jusqu'à 2 Mo à charger avant de com
 
 // Fichier entier (et non lu par morceaux) : le service worker le garde alors pour l'usage hors connexion
 function load(v, id) {
-  const path = asset(`/audios/body-scan/${locale.value}/${v}/${id}.mp3`)
+  const path = asset(soundPath(locale.value, v, id))
   if (!files.has(path)) {
     files.set(path, fetch(path, { signal: AbortSignal.timeout(LOADING) })
       .then((r) => (r.ok ? r.blob() : null))
@@ -251,6 +252,7 @@ function stop() {
   state.value = 'ready'
 }
 
+onMounted(forgetOldSounds)
 onBeforeUnmount(() => {
   halt()
   if (currentUrl) URL.revokeObjectURL(currentUrl)

@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { MINUTES, VOICES, buildSession } from '../data/bodyScan.js'
+import { MINUTES, VOICES, buildSession, soundPath } from '../data/bodyScan.js'
 import { joinSession, mp3Frames, silentFrames } from '../data/joinAudio.js'
+import { isOldSound } from '../data/oldSounds.js'
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'))
 const durations = read('data/bodyScanDurations.json')
@@ -14,7 +15,8 @@ for (const lang of ['fr', 'en']) {
     for (const voice of VOICES[lang]) {
       assert.ok(tool.voices[voice].name && tool.voices[voice].type)
       for (const id of Object.keys(passages)) {
-        assert.ok(existsSync(new URL(`../public/audios/body-scan/${lang}/${voice}/${id}.mp3`, import.meta.url)), `${voice}/${id}`)
+        assert.ok(existsSync(new URL(`../public${soundPath(lang, voice, id)}`, import.meta.url)), `${voice}/${id}`)
+        assert.ok(!isOldSound(soundPath(lang, voice, id)))
         assert.ok(durations[lang][voice][id] > 5, `durée ${voice}/${id}`)
       }
     }
@@ -31,7 +33,7 @@ for (const lang of ['fr', 'en']) {
   })
 }
 
-const mp3 = (lang, voice, id) => new Uint8Array(readFileSync(new URL(`../public/audios/body-scan/${lang}/${voice}/${id}.mp3`, import.meta.url)))
+const mp3 = (lang, voice, id) => new Uint8Array(readFileSync(new URL(`../public${soundPath(lang, voice, id)}`, import.meta.url)))
 
 test('chaque son a le format attendu et peut être mis bout à bout', () => {
   for (const lang of ['fr', 'en']) for (const voice of VOICES[lang]) for (const id of Object.keys(durations[lang][voice])) {

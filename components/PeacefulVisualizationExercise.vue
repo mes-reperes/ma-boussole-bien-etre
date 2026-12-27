@@ -146,6 +146,7 @@
 import { vAutoAnimate } from '@formkit/auto-animate/vue'
 import * as THREE from "three";
 import { joinSession, silentBlob } from "~/data/joinAudio";
+import { forgetOldSounds } from "~/data/oldSounds";
 
 const { t, tm, rt, locale } = useI18n();
 
@@ -316,19 +317,6 @@ const haltAudio = () => {
   loading.value = false;
   clearTimeout(textTimer);
   audio?.pause();
-};
-
-// Les premiers enregistrements (01.mp3 à 07.mp3) ne servent plus : libérer leur place sur le téléphone
-const forgetOldSounds = async () => {
-  try {
-    if (!(await caches.has("mbb-audios"))) return;
-    const cache = await caches.open("mbb-audios");
-    for (const request of await cache.keys()) {
-      if (/\/peaceful-visualization\/\w+\/\w+\/\d+\.mp3$/.test(request.url)) await cache.delete(request);
-    }
-  } catch {
-    // Stockage indisponible : sans conséquence
-  }
 };
 
 // Son d'un passage, ou null s'il est indisponible : le texte s'affiche quand même
