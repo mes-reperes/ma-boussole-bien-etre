@@ -1,7 +1,7 @@
 {
   "legalCommon": {
     "lastUpdated": "Last updated:",
-    "date": "26 December 2026",
+    "date": "27 December 2026",
     "toc": "Contents",
     "footerPrivacy": "Privacy",
     "footerTerms": "Legal notice",
@@ -45,6 +45,7 @@
         "list": [
           "your 'Later' (valid for 30 days) or 'Don't offer again' choice when the site offers to be installed;",
           "the sound setting of the fidget spinner;",
+          "your choice of the “Teen” version of the texts, if you made it in the Settings;",
           "your display preference (light or dark), if any;",
           "a copy of the site's pages, so it works without a connection."
         ],
@@ -59,7 +60,7 @@
         ],
         "list": [
           "the notes you write;",
-          "the worksheets you choose to keep ('Questioning a Thought', 'Worry Time');",
+          "the worksheets you choose to keep ('Questioning a Thought', 'Worry Time', 'Small Activities', 'Sleeping Better'), and the morning notes you add to them;",
           "the questionnaires you choose to keep: your answers and the date;",
           "if you leave the history on, the names of the exercises you do, with the date and time."
         ],
@@ -222,6 +223,7 @@
           "5-4-3-2-1 grounding and progressive muscle relaxation",
           "Calming visualizations narrated in French and English",
           "Thought labeling, leaves on a stream and the 'Questioning a thought' worksheet",
+          "Small activities and pointers for sleeping better",
           "Worry time and the self-compassion break",
           "Sensory tools (bubbles, stress ball, fidget spinner) and sound therapy",
           "Self-assessment questionnaires (in French), with PDF export",

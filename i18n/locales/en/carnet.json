@@ -73,7 +73,7 @@
     "settings": {
       "title": "Settings",
       "nav": "Settings",
-      "none": "You have no journal on this device: nothing is saved, so there is nothing to set. You can start one or import yours.",
+      "none": "You have no journal on this device: nothing you write is saved. You can start one or import yours.",
       "code": {
         "title": "Code on opening",
         "off": "No code: anyone using this device can read your journal.",
@@ -125,6 +125,13 @@
         "button": "Erase my whole journal",
         "ask": "This cannot be undone.",
         "done": "Your journal has been erased."
+      },
+      "version": {
+        "title": "Version of the texts",
+        "adult": "Adult",
+        "teen": "Teen",
+        "help": "Changes the way the texts speak to you and the examples offered, in Small Activities and Sleeping Better. What you have noted is kept.",
+        "tablet": "This choice is not saved on the tablet."
       }
     },
     "home": {

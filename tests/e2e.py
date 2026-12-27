@@ -2,7 +2,7 @@
 
 Vérifie : pages sans erreur, politique de sécurité (CSP) présente et non enfreinte,
 aucun appel extérieur, export PDF des questionnaires et de la fiche pensée,
-mode intégré (Mon PCC), carnet de bord et fonctionnement hors connexion.
+mode intégré (Mon PCC), carnet de bord, versions adulte et ado des textes, et fonctionnement hors connexion.
 
 Usage : npx nuxt generate (avec NUXT_APP_BASE_URL=/ma-boussole-bien-etre/), puis python tests/e2e.py
 """
@@ -343,6 +343,153 @@ with sync_playwright() as p:
         check(not seen and not after, f"{name} : sans erreur {seen + after}")
         ctx.close()
 
+    # Petites activités et Mieux dormir : versions adulte et ado, une seule fois sans carnet, puis suivi sur plusieurs jours
+    for lang, w in (
+        ("", dict(settings="Réglages", teen="Ado", vous="choisie par vous", tu="Ici, tu choisis", later="Plus tard", now="Maintenant", skip="Passer", next="Suivant", ex="Exemples", item="Je dessine", yes="Oui, ça va",
+                  keep="Garder dans mon carnet", start="Commencer mon carnet", kept="Gardé dans votre carnet", resume="Reprendre", back="Tu avais prévu",
+                  done="C'est fait", finish="Voir le bilan", up="Quelque chose a bougé", pdf="Télécharger en PDF", changes="Garder les changements", review="Relire mon carnet",
+                  night="Je n'arrive pas à dormir, là, maintenant", thoughts="Mes pensées tournent", leaves="Les feuilles sur la rivière", close="Fermer", evening="Je prépare ma soirée", add="Ajouter", home="Retour",
+                  day="Je change une chose dans mes journées", ongoing="En cours : La lumière du jour", rested="Reposé·e", addnote="Ajouter ma note", keepit="Je le garde", today="Ta note de ce matin")),
+        ("en/", dict(settings="Settings", teen="Teen", vous="chosen by you", tu="you choose just one", later="Later", now="Now", skip="Skip", next="Next", ex="Examples", item="I draw", yes="Yes, that's OK",
+                     keep="Keep in my journal", start="Start my journal", kept="Kept in your journal", resume="Resume", back="You had planned",
+                     done="Done", finish="See summary", up="Something has shifted", pdf="Download as PDF", changes="Keep the changes", review="Read my journal again",
+                     night="I can't sleep, right now", thoughts="My thoughts are racing", leaves="Leaves on a Stream", close="Close", evening="I prepare my evening", add="Add", home="Back",
+                     day="I change one thing in my days", ongoing="In progress: Daylight", rested="Rested", addnote="Add my note", keepit="I am keeping it", today="Your note for this morning")),
+    ):
+        name = f"nouveaux outils /{lang}"
+        ctx = browser.new_context(**phone, service_workers="block", timezone_id="Europe/Paris")
+        ctx.add_init_script("try { localStorage.setItem('mbb-install-dismissed-until', 'never'); } catch { /* page vide */ }")
+        page = ctx.new_page()
+        seen = watch(page)
+        page.clock.install(time="2026-12-25T09:00:00")
+        button = lambda label: page.get_by_role("button", name=label, exact=True)
+        main = page.locator("main")
+
+        def visit(path):
+            page.goto(f"{BASE}{lang}{path}", wait_until="networkidle")
+
+        def stored():
+            return page.evaluate("localStorage.getItem('mbb-carnet')") or ""
+
+        # Version des textes : choisie dans les réglages, sans carnet, et retrouvée au rechargement
+        visit("small-activities/")
+        check(w["vous"] in main.inner_text(), f"{name} : version adulte par défaut")
+        visit("settings/")
+        button(w["teen"]).click()
+        check(button(w["teen"]).get_attribute("aria-pressed") == "true" and page.locator("main [aria-pressed=true]").count() == 1, f"{name} : version ado choisie dans les réglages")
+        visit("small-activities/")
+        page.get_by_text(w["tu"]).wait_for()
+        check(page.evaluate("localStorage.getItem('mbb-version')") == "teen", f"{name} : version ado gardée")
+
+        # Activité prévue : exemples à la demande, HTML saisi sans effet, gardée puis reprise trois jours après
+        button(w["later"]).click()
+        button("3").click()
+        button(w["next"]).click()
+        check(page.locator("[data-exemples]").count() == 0 and button(w["next"]).is_disabled(), f"{name} : exemples masqués, activité à écrire d'abord")
+        button(w["ex"]).click()
+        button(w["item"]).click()
+        check(page.locator("#sa-activity").input_value() == w["item"], f"{name} : exemple ado repris")
+        page.locator("#sa-activity").fill("Dessin <img src=x onerror=alert(1)>")
+        button(w["next"]).click()
+        button(w["yes"]).click()
+        button(w["next"]).click()
+        page.locator("#sa-plan").fill("Samedi, cuisine")
+        button(w["next"]).click()
+        text = pdf_text(page, button(w["pdf"]))
+        check("Dessin <img" in text and "Samedi" in text and "____" in text, f"{name} : PDF de l'activité prévue, avec des lignes à remplir")
+        check(not stored(), f"{name} : rien d'enregistré sans accord")
+        button(w["keep"]).click()
+        button(w["start"]).click()
+        page.get_by_text(w["kept"]).wait_for()
+        page.clock.set_system_time("2026-12-28T09:00:00")
+        visit("notebook/")
+        check("Samedi, cuisine" in main.inner_text(), f"{name} : activité prévue à reprendre")
+        page.get_by_role("link", name=w["resume"], exact=True).click()
+        page.get_by_text(w["back"]).wait_for()
+        button(w["done"]).click()
+        button("5").click()
+        page.locator("#sa-learned").fill("Ça détend")
+        page.get_by_role("checkbox").check()
+        button(w["finish"]).click()
+        check(w["up"] in main.inner_text() and page.locator("main dl img").count() == 0, f"{name} : bilan de l'activité")
+        button(w["changes"]).click()
+        page.get_by_text(w["kept"]).wait_for()
+        visit("small-activities/")
+        page.get_by_text(w["review"]).click()
+        check("Ça détend" in main.inner_text(), f"{name} : notes relues")
+        button(w["now"]).click()
+        button(w["skip"]).click()
+        check(button("Dessin <img src=x onerror=alert(1)>").count() == 1, f"{name} : activité à refaire proposée")
+
+        # Nuit : plein écran sombre, 3114, rien n'est gardé sans demande
+        visit("better-sleep/")
+        button(w["night"]).click()
+        night = page.get_by_role("dialog")
+        night.get_by_role("button", name=w["thoughts"]).click()
+        night.locator("textarea").fill("Pensée de la nuit")
+        look = night.evaluate("e => [getComputedStyle(e).backgroundColor, e.getBoundingClientRect().height >= innerHeight]")
+        check(look[1] and night.locator("a[href='tel:3114']").count() == 1 and night.get_by_role("link", name=w["leaves"]).count() == 1, f"{name} : écran de nuit {look}")
+        night.get_by_role("button", name=w["close"]).click()
+        check(night.count() == 0 and "nuit" not in stored(), f"{name} : pensées de la nuit effacées")
+        button(w["night"]).click()
+        night.get_by_role("button", name=w["thoughts"]).click()
+        night.locator("textarea").fill("Pensée de la nuit")
+        night.get_by_role("button", name=w["keep"]).click()
+        night.get_by_role("button", name=w["keep"]).wait_for(state="detached")
+        check("Pensée de la nuit" in stored(), f"{name} : pensées de la nuit gardées sur demande")
+        page.keyboard.press("Escape")
+        night.wait_for(state="detached")
+
+        # Soir : rituel gardé, liste de tâches dans le PDF seulement
+        button(w["evening"]).click()
+        for item in ("Un", "Deux"):
+            page.get_by_role("textbox").first.fill(item)
+            button(w["add"]).click()
+        page.locator("[data-rituel] li").nth(1).get_by_role("button").first.click()
+        check(re.sub(r"\s+", " ", page.locator("[data-rituel]").inner_text()) == "1. Deux 2. Un", f"{name} : rituel dans l'ordre choisi")
+        page.locator("#bs-todo").fill("Tâche secrète")
+        check("Tâche secrète" in pdf_text(page, button(w["pdf"])), f"{name} : liste de tâches dans le PDF")
+        button(w["keep"]).click()
+        page.get_by_text(w["kept"]).wait_for()
+        check("Deux" in stored() and "secrète" not in stored(), f"{name} : rituel gardé, pas la liste de tâches")
+        button(w["home"]).click()
+
+        # Jour : essai gardé, note du lendemain, bilan après une semaine
+        button(w["day"]).click()
+        page.locator("[data-changement=light]").click()
+        check(button(w["addnote"]).count() == 0, f"{name} : pas de note du matin le premier jour")
+        button(w["keep"]).click()
+        page.get_by_text(w["kept"]).wait_for()
+        page.clock.set_system_time("2026-12-29T09:00:00")
+        visit("better-sleep/")
+        button(w["ongoing"]).click()
+        button(w["rested"]).click()
+        button(w["addnote"]).click()
+        page.get_by_text(w["today"]).wait_for()
+        check('"rest":"rested"' in stored() and button(w["keepit"]).count() == 0, f"{name} : note du matin gardée")
+        page.clock.set_system_time("2027-01-20T09:00:00")
+        visit("better-sleep/")
+        button(w["ongoing"]).click()
+        check(button(w["addnote"]).count() == 0, f"{name} : plus de note après deux semaines")
+        button(w["keepit"]).click()
+        button(w["keepit"]).wait_for(state="detached")
+        visit("better-sleep/")
+        check(button(w["ongoing"]).count() == 0, f"{name} : essai terminé après le bilan")
+
+        # Dans Mon PCC : utilisable, sans carnet
+        for tool in ("small-activities", "better-sleep"):
+            host = ctx.new_page()
+            host.route(f"{ORIGIN}/cadre", lambda r: r.fulfill(content_type="text/html", body=f'<iframe style="width:380px;height:700px" src="{BASE}{lang}{tool}/"></iframe>'))
+            host.goto(f"{ORIGIN}/cadre", wait_until="networkidle")
+            frame = host.frames[1]
+            before = stored()
+            frame.locator("main .sektion button:visible").first.click()
+            host.wait_for_timeout(300)
+            check(frame.locator("[data-carnet]").count() == 0 and stored() == before, f"{name} : {tool} dans Mon PCC, sans carnet")
+            host.close()
+        check(not seen, f"{name} : sans erreur {seen}")
+        ctx.close()
+
     # Choix visibles au toucher : l'élément sélectionné est seul marqué, avec une coche et un contour
     options = {k: v for k, v in p.devices["Pixel 7"].items() if k != "default_browser_type"}
     for scheme in ("light", "dark"):
@@ -578,7 +725,7 @@ with sync_playwright() as p:
 
     # 6. Hors connexion
     raw_keys = re.compile(r"\b(?!www\.)[a-z][A-Za-z]+\.[a-zA-Z]+\.[a-zA-Z0-9.]+\b")  # texte manquant : « grounding.exercise.title »
-    exercises = ["breathing", "guided-breathing", "grounding", "thought-record", "self-compassion", "body-scan", "nature-sounds", "notebook"]
+    exercises = ["breathing", "guided-breathing", "grounding", "thought-record", "self-compassion", "body-scan", "nature-sounds", "small-activities", "better-sleep", "notebook"]
     ctx = browser.new_context(**phone)
     page = ctx.new_page()
     page.goto(BASE, wait_until="networkidle")

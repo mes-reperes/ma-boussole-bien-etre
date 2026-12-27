@@ -7,8 +7,9 @@ import { CARNET_KEY } from '~/utils/carnet'
 const ACTIVITY_AFTER = 30 * 1000 // un exercice ouvert par erreur n'est pas noté
 const LOCK_AFTER = 5 * 60 * 1000 // absence au-delà de laquelle le carnet se referme
 
-// Pages qui n'affichent rien du carnet et doivent s'ouvrir sans code : aide, installation, informations
-const WITHOUT_CODE = ['resources', 'install', 'privacy', 'terms', 'support']
+// Pages qui s'ouvrent sans demander le code : aide, installation, informations, et « Mieux dormir », utilisé la nuit.
+// Tant que le carnet est fermé, elles n'en affichent rien.
+const WITHOUT_CODE = ['better-sleep', 'resources', 'install', 'privacy', 'terms', 'support']
 
 export default defineNuxtPlugin((nuxtApp) => {
   if (String(useRuntimeConfig().public.tablette) === 'true') return

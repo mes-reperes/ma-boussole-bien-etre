@@ -95,6 +95,18 @@
       "short_description": "A guided CBT worksheet to examine an anxious thought and find a more balanced view",
       "description": "A step-by-step worksheet from cognitive behavioural therapy: describe the situation, spot the emotion and the thought, examine the facts, then find a fairer thought.",
       "duration": "10-15 min"
+    },
+    "smallActivities": {
+      "name": "Small Activities",
+      "short_description": "Choose a small activity, make it easy to start and notice what it changes",
+      "description": "A step-by-step tool based on behavioural activation: choose a small activity, make it easy to start, then notice what it changes.",
+      "duration": "5-10 min"
+    },
+    "betterSleep": {
+      "name": "Sleeping Better",
+      "short_description": "Simple pointers for the night, the evening and the day",
+      "description": "What to do when sleep won't come, preparing your evening with a small ritual, and trying just one change in your days.",
+      "duration": "5-10 min"
     }
   }
 }
