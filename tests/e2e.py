@@ -986,7 +986,7 @@ with sync_playwright() as p:
             if not missing:  # anciens enregistrements gardés en mémoire : effacés, sans toucher aux autres sons
                 page.evaluate("""async (base) => {
                     const cache = await caches.open('mbb-audios');
-                    for (const f of ['peaceful-visualization/fr/cozyRainyCabin/01.mp3', 'peaceful-visualization/fr/cozyRainyCabin/p01.mp3', 'body-scan/fr/elise/p02.mp3', 'body-scan/fr/elise/p02-2.mp3', 'nature-sounds/waves.mp3'])
+                    for (const f of ['peaceful-visualization/fr/cozyRainyCabin/01.mp3', 'peaceful-visualization/fr/cozyRainyCabin/p01.mp3', 'peaceful-visualization/fr/mountainPeakSunrise/p06.mp3', 'body-scan/fr/elise/p02.mp3', 'body-scan/fr/elise/p02-2.mp3', 'nature-sounds/waves.mp3'])
                         await cache.put(`${base}audios/${f}`, new Response('x'));
                 }""", BASE)
                 page.reload(wait_until="networkidle")

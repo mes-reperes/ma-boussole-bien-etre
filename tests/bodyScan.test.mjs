@@ -4,6 +4,7 @@ import { test } from 'node:test'
 import { MINUTES, VOICES, buildSession, soundPath } from '../data/bodyScan.js'
 import { joinSession, mp3Frames, silentFrames } from '../data/joinAudio.js'
 import { isOldSound } from '../data/oldSounds.js'
+import { visualizationPath } from '../data/visualizationSounds.js'
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'))
 const durations = read('data/bodyScanDurations.json')
@@ -62,15 +63,22 @@ test('séance : un seul son, étapes dans l’ordre, son absent remplacé par un
 
 test('visualisation apaisante : les sons de chaque lieu se mettent bout à bout', () => {
   for (const lang of ['fr', 'en']) {
-    const root = new URL(`../public/audios/peaceful-visualization/${lang}/`, import.meta.url)
     const { scenes } = read(`i18n/locales/${lang}/peaceful-visualization.json`).peacefulVisualization
     for (const place of Object.keys(scenes)) {
       const plan = scenes[place].guidance.map((_, id) => ({ id, seconds: 8, silence: id < 2 ? 5 : 7.5 }))
-      const sounds = plan.map(({ id }) => new Uint8Array(readFileSync(new URL(`${place}/p${String(id + 1).padStart(2, '0')}.mp3`, root))))
+      const sounds = plan.map(({ id }) => new Uint8Array(readFileSync(new URL(`../public${visualizationPath(lang, place, id)}`, import.meta.url))))
+      plan.forEach(({ id }) => assert.ok(!isOldSound(visualizationPath(lang, place, id))))
       const whole = joinSession(plan, sounds)
       assert.equal(whole.missing, false, `${lang}/${place}`)
       assert.ok(Math.abs(wholeSeconds(whole) - whole.total) < 0.01, `${lang}/${place}`)
       assert.ok(whole.total > 255 && whole.total < 330, `${lang}/${place} : ${Math.round(whole.total)} s`)
     }
   }
+})
+
+test('visualisation apaisante : un passage réenregistré change de nom, et l\'ancien son est effacé', () => {
+  const path = visualizationPath('fr', 'mountainPeakSunrise', 5)
+  assert.match(path, /\/p06-2\.mp3$/)
+  assert.ok(isOldSound(path.replace('-2.mp3', '.mp3')))
+  assert.ok(!isOldSound(visualizationPath('en', 'mountainPeakSunrise', 5)))
 })

@@ -12,9 +12,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from voix import slow_down, write_mp3  # noqa: E402
 
-# Les sons déjà écoutés restent en mémoire sur les téléphones : pour un nouvel enregistrement, changer ce préfixe
-# (ici, dans PeacefulVisualizationExercise.vue et dans les tests), sinon l'ancien son serait encore joué.
-PREFIXE = "p"
+# Les sons déjà écoutés restent en mémoire sur les téléphones : pour refaire un passage, augmenter son numéro dans
+# data/visualizationVersions.json et supprimer l'ancien fichier, sinon l'ancien son serait encore joué.
+VERSIONS = json.loads((ROOT / "data" / "visualizationVersions.json").read_text(encoding="utf-8"))
 
 src, lang = pathlib.Path(sys.argv[1]), sys.argv[2]
 texts = json.loads((ROOT / "i18n" / "locales" / lang / "peaceful-visualization.json").read_text(encoding="utf-8"))["peacefulVisualization"]["scenes"]
@@ -28,5 +28,7 @@ for place, scene in texts.items():
         y, rate = sf.read(wav)
         y = slow_down(y, rate, text)
         total += len(y) / rate
-        write_mp3(y, rate, ROOT / "public" / "audios" / "peaceful-visualization" / lang / place / f"{PREFIXE}{i:02d}.mp3")
+        version = VERSIONS.get(f"{lang}/{place}/p{i:02d}")
+        name = f"p{i:02d}-{version}.mp3" if version else f"p{i:02d}.mp3"
+        write_mp3(y, rate, ROOT / "public" / "audios" / "peaceful-visualization" / lang / place / name)
     print(lang, place, f"{total:.0f} s de voix")
