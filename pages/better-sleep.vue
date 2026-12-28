@@ -23,7 +23,6 @@
           i18n-key="betterSleep.science"
           :research-items="[
             { key: 'guideline', icon: 'ph:books' },
-            { key: 'disorders', icon: 'ph:brain' },
             { key: 'young', icon: 'ph:student' },
             { key: 'writing', icon: 'ph:pencil-line' },
             { key: 'substances', icon: 'ph:wine' },

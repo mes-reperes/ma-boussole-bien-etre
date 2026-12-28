@@ -178,6 +178,7 @@ const { rt, locale } = useI18n()
 const localePath = useLocalePath()
 const { tv, tl } = useVersionText('smallActivities')
 const { state, find } = useCarnet()
+const { tablette } = useTablette()
 
 const blank = () => ({ later: false, activity: '', first: '', plan: '', obstacle: '', support: '', moodBefore: null, moodAfter: null, outcome: '', learned: '', again: false })
 const r = reactive(blank())
@@ -250,7 +251,8 @@ function restart() {
 }
 
 const answers = computed(() => [{ outcome: 'done', label: tv('do.done') }, { outcome: 'partial', label: tv('do.part') }, { outcome: '', label: tv('do.no') }])
-const families = computed(() => tl('activity.families').map((f) => ({ name: rt(f.name), items: f.items.map((i) => rt(i)) })))
+// Exemples « À l'hôpital ou en foyer » : seulement sur la tablette partagée
+const families = computed(() => tl('activity.families').filter((f) => tablette || !f.tablet).map((f) => ({ name: rt(f.name), items: f.items.map((i) => rt(i)) })))
 const planFields = computed(() => [
   { key: 'plan', label: tv('plan.question'), placeholder: tv('plan.placeholder'), max: 300 },
   { key: 'obstacle', label: tv('plan.obstacle'), placeholder: tv('plan.obstaclePlaceholder'), max: 500, optional: true },

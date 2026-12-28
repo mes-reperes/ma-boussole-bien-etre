@@ -18,6 +18,7 @@ from pypdf import PdfReader
 
 PUBLIC = pathlib.Path(__file__).resolve().parent.parent / ".output" / "public"
 PREFIX = "/ma-boussole-bien-etre"
+CARE = re.compile(r"hôpital|foyer|équipe|soignant|hospital|supported housing|care team|night staff|health professional", re.I)
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -610,6 +611,21 @@ with sync_playwright() as p:
         button(w["now"]).click()
         button(w["skip"]).click()
         check(button("Dessin <img src=x onerror=alert(1)>").count() == 1, f"{name} : activité à refaire proposée")
+
+        # Grand public : rien ne suppose que la personne est hospitalisée ou déjà suivie (la tablette garde ces phrases)
+        visit("small-activities/")
+        button(w["now"]).click()
+        button(w["skip"]).click()
+        button(w["ex"]).click()
+        shown = page.locator("[data-exemples] [role=group]")
+        check(shown.count() == 5 and not CARE.search(page.locator("[data-exemples]").inner_text()), f"{name} : exemples de la vie courante ({shown.count()} familles)")
+        for part in (None, "night", "day"):
+            visit("better-sleep/")
+            page.locator("details").evaluate_all("l => l.forEach((d) => { d.open = true })")
+            if part:
+                button(w[part]).click()
+            found = CARE.search(page.locator("body").inner_text())
+            check(not found, f"{name} : Mieux dormir ({part or 'accueil'}) sans allusion à un suivi {found and found[0] or ''}")
 
         # Nuit : plein écran sombre, 3114, rien n'est gardé sans demande
         visit("better-sleep/")

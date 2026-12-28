@@ -30,7 +30,7 @@
           { "name": "Être avec quelqu'un", "items": ["J'envoie un message à une personne que j'apprécie", "Je m'assois à côté de quelqu'un", "J'appelle un·e proche", "Je propose une partie de cartes"] },
           { "name": "Prendre soin de moi", "items": ["Je prends une douche", "Je mets un vêtement que j'aime", "Je me lave les cheveux", "Je prends l'air"] },
           { "name": "Avancer un peu", "items": ["Je range un coin de table", "J'ouvre un courrier", "J'arrose une plante", "Je prépare mes affaires de demain"] },
-          { "name": "À l'hôpital ou en foyer", "items": ["Je vais dans la pièce commune", "Je demande ce qui est proposé aujourd'hui", "Je sors prendre l'air si c'est possible", "J'emprunte un livre ou un jeu"] }
+          { "tablet": "true", "name": "À l'hôpital ou en foyer", "items": ["Je vais dans la pièce commune", "Je demande ce qui est proposé aujourd'hui", "Je sors prendre l'air si c'est possible", "J'emprunte un livre ou un jeu"] }
         ]
       },
       "smaller": {
@@ -127,7 +127,7 @@
           { "name": "Être avec quelqu'un", "items": ["J'envoie un mème à un·e ami·e", "Je m'installe dans la pièce où il y a du monde", "Je propose une partie à quelqu'un", "Je passe du temps avec un animal"] },
           { "name": "Prendre soin de moi", "items": ["Je prends une douche", "Je mets mon pull préféré", "Je me coiffe", "Je prends l'air"] },
           { "name": "Avancer un peu", "items": ["Je range un coin de mon bureau", "J'ouvre un cahier et je lis une page", "Je réponds à un message en attente", "Je prépare mes affaires de demain"] },
-          { "name": "À l'hôpital ou en foyer", "items": ["Je vais dans la pièce commune", "Je demande ce qui est proposé aujourd'hui", "Je sors prendre l'air si c'est possible", "J'emprunte un jeu ou un livre"] }
+          { "tablet": "true", "name": "À l'hôpital ou en foyer", "items": ["Je vais dans la pièce commune", "Je demande ce qui est proposé aujourd'hui", "Je sors prendre l'air si c'est possible", "J'emprunte un jeu ou un livre"] }
         ]
       },
       "smaller": {
@@ -171,11 +171,11 @@
     },
     "when": {
       "title": "Quand l'utiliser",
-      "items": ["Les jours où tout demande un effort", "Quand les journées se ressemblent ou paraissent vides", "Après une période difficile, pour reprendre doucement", "Pour préparer un rendez-vous avec un·e soignant·e"]
+      "items": ["Les jours où tout demande un effort", "Quand les journées se ressemblent ou paraissent vides", "Après une période difficile, pour reprendre doucement"]
     },
     "note": {
       "title": "Bon à savoir",
-      "text": "En cas d'énergie inhabituelle, avec beaucoup de projets et très peu besoin de dormir, mieux vaut en parler à un·e soignant·e avant d'ajouter des activités."
+      "text": "En cas d'énergie inhabituelle, avec beaucoup de projets et très peu besoin de dormir, mieux vaut ne pas ajouter d'activités. Si cela dure plusieurs jours et ne vous ressemble pas, parlez-en rapidement à un·e médecin."
     },
     "tips": {
       "title": "Conseils",

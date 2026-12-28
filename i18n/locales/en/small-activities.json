@@ -30,7 +30,7 @@
           { "name": "Being with someone", "items": ["I send a message to someone I like", "I sit next to someone", "I call someone close to me", "I suggest a game of cards"] },
           { "name": "Taking care of myself", "items": ["I have a shower", "I put on something I like to wear", "I wash my hair", "I get some fresh air"] },
           { "name": "Getting something done", "items": ["I tidy a corner of the table", "I open a letter", "I water a plant", "I get my things ready for tomorrow"] },
-          { "name": "In hospital or supported housing", "items": ["I go to the shared lounge", "I ask what is on today", "I go out for some air if I can", "I borrow a book or a game"] }
+          { "tablet": "true", "name": "In hospital or supported housing", "items": ["I go to the shared lounge", "I ask what is on today", "I go out for some air if I can", "I borrow a book or a game"] }
         ]
       },
       "smaller": {
@@ -120,7 +120,7 @@
           { "name": "Being with someone", "items": ["I send a friend a meme", "I sit in the room where people are", "I ask someone to play a game", "I spend time with an animal"] },
           { "name": "Taking care of myself", "items": ["I have a shower", "I put on my favourite jumper", "I do my hair", "I get some fresh air"] },
           { "name": "Getting something done", "items": ["I tidy a corner of my desk", "I open an exercise book and read one page", "I answer a message that is waiting", "I get my things ready for tomorrow"] },
-          { "name": "In hospital or supported housing", "items": ["I go to the shared lounge", "I ask what is on today", "I go out for some air if I can", "I borrow a game or a book"] }
+          { "tablet": "true", "name": "In hospital or supported housing", "items": ["I go to the shared lounge", "I ask what is on today", "I go out for some air if I can", "I borrow a game or a book"] }
         ]
       },
       "smaller": {
@@ -147,11 +147,11 @@
     },
     "when": {
       "title": "When to use it",
-      "items": ["On days when everything takes effort", "When the days all look the same or feel empty", "After a difficult time, to start again gently", "To prepare for an appointment with a health professional"]
+      "items": ["On days when everything takes effort", "When the days all look the same or feel empty", "After a difficult time, to start again gently"]
     },
     "note": {
       "title": "Good to know",
-      "text": "With unusual energy, lots of projects and very little need for sleep, it is better to talk to a health professional before adding activities."
+      "text": "With unusual energy, lots of projects and very little need for sleep, it is better not to add activities. If this lasts several days and is not like you, talk to a doctor soon."
     },
     "tips": {
       "title": "Tips",
