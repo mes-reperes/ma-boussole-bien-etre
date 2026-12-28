@@ -147,6 +147,7 @@ import { vAutoAnimate } from '@formkit/auto-animate/vue'
 import * as THREE from "three";
 import { joinSession, silentBlob } from "~/data/joinAudio";
 import { forgetOldSounds } from "~/data/oldSounds";
+import { visualizationPath } from "~/data/visualizationSounds";
 
 const { t, tm, rt, locale } = useI18n();
 
@@ -321,7 +322,7 @@ const haltAudio = () => {
 
 // Son d'un passage, ou null s'il est indisponible : le texte s'affiche quand même
 const loadSound = async (sceneKey, index) => {
-  const path = asset(`/audios/peaceful-visualization/${locale.value}/${sceneKey}/p${String(index + 1).padStart(2, "0")}.mp3`);
+  const path = asset(visualizationPath(locale.value, sceneKey, index));
   try {
     const response = await fetch(path, { signal: AbortSignal.timeout(LOADING_SECONDS * 1000) });
     return response.ok ? new Uint8Array(await response.arrayBuffer()) : null;

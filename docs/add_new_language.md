@@ -198,7 +198,7 @@ python scripts/visualization-audio/generer.py /tmp/wav de
 python scripts/visualization-audio/finaliser.py /tmp/wav de
 ```
 
-Files are written to `/public/audios/peaceful-visualization/{locale}/{scene}/`: one MP3 per text in `guidance` (`p01.mp3`, `p02.mp3`…), all in the same format.
+Files are written to `/public/audios/peaceful-visualization/{locale}/{scene}/`: one MP3 per text in `guidance` (`p01.mp3`, `p02.mp3`…), all in the same format. When you record a text again, raise its number in `data/visualizationVersions.json` (`p06-2.mp3`): phones keep the sounds they have already played.
 
 ---
 
