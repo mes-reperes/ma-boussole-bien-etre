@@ -35,7 +35,8 @@
         </ul>
       </div>
 
-      <p class="leading-relaxed">{{ tv('night.ward') }}</p>
+      <!-- Phrase pour un service de soins ou un foyer : jamais sur le site public -->
+      <p v-if="tablette" class="leading-relaxed">{{ tv('night.ward') }}</p>
       <p class="text-lg">{{ tablette ? '' : tv('night.phone') }} {{ tv('night.goodNight') }}</p>
       <p class="border-t border-slate-600 pt-4 leading-relaxed">
         <template v-if="tablette">{{ tabletteText.crisis }}</template>

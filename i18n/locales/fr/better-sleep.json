@@ -63,7 +63,7 @@
           "caffeine": { "goal": "Je me passe de café et d'excitants à partir du milieu d'après-midi", "name": "Le café et les excitants", "text": "Le café, le thé, le cola et les boissons énergisantes agissent pendant des heures. Essayer sans, à partir du milieu d'après-midi, permet de voir la différence." },
           "screens": { "goal": "Je m'éloigne des écrans un peu avant de dormir", "name": "Les écrans le soir", "text": "La lumière et les contenus prenants tiennent éveillé·e. On peut baisser la luminosité, couper les notifications, ou poser l'écran un peu avant de dormir." },
           "nap": { "goal": "Je limite ma sieste à une vingtaine de minutes, en début d'après-midi", "name": "La sieste", "text": "Si une sieste fait du bien, une vingtaine de minutes en début d'après-midi gêne moins la nuit." },
-          "substances": { "goal": "À savoir : l'alcool et le cannabis", "name": "L'alcool et le cannabis", "text": "Ils peuvent donner l'impression d'aider à s'endormir, mais le sommeil est souvent moins réparateur. À terme, ils peuvent aggraver les troubles du sommeil et favoriser des symptômes dépressifs. En parler avec un·e soignant·e peut aider, sans jugement. Si vous buvez de l'alcool tous les jours, demandez un avis médical avant d'arrêter : un arrêt brutal peut être dangereux." }
+          "substances": { "goal": "À savoir : l'alcool et le cannabis", "name": "L'alcool et le cannabis", "text": "Ils peuvent donner l'impression d'aider à s'endormir, mais le sommeil est souvent moins réparateur. À terme, ils peuvent aggraver les troubles du sommeil et favoriser des symptômes dépressifs. En parler peut aider, sans jugement. Si vous buvez de l'alcool tous les jours, demandez un avis médical avant d'arrêter : un arrêt brutal peut être dangereux." }
         },
         "trying": "Pendant une à deux semaines, j'essaie ceci : « {change} ».",
         "since": "Commencé le {date}",
@@ -90,16 +90,16 @@
         "keep": "Je le garde",
         "other": "J'essaie autre chose",
         "stop": "Je m'arrête là",
-        "difficult": "Si les nuits restent difficiles, ces notes peuvent servir à en parler à votre médecin ou à votre équipe."
+        "difficult": "Si les nuits restent difficiles, ces notes peuvent vous aider à en parler, à un·e proche ou à votre médecin."
       },
       "talk": {
-        "title": "En parler à un·e soignant·e",
+        "title": "Quand en parler ?",
         "items": [
-          { "when": "Le sommeil est difficile depuis plusieurs semaines", "text": "Des traitements sans médicament existent et fonctionnent bien. Parlez-en à votre médecin ou à votre équipe." },
-          { "when": "Je dors très peu et je me sens plein·e d'énergie", "text": "C'est important à signaler rapidement à votre équipe ou à votre médecin." },
+          { "when": "Le sommeil est difficile depuis plusieurs semaines", "text": "Des méthodes sans médicament existent et fonctionnent bien. Votre médecin peut vous orienter." },
+          { "when": "Je dors très peu et je me sens plein·e d'énergie", "text": "Si cela dure plusieurs jours et ne vous ressemble pas, parlez-en rapidement à un·e médecin." },
           { "when": "Je fais souvent des cauchemars, ou je revis un événement", "text": "Cela se soigne. Vous pouvez en parler, à votre rythme." },
           { "when": "On me dit que je ronfle fort ou que j'arrête de respirer", "text": "Un examen du sommeil peut être utile." },
-          { "when": "Je prends un traitement", "text": "Ne changez pas et n'arrêtez pas un traitement seul·e, même s'il semble gêner le sommeil : parlez-en d'abord." }
+          { "when": "Un médicament semble gêner mon sommeil", "text": "Ne l'arrêtez pas et ne changez pas la dose seul·e : demandez d'abord conseil à un·e pharmacien·ne ou à votre médecin." }
         ]
       },
       "nav": { "download": "Télécharger en PDF", "print": "Imprimer", "pdfError": "Le PDF n'a pas pu être créé. Utilisez « Imprimer », puis « Enregistrer au format PDF »." },
@@ -151,7 +151,7 @@
           "caffeine": { "text": "Les boissons énergisantes, le cola et le café agissent pendant des heures. Essayer sans, à partir du milieu d'après-midi, permet de voir la différence." },
           "screens": { "text": "La lumière, les messages et les vidéos qui s'enchaînent tiennent éveillé·e. Tu peux couper les notifications, baisser la luminosité ou poser ton téléphone un peu avant de dormir." },
           "nap": { "text": "Si une sieste te fait du bien, une vingtaine de minutes en début d'après-midi gêne moins la nuit." },
-          "substances": { "text": "Ils peuvent donner l'impression d'aider à s'endormir, mais le sommeil est souvent moins réparateur. À terme, ils peuvent aggraver les problèmes de sommeil et favoriser des symptômes dépressifs. Tu peux en parler avec un·e soignant·e, sans être jugé·e. Si tu bois de l'alcool tous les jours, demande un avis médical avant d'arrêter : un arrêt brutal peut être dangereux." }
+          "substances": { "text": "Ils peuvent donner l'impression d'aider à s'endormir, mais le sommeil est souvent moins réparateur. À terme, ils peuvent aggraver les problèmes de sommeil et favoriser des symptômes dépressifs. Tu peux en parler, sans être jugé·e. Si tu bois de l'alcool tous les jours, demande un avis médical avant d'arrêter : un arrêt brutal peut être dangereux." }
         },
         "track": "Pour noter tes matins et faire le bilan, garde cet essai dans ton carnet."
       },
@@ -165,15 +165,15 @@
       "review": {
         "notes": "Voici tes notes.",
         "question": "Est-ce que ce changement t'aide ?",
-        "difficult": "Si les nuits restent difficiles, ces notes peuvent t'aider à en parler à un·e soignant·e ou à un adulte de confiance."
+        "difficult": "Si les nuits restent difficiles, ces notes peuvent t'aider à en parler, à un adulte de confiance ou à un·e médecin."
       },
       "talk": {
         "items": [
           { "when": "Le sommeil est difficile depuis plusieurs semaines", "text": "Il existe des solutions qui marchent bien, sans médicament. Parles-en à un·e médecin, à l'infirmier·ère scolaire ou à un adulte de confiance." },
-          { "when": "Je dors très peu et je me sens plein·e d'énergie", "text": "C'est important d'en parler vite à ton équipe, à un·e médecin ou à un adulte de confiance." },
+          { "when": "Je dors très peu et je me sens plein·e d'énergie", "text": "Si ça dure plusieurs jours et que ça ne te ressemble pas, parles-en vite à un·e médecin ou à un adulte de confiance." },
           { "when": "Je fais souvent des cauchemars, ou je revis un événement", "text": "Ça se soigne. Tu peux en parler, à ton rythme." },
           { "when": "On me dit que je ronfle fort ou que j'arrête de respirer", "text": "Un examen du sommeil peut être utile." },
-          { "when": "Je prends un traitement", "text": "Ne change pas et n'arrête pas un traitement seul·e, même s'il semble gêner ton sommeil : parles-en d'abord." }
+          { "when": "Un médicament semble gêner mon sommeil", "text": "Ne l'arrête pas et ne change pas la dose seul·e : demande d'abord conseil à un·e pharmacien·ne ou à un·e médecin." }
         ]
       }
     },
@@ -183,7 +183,7 @@
     },
     "note": {
       "title": "Ce que cet outil ne fait pas",
-      "text": "Certaines thérapies réduisent aussi le temps passé au lit. Cette méthode n'est pas proposée ici : manquer de sommeil peut aggraver certains troubles, par exemple un trouble bipolaire. Elle se fait avec un·e soignant·e."
+      "text": "Certaines thérapies réduisent aussi le temps passé au lit. Cette méthode n'est pas proposée ici : dormir moins ne convient pas à tout le monde, et elle demande un accompagnement par un·e professionnel·le."
     },
     "tips": {
       "title": "Conseils",
@@ -194,22 +194,14 @@
     "science": {
       "title": "Ce que disent les études",
       "description": "Les études portent sur des thérapies cognitives et comportementales (TCC) de l'insomnie, plus complètes que cet outil. Cet outil lui-même n'a pas été évalué.",
-      "bottomLine": "les méthodes sans médicament sont efficaces contre l'insomnie, aussi chez les personnes qui ont un trouble psychique. Elles sont plus complètes avec un·e soignant·e.",
+      "bottomLine": "les méthodes sans médicament sont efficaces contre l'insomnie, en personne ou en ligne. Elles sont plus complètes que cet outil.",
       "research": {
         "guideline": {
-          "title": "Le premier traitement conseillé",
+          "title": "La méthode conseillée en premier",
           "type": "Recommandations européennes, 2023",
           "who": "Adultes de tout âge ayant une insomnie chronique, y compris avec d'autres maladies.",
           "result": "La TCC de l'insomnie est conseillée en premier, en personne ou en ligne.",
           "url": "https://doi.org/10.1111/jsr.14035"
-        },
-        "disorders": {
-          "title": "Avec un trouble psychique",
-          "type": "Synthèse d'essais, 2022",
-          "who": "Des personnes ayant une insomnie et, par exemple, une dépression, un stress post-traumatique, une dépendance à l'alcool, une psychose ou un trouble bipolaire.",
-          "result": "Le sommeil s'améliore nettement.",
-          "caution": "L'effet sur les autres symptômes n'est pas démontré en cas de psychose ou de trouble bipolaire.",
-          "url": "https://doi.org/10.1016/j.smrv.2022.101597"
         },
         "young": {
           "title": "Chez les 10-24 ans",
