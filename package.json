@@ -32,7 +32,7 @@
     "@nuxtjs/tailwindcss": "^6.14.0",
     "@tailwindcss/typography": "^0.5.16",
     "@types/node": "^22.20.8",
-    "@typescript-eslint/parser": "^8.77.0",
+    "@typescript-eslint/parser": "^8.79.0",
     "@unhead/vue": "^3.5.5",
     "eslint": "^9.26.0",
     "eslint-config-prettier": "^10.2.0",
@@ -45,7 +45,7 @@
     "typescript": "5.9.3"
   },
   "dependencies": {
-    "@elevenlabs/elevenlabs-js": "^2.85.0",
+    "@elevenlabs/elevenlabs-js": "^2.86.0",
     "@formkit/auto-animate": "^0.11.0",
     "@nuxtjs/i18n": "^10.8.0",
     "@nuxtjs/seo": "^6.2.1",
